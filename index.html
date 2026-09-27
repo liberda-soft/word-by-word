@@ -4,284 +4,385 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Word by Word</title>
-<meta name="description" content="English words: meanings, collocations, phrasal verbs and flashcards for Quizlet">
-<meta name="theme-color" content="#f7f6f3">
+<meta name="description" content="Look up an English word and turn it into one rich Quizlet flashcard: definition, top collocations and idioms.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#faf7f2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Word by Word">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Inter:wght@400..700&display=swap">
 <style>
 :root {
-  --bg: #f7f6f3;
-  --card: #ffffff;
-  --text: #37352f;
-  --muted: #787774;
-  --line: #e9e8e4;
-  --accent: #448361;
-  --accent-soft: #e7f0ea;
-  --tan: #a88a62;
-  --yellow: #ffd500;
-  --yellow-soft: #fff7cc;
-  --danger: #d92d20;
-  --ok: #16a34a;
-  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 1px 8px rgba(0,0,0,.04);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #191919;
-    --card: #252525;
-    --text: #e6e6e4;
-    --muted: #9b9a97;
-    --line: #333331;
-    --accent: #5fa37f;
-    --accent-soft: #1f3228;
-    --tan: #c9a97f;
-    --yellow-soft: #3a3200;
-    --shadow: none;
-  }
+  --paper: #faf7f2;
+  --dot: #e9e1d3;
+  --card: #fffdf9;
+  --ink: #2d2a26;
+  --ink-2: #57524a;
+  --muted: #8f887d;
+  --line: #ece5d9;
+  --sage: #4f7f64;
+  --sage-deep: #3d664f;
+  --sage-soft: #e6efe8;
+  --tan: #b08a5a;
+  --tan-soft: #f5ecdf;
+  --clay: #c2694f;
+  --clay-soft: #f8e6df;
+  --butter: #f3dfa6;
+  --shadow-sm: 0 1px 2px rgba(70, 55, 30, .06), 0 2px 8px rgba(70, 55, 30, .05);
+  --shadow: 0 2px 4px rgba(70, 55, 30, .05), 0 12px 32px rgba(70, 55, 30, .10);
+  --serif: "Fraunces", "New York", Georgia, serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; background: var(--bg); color: var(--text); }
+html, body { margin: 0; color: var(--ink); }
 body {
-  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
-  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1.2px);
+  background-size: 20px 20px;
+  font: 16px/1.45 var(--sans);
+  padding-bottom: calc(86px + env(safe-area-inset-bottom));
   -webkit-text-size-adjust: 100%;
+  min-height: 100vh;
 }
+svg.i { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+svg.i.sm { width: 18px; height: 18px; }
+
+/* ---------- header ---------- */
 header {
   position: sticky; top: 0; z-index: 5;
-  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
-  background: color-mix(in srgb, var(--bg) 85%, transparent);
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  padding: calc(env(safe-area-inset-top) + 12px) 20px 12px;
+  background: rgba(250, 247, 242, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(236, 229, 217, .9);
 }
-header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
-header h1 em { color: var(--tan); font-weight: 700; }
-.pron { font-size: 15px; color: var(--tan); font-style: italic; margin-top: 2px; }
-main { padding: 0 16px 24px; max-width: 680px; margin: 0 auto; }
+.brand { display: flex; align-items: center; gap: 10px; max-width: 640px; margin: 0 auto; }
+.brand svg { width: 34px; height: 34px; flex: none; }
+header h1 { margin: 0; font: 700 28px/1.1 var(--serif); letter-spacing: -.01em; }
+header h1 em { font-style: italic; font-weight: 500; color: var(--tan); }
+main { padding: 4px 16px 24px; max-width: 640px; margin: 0 auto; }
 .view { display: none; }
-.view.active { display: block; }
+.view.active { display: block; animation: fadeUp .35s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-.search { display: flex; gap: 8px; margin: 4px 0 12px; }
-.search input {
-  flex: 1; min-width: 0; font-size: 17px; padding: 12px 14px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none;
-}
-.search input:focus { border-color: var(--accent); }
+/* ---------- basics ---------- */
 button {
-  font: inherit; border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer;
-  background: var(--accent); color: #fff; font-weight: 600;
+  font: 600 16px/1.2 var(--sans); border: 0; border-radius: 14px; padding: 13px 18px; cursor: pointer;
+  background: var(--sage); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  transition: transform .12s ease, background .2s ease;
 }
-button.secondary { background: var(--accent-soft); color: var(--accent); }
-button.ghost { background: transparent; color: var(--accent); padding: 8px 10px; }
-button.danger { background: transparent; color: var(--danger); }
-button:disabled { opacity: .5; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button:active { transform: scale(.97); }
+button:disabled { opacity: .45; }
+button.soft { background: var(--sage-soft); color: var(--sage-deep); }
+button.tan { background: var(--tan-soft); color: #8a6a40; }
+button.ghost { background: transparent; color: var(--sage-deep); padding: 8px 10px; }
+button.danger { background: var(--clay-soft); color: var(--clay); }
+button.icon { padding: 10px; border-radius: 12px; }
+.row { display: flex; gap: 10px; align-items: center; }
 .row > button { flex: 1; }
-
-.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
-.chip {
-  background: var(--card); border: 1px solid var(--line); color: var(--text);
-  padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 500;
-}
-
-.card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
-.hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.panel { background: var(--card); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-sm); border: 1px solid var(--line); }
+.eyebrow { font: 700 11px/1 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+.eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--sage); }
+.eyebrow.tan .dot { background: var(--tan); }
+.eyebrow.clay .dot { background: var(--clay); }
+h2.section { font: 600 22px/1.2 var(--serif); margin: 26px 4px 12px; }
+h2.section em { color: var(--tan); font-weight: 500; }
 
-.word-head { display: flex; align-items: flex-start; gap: 10px; }
-.word-head h2 { margin: 0; font-size: 30px; letter-spacing: -.01em; }
-.speak { background: var(--accent-soft); color: var(--accent); padding: 8px 12px; border-radius: 10px; font-size: 18px; }
-.ipa { font-size: 15px; color: var(--muted); margin-top: 2px; }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
-.badge { font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
-.badge.y { background: var(--yellow-soft); color: #7a5b00; }
-@media (prefers-color-scheme: dark) { .badge.y { color: var(--yellow); } }
-.translation { font-size: 20px; font-weight: 600; margin-top: 6px; }
-
-.section h3 {
-  font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
-  margin: 0 0 8px; font-weight: 700;
+/* ---------- search ---------- */
+.search {
+  display: flex; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 18px; padding: 6px 6px 6px 14px; box-shadow: var(--shadow-sm); margin: 4px 0 12px;
+  transition: border-color .2s, box-shadow .2s;
 }
-.item { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
-.item:first-of-type { border-top: 0; padding-top: 2px; }
-.item .body { flex: 1; min-width: 0; }
-.item .term { font-weight: 600; }
-.item .ua { margin-top: 1px; }
-.item .ex { font-size: 15px; color: var(--muted); font-style: italic; margin-top: 3px; }
-.check {
-  flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line);
-  background: transparent; padding: 0; margin-top: 1px; display: grid; place-items: center; color: #fff; font-size: 15px;
+.search:focus-within { border-color: var(--sage); box-shadow: 0 0 0 4px var(--sage-soft); }
+.search svg { color: var(--muted); }
+.search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: 500 17px var(--sans); color: var(--ink); padding: 8px 0; }
+.search input::placeholder { color: #b3ab9f; }
+.search button { padding: 11px 16px; border-radius: 13px; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+  background: var(--card); border: 1px solid var(--line); color: var(--ink-2); padding: 7px 13px;
+  border-radius: 999px; font: 500 14px var(--sans); box-shadow: none;
 }
-.check.on { background: var(--accent); border-color: var(--accent); }
-.check.done { background: var(--tan); border-color: var(--tan); }
-.tags { display: flex; gap: 6px; flex-wrap: wrap; }
-.tag { background: var(--bg); border-radius: 8px; padding: 4px 9px; font-size: 15px; }
-.tip { background: var(--yellow-soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+.chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chip .n { font-size: 12px; opacity: .65; margin-left: 2px; }
+.scroll-x { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 10px; margin: 0 -2px 4px; scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+.scroll-x .chip { flex: none; }
 
-.sticky-action {
-  position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 4;
-  padding: 10px 16px; display: none;
+/* ---------- hero / empty ---------- */
+.hero { text-align: center; padding: 18px 12px 8px; }
+.hero svg { width: 240px; max-width: 80%; height: auto; }
+.hero h3 { font: 600 26px/1.2 var(--serif); margin: 10px 0 6px; }
+.hero h3 em { color: var(--sage); }
+.hero p { color: var(--ink-2); margin: 0 auto 16px; max-width: 340px; }
+.try { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.floaty { animation: floaty 5s ease-in-out infinite; transform-origin: center; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-1deg); } }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.twinkle.d2 { animation-delay: .8s; } .twinkle.d3 { animation-delay: 1.6s; }
+@keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
+
+/* ---------- loading ---------- */
+.loading { text-align: center; padding: 40px 16px; }
+.shuffle { position: relative; width: 120px; height: 90px; margin: 0 auto 18px; }
+.shuffle span { position: absolute; inset: 0; border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow-sm); }
+.shuffle span:nth-child(1) { background: var(--sage); animation: sh1 1.6s ease-in-out infinite; }
+.shuffle span:nth-child(2) { background: var(--butter); animation: sh2 1.6s ease-in-out infinite; }
+.shuffle span:nth-child(3) { animation: sh3 1.6s ease-in-out infinite; display: grid; place-items: center; font: 700 30px var(--serif); color: var(--ink); }
+@keyframes sh1 { 0%,100% { transform: rotate(-9deg) translateX(-10px); } 50% { transform: rotate(-3deg) translateX(-26px); } }
+@keyframes sh2 { 0%,100% { transform: rotate(7deg) translateX(10px); } 50% { transform: rotate(12deg) translateX(26px); } }
+@keyframes sh3 { 0%,100% { transform: rotate(-1deg) translateY(0); } 50% { transform: rotate(1deg) translateY(-8px); } }
+.loading b { font: 600 20px var(--serif); display: block; margin-bottom: 4px; }
+.error { background: var(--clay-soft); color: #8d3b27; border-radius: 16px; padding: 14px 16px; font-size: 15px; display: flex; gap: 10px; align-items: flex-start; }
+
+/* ---------- flashcard (flip) ---------- */
+.stack { position: relative; margin: 8px 6px 18px; }
+.stack::before, .stack::after { content: ""; position: absolute; border-radius: 24px; z-index: 0; }
+.stack::before { inset: 14px 10px -10px 10px; background: var(--sage); transform: rotate(-2.2deg); opacity: .9; }
+.stack::after { inset: 8px 4px -6px 4px; background: var(--butter); transform: rotate(1.6deg); }
+.flip { position: relative; z-index: 1; perspective: 1600px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.flip-inner { display: grid; transition: transform .7s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+.flip.flipped .flip-inner { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  background: var(--card); border-radius: 24px; box-shadow: var(--shadow); border: 1px solid var(--line);
+  padding: 20px 22px 18px; min-height: 300px; display: flex; flex-direction: column; overflow: hidden; position: relative;
 }
-.sticky-action.show { display: block; }
-body.has-sticky main { padding-bottom: 90px; }
-.sticky-action button { width: 100%; max-width: 648px; display: block; margin: 0 auto; box-shadow: 0 6px 20px rgba(68,131,97,.35); }
+.face.back { transform: rotateY(180deg); }
+.face .corner { position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: var(--tan-soft); opacity: .7; }
+.face-top { display: flex; align-items: center; gap: 8px; position: relative; }
+.level { font: 700 12px var(--sans); letter-spacing: .04em; padding: 4px 9px; border-radius: 8px; background: var(--butter); color: #6d5720; }
+.pos { font: italic 500 15px var(--serif); color: var(--tan); }
+.speak { margin-left: auto; background: var(--sage-soft); color: var(--sage-deep); padding: 9px; border-radius: 12px; }
+.front-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 18px 0; }
+.front-word { font: 700 clamp(34px, 11vw, 50px)/1.05 var(--serif); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.front-ipa { margin-top: 10px; color: var(--muted); font-size: 16px; }
+.front-pron { margin-top: 2px; font: italic 500 16px var(--serif); color: var(--tan); }
+.face-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.face-foot .flipme { display: inline-flex; align-items: center; gap: 6px; }
+.back-head { font: 600 15px var(--serif); color: var(--muted); }
+.back-head b { color: var(--ink); font-size: 18px; }
+.back-def { font: 600 21px/1.3 var(--serif); margin: 10px 0 14px; }
+.back-group { margin-bottom: 12px; }
+.back-group .eyebrow { margin-bottom: 6px; }
+.back-group ul { list-style: none; margin: 0; padding: 0; }
+.back-group li { padding: 4px 0 4px 16px; position: relative; font-size: 15px; line-height: 1.35; }
+.back-group li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+.back-group.tan li::before { background: var(--tan); }
+.back-group li b { font-weight: 650; }
+.back-group li span { color: var(--ink-2); }
+.back-group li i { display: block; color: var(--muted); font-size: 13.5px; }
 
-.loading { text-align: center; padding: 36px 16px; }
-.spinner {
-  width: 34px; height: 34px; border: 3px solid var(--accent-soft); border-top-color: var(--accent);
-  border-radius: 50%; margin: 0 auto 12px; animation: spin 0.9s linear infinite;
+/* ---------- card composer ---------- */
+.add-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.add-bar .to { text-align: center; font-size: 14px; color: var(--muted); display: flex; justify-content: center; align-items: center; gap: 6px; }
+.add-bar select { font: 600 14px var(--sans); color: var(--sage-deep); border: 0; background: transparent; padding: 2px; -webkit-appearance: none; appearance: none; text-decoration: underline dotted; text-underline-offset: 3px; }
+.pick { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; border-top: 1px solid var(--line); cursor: pointer; }
+.pick:first-of-type { border-top: 0; padding-top: 2px; }
+.tick {
+  flex: none; width: 26px; height: 26px; border-radius: 9px; border: 2px solid #d9d1c3; display: grid; place-items: center;
+  color: #fff; transition: .15s; margin-top: 1px; background: #fff;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
-.error { background: #fdecea; color: #8a1c12; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
-@media (prefers-color-scheme: dark) { .error { background: #3b0f0b; color: #fca5a5; } }
-.empty { text-align: center; color: var(--muted); padding: 40px 16px; }
-.empty .big { font-size: 44px; margin-bottom: 6px; }
+.pick.on .tick { background: var(--sage); border-color: var(--sage); }
+.pick.tan.on .tick { background: var(--tan); border-color: var(--tan); }
+.tick svg { width: 16px; height: 16px; stroke-width: 3; opacity: 0; }
+.pick.on .tick svg { opacity: 1; }
+.pick .body { flex: 1; min-width: 0; }
+.pick .ph { font-weight: 650; display: flex; align-items: center; gap: 4px; }
+.pick .ph button { padding: 2px 4px; background: transparent; color: var(--muted); }
+.pick .mn { color: var(--ink-2); font-size: 15px; }
+.pick .ex { color: var(--muted); font-size: 14px; font-style: italic; margin-top: 2px; }
 
-.list-item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
-.list-item:first-child { border-top: 0; }
-.list-item .body { flex: 1; min-width: 0; }
-.list-item .t { font-weight: 600; overflow-wrap: anywhere; }
-.list-item .d { color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
-.pill { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--yellow-soft); color: #7a5b00; }
-.pill.ok { background: #dcfce7; color: #166534; }
-@media (prefers-color-scheme: dark) { .pill { color: var(--yellow); } .pill.ok { background: #052e16; color: #86efac; } }
+/* ---------- details ---------- */
+.meaning { padding: 10px 0; border-top: 1px solid var(--line); }
+.meaning:first-of-type { border-top: 0; padding-top: 0; }
+.meaning .tag { font: italic 500 14px var(--serif); color: var(--tan); margin-right: 4px; }
+.meaning .ex { color: var(--muted); font-style: italic; font-size: 14.5px; margin-top: 2px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills .chip { background: var(--paper); }
+.fam { display: flex; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); font-size: 15px; }
+.fam:first-of-type { border-top: 0; }
+.fam b { font-weight: 650; } .fam i { color: var(--tan); font-family: var(--serif); }
+.tip { display: flex; gap: 12px; background: linear-gradient(135deg, #fbf3dc, #f7ebd3); border-radius: 18px; padding: 16px; font-size: 15px; color: #5f4a22; border: 1px solid #efe0bd; margin-bottom: 14px; }
+.tip svg { color: #b58a2e; margin-top: 1px; }
+.meta-row { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 13px; padding: 0 4px; }
 
-.seg { display: flex; background: var(--line); border-radius: 10px; padding: 2px; margin-bottom: 12px; }
-.seg button { flex: 1; background: transparent; color: var(--text); padding: 7px; font-size: 15px; border-radius: 8px; font-weight: 500; }
-.seg button.on { background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
-
-label.field { display: block; margin-bottom: 14px; }
-label.field span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
-label.field input, label.field select {
-  width: 100%; font-size: 16px; padding: 11px 12px; border-radius: 10px;
-  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+/* ---------- deck ---------- */
+.deck-head { display: flex; align-items: flex-end; justify-content: space-between; margin: 4px 2px 12px; }
+.deck-head .big { font: 700 34px/1 var(--serif); }
+.deck-head .lbl { color: var(--muted); font-size: 13px; }
+.seg { display: inline-flex; background: #efe9df; border-radius: 12px; padding: 3px; }
+.seg button { background: transparent; color: var(--ink-2); padding: 7px 14px; font-size: 14px; border-radius: 10px; font-weight: 500; }
+.seg button.on { background: var(--card); color: var(--ink); box-shadow: var(--shadow-sm); font-weight: 650; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.mini {
+  background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; box-shadow: var(--shadow-sm);
+  cursor: pointer; position: relative; min-height: 136px; display: flex; flex-direction: column; text-align: left; color: var(--ink);
+  font: inherit; align-items: stretch; justify-content: flex-start; gap: 0; transition: transform .15s;
 }
-div.field { margin-bottom: 16px; }
-.field-label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.mini::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: -5px; height: 10px; border-radius: 0 0 14px 14px; background: #efe8dc; z-index: -1; }
+.mini .w { font: 700 20px/1.15 var(--serif); overflow-wrap: anywhere; }
+.mini .d { color: var(--ink-2); font-size: 13.5px; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mini .m { margin-top: auto; padding-top: 10px; display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.badge { font: 700 11px var(--sans); padding: 3px 7px; border-radius: 7px; background: var(--butter); color: #6d5720; }
+.badge.ok { background: var(--sage-soft); color: var(--sage-deep); }
+.mini .badge { position: absolute; top: 12px; right: 12px; }
+.empty { text-align: center; padding: 26px 16px 10px; color: var(--ink-2); }
+.empty svg { width: 170px; height: auto; }
+.empty b { display: block; font: 600 20px var(--serif); color: var(--ink); margin: 8px 0 4px; }
+
+/* ---------- words list ---------- */
+.wrow { display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-top: 1px solid var(--line); cursor: pointer; }
+.wrow:first-child { border-top: 0; }
+.wrow .ini { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font: 700 18px var(--serif); background: var(--sage-soft); color: var(--sage-deep); flex: none; }
+.wrow:nth-child(3n+2) .ini { background: var(--tan-soft); color: #8a6a40; }
+.wrow:nth-child(3n) .ini { background: var(--clay-soft); color: var(--clay); }
+.wrow .body { flex: 1; min-width: 0; }
+.wrow .t { font: 650 17px var(--serif); }
+.wrow .d { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.filter { width: 100%; font: 16px var(--sans); padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); margin-bottom: 12px; outline: none; color: var(--ink); }
+.filter:focus { border-color: var(--sage); }
+
+/* ---------- settings ---------- */
+.field { display: block; margin-bottom: 18px; }
+.field > .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+.keybox { display: flex; gap: 8px; }
+.keybox input { flex: 1; min-width: 0; font: 16px var(--sans); padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); outline: none; }
+.keybox input:focus { border-color: var(--sage); }
 .models { display: grid; gap: 8px; }
-.model {
-  display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px;
-  border: 1px solid var(--line); background: var(--bg); cursor: pointer;
-}
-.model:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
-.model input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 0; }
+.model { display: flex; align-items: center; gap: 12px; padding: 13px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--paper); cursor: pointer; transition: .15s; }
+.model:has(input:checked) { border-color: var(--sage); background: var(--sage-soft); }
+.model input { width: 20px; height: 20px; accent-color: var(--sage); flex: none; margin: 0; }
 .m-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.m-price { text-align: right; font-weight: 700; font-size: 16px; white-space: nowrap; }
-.m-price small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
-.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
-.toggle input { width: 22px; height: 22px; accent-color: var(--accent); }
-ol.steps { padding-left: 20px; margin: 8px 0 0; }
-ol.steps li { margin-bottom: 6px; }
-code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: 14px; }
+.m-body b { font: 650 16px var(--serif); }
+.m-price { text-align: right; font: 700 17px var(--serif); white-space: nowrap; }
+.m-price small { display: block; font: 500 11.5px var(--sans); color: var(--muted); }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.toggle input { width: 22px; height: 22px; accent-color: var(--sage); }
+.hint { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
 
+/* ---------- tab bar ---------- */
 nav.tabs {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
-  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-top: 1px solid var(--line);
+  position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); z-index: 6;
+  display: flex; padding: 6px; max-width: 480px; margin: 0 auto;
+  background: rgba(255, 253, 249, .88); backdrop-filter: saturate(160%) blur(18px); -webkit-backdrop-filter: saturate(160%) blur(18px);
+  border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow);
 }
 nav.tabs button {
-  flex: 1; background: transparent; color: var(--muted); padding: 4px 0; font-size: 11px; font-weight: 500;
-  display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+  flex: 1; background: transparent; color: var(--muted); padding: 7px 0 6px; font-size: 11px; font-weight: 600;
+  flex-direction: column; gap: 3px; position: relative; border-radius: 16px;
 }
-nav.tabs button .ic { font-size: 22px; line-height: 1.1; }
-nav.tabs button.on { color: var(--accent); }
-nav.tabs .count {
-  position: absolute; top: 0; left: 50%; margin-left: 8px; background: var(--danger); color: #fff;
-  font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 5px; min-width: 18px; line-height: 18px;
-}
+nav.tabs button.on { color: var(--sage-deep); background: var(--sage-soft); }
+nav.tabs .count { position: absolute; top: 2px; left: 50%; margin-left: 6px; background: var(--clay); color: #fff; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 0 5px; min-width: 17px; line-height: 17px; }
 
-.toast {
-  position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
-  background: rgba(17,24,39,.92); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 15px;
-  opacity: 0; pointer-events: none; transition: .25s; z-index: 20; max-width: calc(100% - 32px); text-align: center;
+/* ---------- sheets ---------- */
+.backdrop { position: fixed; inset: 0; background: rgba(45, 42, 38, .32); z-index: 20; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.backdrop.show { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--paper); border-radius: 26px 26px 0 0;
+  max-height: 92vh; overflow-y: auto; padding: 10px 18px calc(22px + env(safe-area-inset-bottom));
+  transform: translateY(105%); transition: transform .35s cubic-bezier(.2, .8, .2, 1); max-width: 640px; margin: 0 auto;
+  box-shadow: 0 -10px 40px rgba(70, 55, 30, .18);
 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.sheet.show { transform: none; }
+.grab { width: 40px; height: 5px; border-radius: 3px; background: #ddd4c5; margin: 0 auto 12px; }
+.sheet h3 { font: 700 24px var(--serif); margin: 0 0 4px; }
+.fmt { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+.fmt label { border: 1.5px solid var(--line); border-radius: 16px; padding: 12px; background: var(--card); cursor: pointer; }
+.fmt label:has(input:checked) { border-color: var(--sage); background: var(--sage-soft); }
+.fmt input { display: none; }
+.fmt b { display: block; font: 650 15px var(--serif); }
+.fmt span { font-size: 12.5px; color: var(--muted); }
+.preview { background: var(--card); border: 1px dashed #d9cfbf; border-radius: 14px; padding: 12px; font: 12.5px/1.45 ui-monospace, "SF Mono", Menlo, monospace; white-space: pre-wrap; color: var(--ink-2); max-height: 170px; overflow: auto; margin-bottom: 14px; }
+.preview .sep { color: var(--clay); font-weight: 700; }
+.preview .tab { color: var(--sage); }
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 16px 0 0; }
+ol.steps li { counter-increment: s; position: relative; padding: 0 0 12px 38px; font-size: 14.5px; color: var(--ink-2); }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 26px; height: 26px; border-radius: 50%; background: var(--tan-soft); color: #8a6a40; font: 700 13px var(--sans); display: grid; place-items: center; }
+code, kbd { font: 600 13px ui-monospace, "SF Mono", Menlo, monospace; background: var(--butter); color: #5f4a22; padding: 1px 6px; border-radius: 6px; }
 
-/* Flashcard study */
-.study {
-  position: fixed; inset: 0; z-index: 30; background: var(--bg); display: none; flex-direction: column;
-  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
-}
+/* ---------- study ---------- */
+.study { position: fixed; inset: 0; z-index: 30; background: var(--paper); display: none; flex-direction: column; padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 16px); background-image: radial-gradient(var(--dot) 1px, transparent 1.2px); background-size: 20px 20px; }
 .study.show { display: flex; }
-.study .top { display: flex; justify-content: space-between; align-items: center; }
-.flip {
-  flex: 1; margin: 16px 0; background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
-  display: grid; place-items: center; text-align: center; padding: 24px; font-size: 26px; font-weight: 600;
-  overflow-wrap: anywhere; cursor: pointer; user-select: none; -webkit-user-select: none;
-}
-.flip.back { background: var(--accent-soft); font-weight: 500; font-size: 22px; }
-.flip small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.study .top { display: flex; align-items: center; gap: 10px; }
+.bar { flex: 1; height: 6px; background: #ece4d6; border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--sage); border-radius: 3px; transition: width .3s; }
+.study .stage { flex: 1; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; padding: 16px 0; }
+.study .face { min-height: 380px; }
+
+.toast { position: fixed; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(16px); background: var(--ink); color: var(--paper); padding: 11px 16px; border-radius: 14px; font-size: 14.5px; opacity: 0; pointer-events: none; transition: .25s; z-index: 40; max-width: calc(100% - 32px); text-align: center; display: flex; gap: 8px; align-items: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 </style>
 </head>
 <body>
 
-<header><h1 id="title">Word <em>by word</em></h1></header>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true">
+      <rect x="6" y="9" width="26" height="20" rx="5" fill="#4f7f64" transform="rotate(-10 19 19)"/>
+      <rect x="8" y="10" width="26" height="20" rx="5" fill="#f3dfa6" transform="rotate(6 21 20)"/>
+      <rect x="7" y="11" width="26" height="20" rx="5" fill="#fffdf9" stroke="#e2d9ca"/>
+      <text x="20" y="26" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="700" font-size="13" fill="#2d2a26">Aa</text>
+    </svg>
+    <h1 id="title">Word <em>by</em> word</h1>
+  </div>
+</header>
 
 <main>
   <!-- SEARCH -->
   <section class="view active" id="view-search">
     <form class="search" id="searchForm" autocomplete="off">
-      <input id="q" type="search" enterkeyhint="search" placeholder="English word…" autocapitalize="off" autocorrect="off" spellcheck="false">
-      <button type="submit" id="goBtn">Search</button>
+      <svg class="i"><use href="#i-search"/></svg>
+      <input id="q" type="search" enterkeyhint="search" placeholder="Type an English word…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" id="goBtn">Look up</button>
     </form>
     <div class="chips" id="recent"></div>
     <div id="result"></div>
   </section>
 
-  <!-- CARDS -->
-  <section class="view" id="view-cards">
-    <label class="field">
-      <span>Collection (= one Quizlet set)</span>
-      <select id="setPick"></select>
-    </label>
-    <div class="seg" id="cardFilter">
-      <button data-f="new" class="on">New</button>
-      <button data-f="all">All</button>
+  <!-- DECK -->
+  <section class="view" id="view-deck">
+    <div class="scroll-x" id="sets"></div>
+    <div class="deck-head">
+      <div><div class="big" id="deckCount">0</div><div class="lbl" id="deckLbl">cards</div></div>
+      <div class="seg" id="deckFilter"><button data-f="new" class="on">New</button><button data-f="all">All</button></div>
     </div>
-    <div class="row" style="margin-bottom:12px">
-      <button id="exportBtn">Copy for Quizlet</button>
-      <button class="secondary" id="studyBtn">Practice</button>
+    <div class="row">
+      <button id="exportBtn"><svg class="i sm"><use href="#i-export"/></svg>Export</button>
+      <button class="tan" id="studyBtn"><svg class="i sm"><use href="#i-play"/></svg>Practice</button>
     </div>
-    <div class="row" style="margin-bottom:12px">
-      <button class="secondary" id="shareBtn">Share…</button>
-      <button class="secondary" id="markBtn">Mark as exported</button>
-    </div>
-    <div class="card" id="cardList"></div>
-    <details class="card small">
-      <summary><b>How to add cards to Quizlet</b></summary>
-      <ol class="steps">
-        <li>Tap <b>“Copy for Quizlet”</b>.</li>
-        <li>Open <b>quizlet.com</b> in Safari (import is only on the website; if you can’t see it, tap “aA” → “Request Desktop Website”).</li>
-        <li><b>Create → Flashcard set</b>, give it the same name as the collection here, then tap <b>+ Import</b>.</li>
-        <li>Paste the text. “Between term and definition”: <b>Tab</b>. “Between cards”: <b>New line</b>.</li>
-        <li>Tap <b>Import</b>, then <b>Create</b>. Come back here and tap “Mark as exported”.</li>
-        <li>Next time, for the same collection: open the set in Quizlet → <b>Edit → + Import</b> and paste only the new cards.</li>
-      </ol>
-    </details>
+    <div id="deckGrid"></div>
   </section>
 
-  <!-- DICTIONARY -->
-  <section class="view" id="view-dict">
-    <div class="card" id="dictList"></div>
+  <!-- WORDS -->
+  <section class="view" id="view-words">
+    <input class="filter" id="wordFilter" type="search" placeholder="Filter your words…" autocapitalize="off" autocorrect="off">
+    <div class="panel" id="wordList"></div>
   </section>
 
   <!-- SETTINGS -->
   <section class="view" id="view-settings">
-    <div class="card">
+    <div class="panel">
       <label class="field">
-        <span>Claude API key</span>
-        <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <span class="lbl">Claude API key</span>
+        <span class="keybox">
+          <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button class="soft icon" type="button" id="keyEye" aria-label="Show key"><svg class="i sm"><use href="#i-eye"/></svg></button>
+        </span>
+        <span class="hint">Stored only on this phone and sent only to api.anthropic.com.</span>
       </label>
       <div class="field">
-        <span class="field-label">Model</span>
-        <div class="models" id="modelPick">
+        <span class="lbl">Model</span>
+        <div class="models">
           <label class="model">
             <input type="radio" name="model" value="claude-haiku-4-5">
-            <span class="m-body"><b>Claude Haiku 4.5</b><span class="muted small">Cheapest and fastest — plenty for vocabulary</span></span>
+            <span class="m-body"><b>Claude Haiku 4.5</b><span class="muted small">Cheapest &amp; fastest — plenty for vocabulary</span></span>
             <span class="m-price">≈ $0.006<small>per word</small><small>≈ $0.60 / 100</small></span>
           </label>
           <label class="model">
@@ -295,26 +396,20 @@ nav.tabs .count {
             <span class="m-price">≈ $0.04<small>per word</small><small>≈ $4 / 100</small></span>
           </label>
         </div>
-        <p class="hint">Estimates. The exact cost of each lookup is shown under the word.</p>
+        <p class="hint">Estimates. The exact cost of every lookup is shown under the word.</p>
       </div>
-      <label class="field">
-        <span>Pronunciation</span>
-        <select id="accent">
-          <option value="en-GB">British</option>
-          <option value="en-US">American</option>
-        </select>
-      </label>
-      <div class="toggle"><span>Add example sentences to cards</span><input type="checkbox" id="withExamples"></div>
-      <div class="row" style="margin-top:12px">
-        <button id="saveSettings">Save</button>
+      <div class="field">
+        <span class="lbl">Pronunciation</span>
+        <div class="seg" id="accentSeg"><button type="button" data-a="en-GB">🇬🇧 British</button><button type="button" data-a="en-US">🇺🇸 American</button></div>
       </div>
-      <p class="hint">The key is stored only on this phone and is sent only to api.anthropic.com.</p>
+      <div class="toggle"><span>Example sentences on cards</span><input type="checkbox" id="withExamples"></div>
+      <button id="saveSettings" style="width:100%;margin-top:10px">Save</button>
     </div>
-    <div class="card">
-      <div class="section"><h3>Backup</h3></div>
+    <div class="panel">
+      <p class="eyebrow tan"><span class="dot"></span>Backup</p>
       <div class="row">
-        <button class="secondary" id="backupBtn">Save backup</button>
-        <button class="secondary" id="restoreBtn">Restore</button>
+        <button class="soft" id="backupBtn"><svg class="i sm"><use href="#i-export"/></svg>Save backup</button>
+        <button class="soft" id="restoreBtn"><svg class="i sm"><use href="#i-import"/></svg>Restore</button>
       </div>
       <input type="file" id="restoreFile" accept="application/json,.json" hidden>
       <p class="hint" id="stats"></p>
@@ -322,29 +417,56 @@ nav.tabs .count {
   </section>
 </main>
 
-<div class="sticky-action" id="stickyAction"><button id="makeCardsBtn">Create cards</button></div>
-
 <nav class="tabs" id="tabs">
-  <button data-v="search" class="on"><span class="ic">🔎</span>Search</button>
-  <button data-v="cards"><span class="ic">🗂️</span>Cards<span class="count" id="newCount" hidden></span></button>
-  <button data-v="dict"><span class="ic">📚</span>Words</button>
-  <button data-v="settings"><span class="ic">⚙️</span>Settings</button>
+  <button data-v="search" class="on"><svg class="i"><use href="#i-search"/></svg>Look up</button>
+  <button data-v="deck"><svg class="i"><use href="#i-cards"/></svg>Deck<span class="count" id="newCount" hidden></span></button>
+  <button data-v="words"><svg class="i"><use href="#i-book"/></svg>Words</button>
+  <button data-v="settings"><svg class="i"><use href="#i-sliders"/></svg>Settings</button>
 </nav>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="sheet" id="sheet"></div>
 
 <div class="study" id="study">
   <div class="top">
-    <button class="ghost" id="studyClose">Close</button>
-    <span class="muted" id="studyPos"></span>
-    <button class="ghost" id="studyShuffle">Shuffle</button>
+    <button class="ghost icon" id="studyClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="bar"><i id="studyBar"></i></div>
+    <span class="muted small" id="studyPos"></span>
+    <button class="ghost icon" id="studyShuffle" aria-label="Shuffle"><svg class="i"><use href="#i-shuffle"/></svg></button>
   </div>
-  <div class="flip" id="flip"></div>
+  <div class="stage" id="studyStage"></div>
   <div class="row">
-    <button class="secondary" id="studyPrev">←</button>
-    <button id="studyNext">Next →</button>
+    <button class="soft" id="studyPrev"><svg class="i"><use href="#i-left"/></svg></button>
+    <button id="studyNext" style="flex:3">Next<svg class="i sm"><use href="#i-right"/></svg></button>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3.5" y="7" width="13" height="13" rx="2.5"/><path d="M7.5 4h10A2.5 2.5 0 0 1 20 6.5v10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5Z"/><path d="M12 6.5v13"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4"/><path d="M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.5v13l11-6.5-11-6.5Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3.5c4 0 5 10 9 10H20M4 17h3.5c1.5 0 2.5-1.4 3.3-3M16.5 7H20M13.2 10c.8-1.6 1.8-3 3.3-3"/><path d="m18 4.5 2.5 2.5L18 9.5M18 14.5l2.5 2.5-2.5 2.5"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3Z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></symbol>
+</svg>
 
 <script type="module">
 // The SDK is loaded lazily so the app opens instantly (and offline) even before the CDN responds.
@@ -364,24 +486,26 @@ const store = {
   },
 };
 let settings = Object.assign(
-  { apiKey: "", model: "claude-haiku-4-5", accent: "en-GB", withExamples: true, activeSet: "My words" },
+  { apiKey: "", model: "claude-haiku-4-5", accent: "en-GB", withExamples: false, activeSet: "My words", exportFormat: "rich" },
   store.get("slovo.settings", {})
 );
-let words = store.get("slovo.words", {});   // key -> { entry, addedAt }
-let cards = store.get("slovo.cards", []);   // { id, wordKey, term, def, exported, createdAt }
+let words = store.get("slovo.words", {});  // key -> { entry, addedAt }
+let deck = store.get("slovo.deck", []);    // one card per word: { id, word, pos, ipa, pron, level, definition, collocations, idioms, set, exported, createdAt, updatedAt }
 let recent = store.get("slovo.recent", []);
+const saveSettings = () => store.set("slovo.settings", settings);
 const saveWords = () => store.set("slovo.words", words);
-const saveCards = () => { store.set("slovo.cards", cards); updateBadge(); };
+const saveDeck = () => { store.set("slovo.deck", deck); updateBadge(); };
 
 // ---------- helpers ----------
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const keyOf = (w) => w.trim().toLowerCase();
-const cardsWord = (n) => `${n} card${n === 1 ? "" : "s"}`;
+const keyOf = (w) => String(w).trim().toLowerCase();
+const icon = (name, cls = "") => `<svg class="i ${cls}"><use href="#i-${name}"/></svg>`;
+const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 let toastTimer;
 function toast(msg) {
   const t = $("#toast"); t.textContent = msg; t.classList.add("show");
-  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2300);
 }
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -394,23 +518,62 @@ function speak(text) {
   speechSynthesis.speak(u);
 }
 
-// ---------- tabs ----------
-const titles = { search: "Word <em>by word</em>", cards: "Cards", dict: "My words", settings: "Settings" };
+// ---------- illustrations ----------
+const ART_CARDS = `
+<svg viewBox="0 0 260 190" aria-hidden="true">
+  <ellipse cx="130" cy="176" rx="88" ry="9" fill="#efe7da"/>
+  <g class="floaty">
+    <rect x="58" y="38" width="138" height="96" rx="16" fill="#4f7f64" transform="rotate(-11 127 86)"/>
+    <rect x="64" y="40" width="138" height="96" rx="16" fill="#f3dfa6" transform="rotate(8 133 88)"/>
+    <rect x="60" y="42" width="138" height="96" rx="16" fill="#fffdf9" stroke="#e5dccd" stroke-width="1.5" transform="rotate(-2 129 90)"/>
+    <g transform="rotate(-2 129 90)">
+      <text x="129" y="100" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="40" font-weight="700" fill="#2d2a26">Aa</text>
+      <path d="M104 112c12 5 38 5 50 0" stroke="#4f7f64" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="80" cy="60" r="4" fill="#c2694f"/>
+    </g>
+  </g>
+  <g transform="translate(196 132) rotate(-35)">
+    <rect x="0" y="0" width="54" height="11" rx="2.5" fill="#c2694f"/>
+    <rect x="42" y="0" width="12" height="11" rx="2" fill="#f5ecdf"/>
+    <path d="M0 0 L-12 5.5 L0 11 Z" fill="#f3dfa6"/><path d="M-8 3.6 L-12 5.5 L-8 7.4Z" fill="#2d2a26"/>
+  </g>
+  <path class="twinkle" d="M40 50l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#b08a5a"/>
+  <path class="twinkle d2" d="M222 38l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z" fill="#4f7f64"/>
+  <path class="twinkle d3" d="M30 128l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#c2694f"/>
+</svg>`;
+const ART_BOX = `
+<svg viewBox="0 0 200 140" aria-hidden="true">
+  <ellipse cx="100" cy="128" rx="70" ry="7" fill="#efe7da"/>
+  <rect x="50" y="30" width="100" height="66" rx="12" fill="none" stroke="#d6cbb8" stroke-width="2" stroke-dasharray="6 6" transform="rotate(-6 100 63)"/>
+  <rect x="55" y="40" width="90" height="62" rx="12" fill="#fffdf9" stroke="#e5dccd" stroke-width="1.5" transform="rotate(4 100 71)"/>
+  <path d="M86 71h28M100 57v28" stroke="#4f7f64" stroke-width="4" stroke-linecap="round" transform="rotate(4 100 71)"/>
+  <path class="twinkle" d="M160 30l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#b08a5a"/>
+</svg>`;
+const ART_BOOK = `
+<svg viewBox="0 0 200 140" aria-hidden="true">
+  <ellipse cx="100" cy="126" rx="70" ry="7" fill="#efe7da"/>
+  <path d="M100 42c-16-10-40-12-60-8v74c20-4 44-2 60 8 16-10 40-12 60-8V34c-20-4-44-2-60 8Z" fill="#fffdf9" stroke="#e0d6c5" stroke-width="2"/>
+  <path d="M100 42v74" stroke="#e0d6c5" stroke-width="2"/>
+  <path d="M54 56h32M54 68h26M54 80h30M114 56h32M114 68h22" stroke="#e6ddcf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M130 30v34l8-6 8 6V30" fill="#c2694f"/>
+</svg>`;
+
+// ---------- navigation ----------
+const titles = { search: "Word <em>by</em> word", deck: "Your <em>deck</em>", words: "Your <em>words</em>", settings: "Settings" };
 let currentView = "search";
 function show(v) {
   currentView = v;
   document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === "view-" + v));
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
   $("#title").innerHTML = titles[v];
-  if (v === "cards") renderCards();
-  if (v === "dict") renderDict();
+  if (v === "deck") renderDeck();
+  if (v === "words") renderWords();
   if (v === "settings") renderSettings();
-  updateSticky();
   window.scrollTo(0, 0);
 }
 $("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
 function updateBadge() {
-  const n = cards.filter((c) => !c.exported).length;
+  const n = deck.filter((c) => !c.exported).length;
   const el = $("#newCount"); el.hidden = n === 0; el.textContent = n;
 }
 
@@ -511,9 +674,70 @@ function describeError(err) {
   return err?.message || String(err);
 }
 
-// ---------- search ----------
-let current = null;        // { key, entry }
-let selected = new Set();  // candidate ids selected for cards
+// ---------- the flashcard ----------
+// A card is a snapshot: the word, its short definition, and the chosen collocations and idioms.
+function cardFromEntry(key, e, pick) {
+  return {
+    id: key,
+    word: e.word,
+    pos: (e.parts_of_speech || []).join(", "),
+    ipa: e.ipa || "",
+    pron: e.pronunciation || "",
+    level: e.level || "",
+    definition: e.short_definition || e.meanings?.[0]?.definition || "",
+    collocations: (e.collocations || []).filter((_, i) => pick.c.has(i)).map(({ phrase, meaning, example }) => ({ phrase, meaning, example })),
+    idioms: (e.idioms || []).filter((_, i) => pick.i.has(i)).map(({ phrase, meaning, example }) => ({ phrase, meaning, example })),
+  };
+}
+const cardSig = (c) => JSON.stringify([c.definition, c.collocations.map((x) => x.phrase), c.idioms.map((x) => x.phrase)]);
+
+function flipCard(c, { hint = true } = {}) {
+  const list = (items, cls, label) => items.length ? `
+    <div class="back-group ${cls}">
+      <p class="eyebrow ${cls}"><span class="dot"></span>${label}</p>
+      <ul>${items.map((x) => `<li><b>${esc(x.phrase)}</b> <span>– ${esc(x.meaning)}</span>${settings.withExamples && x.example ? `<i>“${esc(x.example)}”</i>` : ""}</li>`).join("")}</ul>
+    </div>` : "";
+  const counts = [c.collocations.length && plural(c.collocations.length, "collocation"), c.idioms.length && plural(c.idioms.length, "idiom")].filter(Boolean).join(" · ");
+  return `
+  <div class="stack">
+    <div class="flip" data-flip>
+      <div class="flip-inner">
+        <div class="face front">
+          <div class="corner"></div>
+          <div class="face-top">
+            ${c.level ? `<span class="level">${esc(c.level)}</span>` : ""}
+            ${c.pos ? `<span class="pos">${esc(c.pos)}</span>` : ""}
+            <button class="speak" data-say="${esc(c.word)}" aria-label="Pronounce">${icon("speaker", "sm")}</button>
+          </div>
+          <div class="front-body">
+            <div class="front-word">${esc(c.word)}</div>
+            ${c.ipa ? `<div class="front-ipa">${esc(c.ipa)}</div>` : ""}
+            ${c.pron ? `<div class="front-pron">${esc(c.pron)}</div>` : ""}
+          </div>
+          <div class="face-foot"><span class="flipme">${icon("flip", "sm")}${hint ? "Tap to flip" : ""}</span><span>${esc(counts)}</span></div>
+        </div>
+        <div class="face back">
+          <div class="back-head"><b>${esc(c.word)}</b> ${c.pos ? `· <i>${esc(c.pos)}</i>` : ""}</div>
+          <div class="back-def">${esc(c.definition)}</div>
+          ${list(c.collocations, "", "Collocations")}
+          ${list(c.idioms, "tan", "Idioms &amp; phrasal verbs")}
+          <div class="face-foot" style="margin-top:auto"><span class="flipme">${icon("flip", "sm")}${hint ? "Tap to flip back" : ""}</span><span>Quizlet card</span></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+// Flip any card on tap (but let buttons inside it work).
+document.addEventListener("click", (e) => {
+  const say = e.target.closest("[data-say]");
+  if (say) { e.stopPropagation(); speak(say.dataset.say); return; }
+  const f = e.target.closest("[data-flip]");
+  if (f && !e.target.closest("button")) f.classList.toggle("flipped");
+}, true);
+
+// ---------- look up ----------
+let current = null;             // { key, entry }
+let pick = { c: new Set(), i: new Set() };
 
 $("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); search($("#q").value); });
 $("#recent").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { $("#q").value = b.dataset.w; search(b.dataset.w); } });
@@ -521,6 +745,23 @@ $("#recent").addEventListener("click", (e) => { const b = e.target.closest(".chi
 function renderRecent() {
   $("#recent").innerHTML = recent.slice(0, 8).map((w) => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("");
 }
+function renderHome() {
+  current = null;
+  if (!settings.apiKey) {
+    $("#result").innerHTML = `<div class="hero">${ART_CARDS}<h3>One word. <em>One perfect card.</em></h3>
+      <p>Look up any English word and get its definition, the three most common collocations and its idioms — all on a single Quizlet flashcard.</p>
+      <button id="toSettings">${icon("sliders", "sm")}Add your Claude API key</button></div>`;
+    $("#toSettings").addEventListener("click", () => show("settings"));
+  } else {
+    $("#result").innerHTML = `<div class="hero">${ART_CARDS}<h3>What word are we <em>learning</em> today?</h3>
+      <p>Type it above — you’ll get one rich flashcard ready for Quizlet.</p>
+      <div class="try">${["serendipity", "reluctant", "breakthrough", "take"].map((w) => `<button class="chip" data-try="${w}">${w}</button>`).join("")}</div></div>`;
+  }
+}
+$("#result").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-try]");
+  if (t) { $("#q").value = t.dataset.try; search(t.dataset.try); }
+});
 
 async function search(raw, { force = false } = {}) {
   const q = raw.trim();
@@ -529,13 +770,14 @@ async function search(raw, { force = false } = {}) {
   const key = keyOf(q);
   if (!force && words[key]) { openEntry(key); return; }
   if (!settings.apiKey) {
-    $("#result").innerHTML = `<div class="error">First add your Claude API key in <b>Settings</b>.</div>`;
+    $("#result").innerHTML = `<div class="error">${icon("alert")}<div>First add your Claude API key in <b>Settings</b>.</div></div>`;
     return;
   }
   inflight?.abort?.();
-  current = null; updateSticky();
+  current = null;
   $("#goBtn").disabled = true;
-  $("#result").innerHTML = `<div class="card loading"><div class="spinner"></div><div>Looking up “${esc(q)}”…</div><div class="small muted" id="prog">This usually takes 10–30 seconds</div></div>`;
+  $("#result").innerHTML = `<div class="loading"><div class="shuffle"><span></span><span></span><span>Aa</span></div>
+    <b>Writing the card for “${esc(q)}”…</b><div class="small muted" id="prog">Usually takes 5–20 seconds</div></div>`;
   try {
     const entry = await lookup(q, (n) => { const p = $("#prog"); if (p) p.textContent = `Received ${n} characters…`; });
     const k = keyOf(entry.word || q);
@@ -547,316 +789,369 @@ async function search(raw, { force = false } = {}) {
     openEntry(k);
   } catch (err) {
     if (err?.name === "AbortError" || (Anthropic && err instanceof Anthropic.APIUserAbortError)) return;
-    $("#result").innerHTML = `<div class="error">${esc(describeError(err))}</div>`;
+    $("#result").innerHTML = `<div class="error">${icon("alert")}<div>${esc(describeError(err))}</div></div>`;
   } finally {
     $("#goBtn").disabled = false;
   }
-}
-
-// Flashcards per word: the definition, the top 3 collocations, and idioms/phrasal verbs. id is stable so re-adding doesn't duplicate.
-function candidates(key, e) {
-  const ex = (s) => (settings.withExamples && s ? ` — “${s}”` : "");
-  const list = [];
-  const pos = (e.parts_of_speech || []).join(", ");
-  list.push({ id: `${key}|main`, group: "main", term: `${e.word}${pos ? ` (${pos})` : ""}`, def: e.short_definition || e.meanings?.[0]?.definition || "" });
-  for (const [group, tag] of [["collocations", "c"], ["idioms", "i"]]) {
-    (e[group] || []).forEach((x) => list.push({ id: `${key}|${tag}|${keyOf(x.phrase)}`, group, term: `${x.phrase}${ex(x.example)}`, def: x.meaning }));
-  }
-  return list;
 }
 
 function openEntry(key) {
   const rec = words[key];
   if (!rec) return;
   current = { key, entry: rec.entry };
-  const have = new Set(cards.map((c) => c.id));
-  selected = new Set(candidates(key, rec.entry).filter((c) => !have.has(c.id)).map((c) => c.id));
-  renderEntry();
+  const e = rec.entry;
+  const existing = deck.find((c) => c.id === key);
+  const idx = (arr, chosen) => new Set((arr || []).map((x, i) => [x, i]).filter(([x]) => !chosen || chosen.some((y) => y.phrase === x.phrase)).map(([, i]) => i));
+  pick = { c: idx(e.collocations, existing?.collocations), i: idx(e.idioms, existing?.idioms) };
   show("search");
+  renderEntry();
 }
 
-function checkBtn(id, have) {
-  if (have.has(id)) return `<button class="check done" title="Already in your cards" disabled>✓</button>`;
-  const on = selected.has(id);
-  return `<button class="check ${on ? "on" : ""}" data-id="${esc(id)}" aria-label="Add to cards">${on ? "✓" : ""}</button>`;
+function setOptions() {
+  const names = [...new Set([settings.activeSet, ...deck.map((c) => c.set || "My words")])];
+  return names.map((n) => `<option value="${esc(n)}" ${n === settings.activeSet ? "selected" : ""}>${esc(n)}</option>`).join("") + `<option value="__new">＋ New collection…</option>`;
+}
+function askNewSet() {
+  const v = (prompt("Name of the new collection (e.g. “Lesson 5” or “Work”):") || "").trim();
+  if (v) { settings.activeSet = v; saveSettings(); }
+  return !!v;
 }
 
 function renderEntry() {
   const { key, entry: e } = current;
-  const have = new Set(cards.map((c) => c.id));
-  const cand = candidates(key, e);
-  const idOf = (group, i) => cand.filter((c) => c.group === group)[i]?.id;
-  let h = "";
+  const card = cardFromEntry(key, e, pick);
+  const existing = deck.find((c) => c.id === key);
+  const same = existing && cardSig(existing) === cardSig(card);
+  const btn = !existing ? `${icon("plus", "sm")}Add card to deck` : same ? `${icon("check", "sm")}In your deck` : `${icon("refresh", "sm")}Update card`;
 
-  h += `<div class="card">
-    <div class="word-head">
-      <div style="flex:1;min-width:0">
-        <h2>${esc(e.word)}</h2>
-        <div class="ipa">${esc(e.ipa)}</div>
-        ${e.pronunciation ? `<div class="pron">${esc(e.pronunciation)}</div>` : ""}
+  const pickRow = (x, i, group, cls) => `
+    <div class="pick ${cls} ${pick[group].has(i) ? "on" : ""}" data-g="${group}" data-i="${i}">
+      <span class="tick">${icon("check")}</span>
+      <div class="body">
+        <div class="ph">${esc(x.phrase)} <button data-say="${esc(x.phrase)}" aria-label="Pronounce">${icon("speaker", "sm")}</button></div>
+        <div class="mn">${esc(x.meaning ?? x.meaning_en ?? "")}</div>
+        ${x.example ? `<div class="ex">${esc(x.example)}</div>` : ""}
       </div>
-      <button class="speak" data-say="${esc(e.word)}" aria-label="Pronounce">🔊</button>
-      ${checkBtn(`${key}|main`, have)}
-    </div>
-    <div class="badges">
-      ${e.level ? `<span class="badge y">${esc(e.level)}</span>` : ""}
-      ${(e.parts_of_speech || []).map((p) => `<span class="badge">${esc(p)}</span>`).join("")}
-    </div>
-    <div class="translation">${esc(e.short_definition)}</div>
+    </div>`;
+
+  let h = flipCard(card);
+  h += `<div class="add-bar">
+    <button id="addCard" class="${same ? "soft" : ""}">${btn}</button>
+    <div class="to">${existing ? "in" : "to"} <select id="addSet">${setOptions()}</select></div>
   </div>`;
 
-  const phraseSection = (title, group, arr) => arr?.length ? `<div class="card section"><h3>${title}</h3>` + arr.map((x, i) => `
-      <div class="item">${checkBtn(idOf(group, i), have)}<div class="body">
-        <div class="term">${esc(x.phrase)} <button class="ghost" style="padding:0 4px" data-say="${esc(x.phrase)}" aria-label="Pronounce">🔊</button></div>
-        <div class="ua">${esc(x.meaning)}</div>
-        <div class="ex">${esc(x.example)}</div>
-      </div></div>`).join("") + `</div>` : "";
-  h += phraseSection("Top 3 collocations", "collocations", e.collocations);
-  h += phraseSection("Idioms & phrasal verbs", "idioms", e.idioms);
+  h += `<h2 class="section">On the <em>card</em></h2>`;
+  if (e.collocations?.length) h += `<div class="panel"><p class="eyebrow"><span class="dot"></span>Top collocations</p>${e.collocations.map((x, i) => pickRow(x, i, "c", "")).join("")}</div>`;
+  if (e.idioms?.length) h += `<div class="panel"><p class="eyebrow tan"><span class="dot"></span>Idioms &amp; phrasal verbs</p>${e.idioms.map((x, i) => pickRow(x, i, "i", "tan")).join("")}</div>`;
+  else h += `<div class="panel small muted">No common idioms or phrasal verbs for this word.</div>`;
 
+  h += `<h2 class="section">More about <em>${esc(e.word)}</em></h2>`;
   if (e.meanings?.length) {
-    h += `<div class="card section"><h3>All meanings</h3>` + e.meanings.map((m) => `
-      <div class="item"><div class="body">
-        <div><span class="badge">${esc(m.part_of_speech)}</span> ${esc(m.definition)}</div>
-        <div class="ex">${esc(m.example)}</div>
-      </div></div>`).join("") + `</div>`;
+    h += `<div class="panel"><p class="eyebrow clay"><span class="dot"></span>All meanings</p>` + e.meanings.map((m) => `
+      <div class="meaning"><span class="tag">${esc(m.part_of_speech)}</span>${esc(m.definition ?? m.definition_en ?? "")}
+      ${m.example ?? m.example_en ? `<div class="ex">${esc(m.example ?? m.example_en)}</div>` : ""}</div>`).join("") + `</div>`;
   }
-
-  const tagSection = (title, arr) => arr?.length ? `<div class="card section"><h3>${title}</h3><div class="tags">${arr.map((s) => `<button class="tag chip" data-w="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : "";
-  h += tagSection("Synonyms", e.synonyms);
-  h += tagSection("Antonyms", e.antonyms);
+  if (e.tips) h += `<div class="tip">${icon("bulb")}<div>${esc(e.tips)}</div></div>`;
+  const pills = (label, arr, cls) => arr?.length ? `<div class="panel"><p class="eyebrow ${cls}"><span class="dot"></span>${label}</p><div class="pills">${arr.map((s) => `<button class="chip" data-w="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : "";
+  h += pills("Synonyms", e.synonyms, "");
+  h += pills("Antonyms", e.antonyms, "clay");
   if (e.word_family?.length) {
-    h += `<div class="card section"><h3>Word family</h3>` + e.word_family.map((w) => `
-      <div class="item"><div class="body"><span class="term">${esc(w.word)}</span> <span class="muted small">${esc(w.part_of_speech)}</span><div class="ua">${esc(w.meaning)}</div></div></div>`).join("") + `</div>`;
+    h += `<div class="panel"><p class="eyebrow tan"><span class="dot"></span>Word family</p>` + e.word_family.map((w) =>
+      `<div class="fam"><b>${esc(w.word)}</b><i>${esc(w.part_of_speech)}</i><span class="muted">${esc(w.meaning ?? "")}</span></div>`).join("") + `</div>`;
   }
-  if (e.tips) h += `<div class="tip">💡 ${esc(e.tips)}</div>`;
-  h += `<div class="row" style="margin-top:12px;justify-content:space-between"><button class="ghost" id="refresh">↻ Regenerate</button>${e._cost != null ? `<span class="small muted">Cost: $${e._cost.toFixed(4)}</span>` : ""}</div>`;
+  h += `<div class="meta-row"><button class="ghost" id="refresh">${icon("refresh", "sm")}Regenerate</button>${e._cost != null ? `<span>Cost of this lookup: $${e._cost.toFixed(4)}</span>` : ""}</div>`;
 
+  const flipped = $("#result .flip")?.classList.contains("flipped");
   $("#result").innerHTML = h;
-  updateSticky();
+  if (flipped) $("#result .flip").classList.add("flipped");
 }
 
 $("#result").addEventListener("click", (ev) => {
-  const say = ev.target.closest("[data-say]");
-  if (say) { speak(say.dataset.say); return; }
-  const chk = ev.target.closest(".check[data-id]");
-  if (chk) {
-    const id = chk.dataset.id;
-    selected.has(id) ? selected.delete(id) : selected.add(id);
-    chk.classList.toggle("on", selected.has(id)); chk.textContent = selected.has(id) ? "✓" : "";
-    updateSticky();
+  if (!current) return;
+  const row = ev.target.closest(".pick");
+  if (row && !ev.target.closest("button")) {
+    const g = row.dataset.g, i = +row.dataset.i;
+    pick[g].has(i) ? pick[g].delete(i) : pick[g].add(i);
+    renderEntry();
     return;
   }
-  const tag = ev.target.closest(".tag[data-w]");
-  if (tag) { $("#q").value = tag.dataset.w; search(tag.dataset.w); window.scrollTo(0, 0); return; }
-  if (ev.target.closest("#refresh") && current) search(current.entry.word, { force: true });
+  const chip = ev.target.closest(".pills .chip[data-w]");
+  if (chip) { $("#q").value = chip.dataset.w; search(chip.dataset.w); window.scrollTo(0, 0); return; }
+  if (ev.target.closest("#refresh")) { search(current.entry.word, { force: true }); return; }
+  if (ev.target.closest("#addCard")) addCurrentCard();
 });
-
-function updateSticky() {
-  const on = currentView === "search" && current && selected.size > 0;
-  $("#stickyAction").classList.toggle("show", !!on);
-  document.body.classList.toggle("has-sticky", !!on);
-  if (on) $("#makeCardsBtn").textContent = `Add ${cardsWord(selected.size)} → “${settings.activeSet}”`;
-}
-
-$("#makeCardsBtn").addEventListener("click", () => {
-  if (!current) return;
-  const add = candidates(current.key, current.entry).filter((c) => selected.has(c.id));
-  const have = new Set(cards.map((c) => c.id));
-  const now = Date.now();
-  add.filter((c) => !have.has(c.id)).forEach((c, i) => cards.push({ id: c.id, wordKey: current.key, set: settings.activeSet, term: c.term, def: c.def, exported: false, createdAt: now + i }));
-  saveCards();
-  toast(`Added ${cardsWord(add.length)} to “${settings.activeSet}”`);
-  selected.clear();
+$("#result").addEventListener("change", (ev) => {
+  if (ev.target.id !== "addSet") return;
+  if (ev.target.value === "__new") { askNewSet(); }
+  else { settings.activeSet = ev.target.value; saveSettings(); }
+  const existing = current && deck.find((c) => c.id === current.key);
+  if (existing && existing.set !== settings.activeSet) { existing.set = settings.activeSet; saveDeck(); toast(`Moved to “${settings.activeSet}”`); }
   renderEntry();
 });
 
-// ---------- cards ----------
-let cardFilter = "new";
-$("#cardFilter").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  cardFilter = b.dataset.f;
-  document.querySelectorAll("#cardFilter button").forEach((x) => x.classList.toggle("on", x === b));
-  renderCards();
-});
-const setOf = (c) => c.set || "My words";
-const setNames = () => [...new Set([settings.activeSet, ...cards.map(setOf)])];
-const visibleCards = () => cards.filter((c) => setOf(c) === settings.activeSet && (cardFilter === "all" || !c.exported));
-function renderSetPick() {
-  const sel = $("#setPick");
-  sel.innerHTML = setNames().map((n) => {
-    const k = cards.filter((c) => setOf(c) === n && !c.exported).length;
-    return `<option value="${esc(n)}">${esc(n)}${k ? ` · ${k} new` : ""}</option>`;
-  }).join("") + `<option value="__new">＋ New collection…</option>`;
-  sel.value = settings.activeSet;
-}
-$("#setPick").addEventListener("change", (e) => {
-  let v = e.target.value;
-  if (v === "__new") {
-    v = (prompt("Name of the new collection (e.g. “Lesson 5” or “Work”):") || "").trim();
-    if (!v) { renderSetPick(); return; }
-  }
-  settings.activeSet = v;
-  store.set("slovo.settings", settings);
-  renderCards();
-  toast(`New cards will go to “${v}”`);
-});
-
-function renderCards() {
-  renderSetPick();
-  const list = visibleCards();
-  $("#cardList").innerHTML = list.length ? list.map((c) => `
-    <div class="list-item" data-id="${esc(c.id)}">
-      <div class="body">
-        <div class="t">${esc(c.term)}</div>
-        <div class="d">${esc(c.def)}</div>
-      </div>
-      ${c.exported ? `<span class="pill ok">in Quizlet</span>` : `<span class="pill">new</span>`}
-      <button class="ghost" data-act="edit" aria-label="Edit">✏️</button>
-      <button class="danger" data-act="del" aria-label="Delete" style="padding:8px">✕</button>
-    </div>`).join("")
-    : `<div class="empty"><div class="big">🗂️</div>${cardFilter === "new" ? "No new cards. Look up a word and tick what to add." : "No cards yet."}</div>`;
-  const n = list.length;
-  ["#exportBtn", "#shareBtn", "#studyBtn", "#markBtn"].forEach((s) => ($(s).disabled = n === 0));
-  $("#markBtn").hidden = cardFilter === "all";
-}
-
-$("#cardList").addEventListener("click", (e) => {
-  const b = e.target.closest("button[data-act]"); if (!b) return;
-  const id = b.closest(".list-item").dataset.id;
-  const c = cards.find((x) => x.id === id); if (!c) return;
-  if (b.dataset.act === "del") {
-    if (!confirm("Delete this card?")) return;
-    cards = cards.filter((x) => x.id !== id);
+function addCurrentCard() {
+  const card = cardFromEntry(current.key, current.entry, pick);
+  const i = deck.findIndex((c) => c.id === card.id);
+  const now = Date.now();
+  if (i >= 0) {
+    const old = deck[i];
+    if (cardSig(old) === cardSig(card)) { show("deck"); return; }
+    deck[i] = { ...old, ...card, exported: false, updatedAt: now };
+    toast("Card updated");
   } else {
-    const term = prompt("Term (front):", c.term); if (term == null) return;
-    const def = prompt("Definition (back):", c.def); if (def == null) return;
-    c.term = term.trim() || c.term; c.def = def.trim() || c.def;
+    deck.unshift({ ...card, set: settings.activeSet, exported: false, createdAt: now, updatedAt: now });
+    toast(`Added to “${settings.activeSet}”`);
   }
-  saveCards(); renderCards();
+  saveDeck();
+  renderEntry();
+}
+
+// ---------- deck ----------
+let deckFilter = "new";
+const setOf = (c) => c.set || "My words";
+const setNames = () => [...new Set([settings.activeSet, ...deck.map(setOf)])];
+const visibleCards = () => deck.filter((c) => setOf(c) === settings.activeSet && (deckFilter === "all" || !c.exported));
+
+function renderDeck() {
+  $("#sets").innerHTML = setNames().map((n) => {
+    const k = deck.filter((c) => setOf(c) === n).length;
+    return `<button class="chip ${n === settings.activeSet ? "on" : ""}" data-set="${esc(n)}">${esc(n)} <span class="n">${k}</span></button>`;
+  }).join("") + `<button class="chip" data-set="__new">＋ New</button>`;
+  const list = visibleCards();
+  $("#deckCount").textContent = list.length;
+  $("#deckLbl").textContent = `${list.length === 1 ? "card" : "cards"} · ${deckFilter === "new" ? "not yet in Quizlet" : "in this collection"}`;
+  $("#exportBtn").disabled = $("#studyBtn").disabled = list.length === 0;
+  $("#deckGrid").innerHTML = list.length ? `<div class="grid">${list.map((c) => `
+    <button class="mini" data-id="${esc(c.id)}">
+      <span class="badge ${c.exported ? "ok" : ""}">${c.exported ? "in Quizlet" : "new"}</span>
+      <span class="w">${esc(c.word)}</span>
+      <span class="d">${esc(c.definition)}</span>
+      <span class="m">${esc([`${c.collocations.length} coll.`, c.idioms.length && plural(c.idioms.length, "idiom")].filter(Boolean).join(" · "))}</span>
+    </button>`).join("")}</div>`
+    : `<div class="empty">${ART_BOX}<b>${deckFilter === "new" ? "Nothing new here" : "No cards yet"}</b>Look up a word and tap “Add card to deck”.</div>`;
+}
+$("#sets").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-set]"); if (!b) return;
+  if (b.dataset.set === "__new") { if (!askNewSet()) return; }
+  else settings.activeSet = b.dataset.set;
+  saveSettings(); renderDeck();
+});
+$("#deckFilter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  deckFilter = b.dataset.f;
+  document.querySelectorAll("#deckFilter button").forEach((x) => x.classList.toggle("on", x === b));
+  renderDeck();
+});
+$("#deckGrid").addEventListener("click", (e) => {
+  const m = e.target.closest(".mini"); if (m) openCardSheet(m.dataset.id);
 });
 
-// Quizlet import format: term <TAB> definition, one card per line.
-const clean = (s) => String(s).replace(/[\t\r\n]+/g, " ").trim();
-const quizletText = (list) => list.map((c) => `${clean(c.term)}\t${clean(c.def)}`).join("\n");
+// ---------- sheets ----------
+function openSheet(html) {
+  $("#sheet").innerHTML = `<div class="grab"></div>${html}`;
+  $("#sheet").scrollTop = 0;
+  $("#backdrop").classList.add("show"); $("#sheet").classList.add("show");
+}
+function closeSheet() { $("#backdrop").classList.remove("show"); $("#sheet").classList.remove("show"); }
+$("#backdrop").addEventListener("click", closeSheet);
 
-$("#exportBtn").addEventListener("click", async () => {
-  const text = quizletText(visibleCards());
-  try { await navigator.clipboard.writeText(text); toast("Copied! Paste it in Quizlet → Import"); }
-  catch { fallbackCopy(text); }
-});
-function fallbackCopy(text) {
+function openCardSheet(id) {
+  const c = deck.find((x) => x.id === id); if (!c) return;
+  openSheet(`${flipCard(c)}
+    <div class="row" style="margin-top:4px">
+      <button class="soft" data-act="word">${icon("book", "sm")}Word details</button>
+      <button class="soft" data-act="toggle">${c.exported ? "Mark as new" : "Mark as in Quizlet"}</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="danger" data-act="del">${icon("trash", "sm")}Delete card</button>
+      <button class="tan" data-act="close">Done</button>
+    </div>`);
+  $("#sheet").onclick = (e) => {
+    const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return;
+    if (a === "close") closeSheet();
+    if (a === "word") { closeSheet(); words[id] ? openEntry(id) : toast("This word isn’t saved any more"); }
+    if (a === "toggle") { c.exported = !c.exported; saveDeck(); closeSheet(); renderDeck(); }
+    if (a === "del" && confirm(`Delete the card “${c.word}”?`)) { deck = deck.filter((x) => x.id !== id); saveDeck(); closeSheet(); renderDeck(); }
+  };
+}
+
+// ---------- export ----------
+// Quizlet import: term <TAB> definition. The rich format keeps line breaks inside a card,
+// so cards are separated by a custom "###" marker instead of new lines.
+const SEP = "###";
+const clean = (s) => String(s ?? "").replace(/\t/g, " ").replace(/#{3,}/g, "#").trim();
+function cardText(c, fmt) {
+  const term = `${c.word}${c.pos ? ` (${c.pos})` : ""}`;
+  const ex = (x) => (settings.withExamples && x.example ? ` (“${x.example}”)` : "");
+  const item = (x) => `${x.phrase} – ${x.meaning}${ex(x)}`;
+  if (fmt === "compact") {
+    const one = (s) => clean(s).replace(/\s*\n\s*/g, " ");
+    let d = one(c.definition);
+    if (c.collocations.length) d += ` | Collocations: ${c.collocations.map(item).join("; ")}`;
+    if (c.idioms.length) d += ` | Idioms: ${c.idioms.map(item).join("; ")}`;
+    return `${one(term)}\t${one(d)}`;
+  }
+  const lines = [c.definition];
+  if (c.collocations.length) lines.push("", "COLLOCATIONS", ...c.collocations.map((x) => `• ${item(x)}`));
+  if (c.idioms.length) lines.push("", "IDIOMS & PHRASAL VERBS", ...c.idioms.map((x) => `• ${item(x)}`));
+  return `${clean(term)}\t${lines.map(clean).join("\n")}`;
+}
+const exportText = (list, fmt) => list.map((c) => cardText(c, fmt)).join(fmt === "compact" ? "\n" : `\n${SEP}`);
+
+function renderExportSheet() {
+  const list = visibleCards();
+  const fmt = settings.exportFormat;
+  const text = exportText(list, fmt);
+  const first = exportText(list.slice(0, 2), fmt);
+  const pretty = esc(first).replace(/\t/g, `<span class="tab">⇥ </span>`).replace(new RegExp(SEP, "g"), `<span class="sep">${SEP}</span>`);
+  const steps = fmt === "compact"
+    ? `<li>On quizlet.com: <b>Create → Flashcard set</b>, name it “${esc(settings.activeSet)}”, tap <b>+ Import</b>.</li>
+       <li>Paste. Between term and definition: <b>Tab</b>. Between cards: <b>New line</b>.</li>`
+    : `<li>On quizlet.com: <b>Create → Flashcard set</b>, name it “${esc(settings.activeSet)}”, tap <b>+ Import</b>.</li>
+       <li>Paste. Between term and definition: <b>Tab</b>. Between cards: <b>Custom</b> → type <code>${SEP}</code>.</li>`;
+  openSheet(`
+    <h3>Export to Quizlet</h3>
+    <div class="muted small">${esc(settings.activeSet)} · ${plural(list.length, "card")}${deckFilter === "new" ? " not yet in Quizlet" : ""}</div>
+    <div class="fmt">
+      <label><input type="radio" name="fmt" value="rich" ${fmt === "rich" ? "checked" : ""}><b>Rich card</b><span>Line breaks, sections — looks best</span></label>
+      <label><input type="radio" name="fmt" value="compact" ${fmt === "compact" ? "checked" : ""}><b>Compact</b><span>Everything on one line</span></label>
+    </div>
+    <div class="preview">${pretty}${list.length > 2 ? `\n…and ${list.length - 2} more` : ""}</div>
+    <div class="row">
+      <button data-act="file">${icon("export", "sm")}Save file</button>
+      <button class="soft" data-act="copy">${icon("copy", "sm")}Copy text</button>
+    </div>
+    <ol class="steps">
+      <li><b>Save file</b> (e.g. to Files or AirDrop it to a Mac) and open it — or just <b>Copy text</b>.</li>
+      ${steps}
+      <li>Tap <b>Import</b>, then <b>Create</b>. Come back and mark the cards as done:</li>
+    </ol>
+    <button class="tan" data-act="mark" style="width:100%">${icon("check", "sm")}Mark ${plural(list.filter((c) => !c.exported).length, "card")} as in Quizlet</button>`);
+  $("#sheet").onchange = (e) => { if (e.target.name === "fmt") { settings.exportFormat = e.target.value; saveSettings(); renderExportSheet(); } };
+  $("#sheet").onclick = async (e) => {
+    const a = e.target.closest("[data-act]")?.dataset.act; if (!a) return;
+    if (a === "copy") copyText(text);
+    if (a === "file") saveFile(text, `${settings.activeSet.replace(/[^\p{L}\p{N} _-]+/gu, "").trim() || "cards"} – Quizlet.txt`);
+    if (a === "mark") {
+      list.forEach((c) => (c.exported = true));
+      saveDeck(); closeSheet(); renderDeck(); toast("Marked as in Quizlet");
+    }
+  };
+}
+$("#exportBtn").addEventListener("click", renderExportSheet);
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); toast("Copied — paste it into Quizlet → Import"); return; } catch {}
   const ta = document.createElement("textarea");
   ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
   document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
   const ok = document.execCommand("copy"); ta.remove();
-  toast(ok ? "Copied! Paste it in Quizlet → Import" : "Couldn’t copy");
+  toast(ok ? "Copied — paste it into Quizlet → Import" : "Couldn’t copy");
 }
-$("#shareBtn").addEventListener("click", async () => {
-  const text = quizletText(visibleCards());
-  if (navigator.share) { try { await navigator.share({ title: "Cards for Quizlet", text }); } catch {} }
-  else fallbackCopy(text);
-});
-$("#markBtn").addEventListener("click", () => {
-  const list = visibleCards().filter((c) => !c.exported);
-  if (!list.length || !confirm(`Mark ${cardsWord(list.length)} from “${settings.activeSet}” as already added to Quizlet?`)) return;
-  list.forEach((c) => (c.exported = true));
-  saveCards(); renderCards(); toast("Done");
-});
+async function saveFile(text, name, type = "text/plain") {
+  const file = new File([text], name, { type });
+  if (navigator.canShare?.({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; }
+    catch (e) { if (e?.name === "AbortError") return; }
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(file); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
 
-// ---------- study ----------
-let deck = [], pos = 0, flipped = false;
+// ---------- practice ----------
+let sDeck = [], sPos = 0;
 function drawStudy() {
-  const c = deck[pos];
-  $("#studyPos").textContent = `${pos + 1} / ${deck.length}`;
-  const f = $("#flip");
-  f.classList.toggle("back", flipped);
-  f.innerHTML = flipped ? `<div><small>Answer</small>${esc(c.def)}</div>` : `<div><small>Tap to flip</small>${esc(c.term)}</div>`;
+  $("#studyStage").innerHTML = flipCard(sDeck[sPos]);
+  $("#studyPos").textContent = `${sPos + 1}/${sDeck.length}`;
+  $("#studyBar").style.width = `${((sPos + 1) / sDeck.length) * 100}%`;
 }
+const step = (d) => { sPos = (sPos + d + sDeck.length) % sDeck.length; drawStudy(); };
 $("#studyBtn").addEventListener("click", () => {
-  deck = visibleCards().slice(); if (!deck.length) return;
-  pos = 0; flipped = false; $("#study").classList.add("show"); drawStudy();
+  sDeck = visibleCards().slice(); if (!sDeck.length) return;
+  sPos = 0; $("#study").classList.add("show"); drawStudy();
 });
-$("#flip").addEventListener("click", () => { flipped = !flipped; drawStudy(); });
-$("#studyNext").addEventListener("click", () => { pos = (pos + 1) % deck.length; flipped = false; drawStudy(); });
-$("#studyPrev").addEventListener("click", () => { pos = (pos - 1 + deck.length) % deck.length; flipped = false; drawStudy(); });
+$("#studyNext").addEventListener("click", () => step(1));
+$("#studyPrev").addEventListener("click", () => step(-1));
 $("#studyShuffle").addEventListener("click", () => {
-  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
-  pos = 0; flipped = false; drawStudy();
+  for (let i = sDeck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [sDeck[i], sDeck[j]] = [sDeck[j], sDeck[i]]; }
+  sPos = 0; drawStudy(); toast("Shuffled");
 });
 $("#studyClose").addEventListener("click", () => $("#study").classList.remove("show"));
-
-// ---------- dictionary ----------
-function renderDict() {
-  const list = Object.entries(words).filter(([, r]) => r).sort((a, b) => b[1].addedAt - a[1].addedAt);
-  $("#dictList").innerHTML = list.length ? list.map(([k, r]) => `
-    <div class="list-item" data-k="${esc(k)}">
-      <div class="body" data-act="open" style="cursor:pointer">
-        <div class="t">${esc(r.entry.word)} <span class="muted small">${esc(r.entry.level || "")}</span></div>
-        <div class="d">${esc(r.entry.short_definition || "")}</div>
-      </div>
-      <button class="danger" data-act="del" aria-label="Delete" style="padding:8px">✕</button>
-    </div>`).join("")
-    : `<div class="empty"><div class="big">📚</div>All the words you look up will appear here.</div>`;
-}
-$("#dictList").addEventListener("click", (e) => {
-  const act = e.target.closest("[data-act]"); if (!act) return;
-  const k = act.closest(".list-item").dataset.k;
-  if (act.dataset.act === "open") { openEntry(k); return; }
-  if (!confirm(`Remove “${words[k].entry.word}” from your words? Its cards will stay.`)) return;
-  delete words[k]; saveWords(); renderDict();
+let touchX = null;
+$("#studyStage").addEventListener("touchstart", (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+$("#studyStage").addEventListener("touchend", (e) => {
+  if (touchX == null) return;
+  const dx = e.changedTouches[0].clientX - touchX; touchX = null;
+  if (Math.abs(dx) > 60) step(dx < 0 ? 1 : -1);
 });
+
+// ---------- words ----------
+function renderWords() {
+  const f = keyOf($("#wordFilter").value || "");
+  const list = Object.entries(words).filter(([k, r]) => r && (!f || k.includes(f))).sort((a, b) => b[1].addedAt - a[1].addedAt);
+  const inDeck = new Set(deck.map((c) => c.id));
+  $("#wordList").innerHTML = list.length ? list.map(([k, r]) => `
+    <div class="wrow" data-k="${esc(k)}">
+      <div class="ini">${esc((r.entry.word || "?")[0].toUpperCase())}</div>
+      <div class="body"><div class="t">${esc(r.entry.word)}</div><div class="d">${esc(r.entry.short_definition || r.entry.meanings?.[0]?.definition || "")}</div></div>
+      ${inDeck.has(k) ? `<span class="badge ok">card</span>` : ""}
+      ${r.entry.level ? `<span class="badge">${esc(r.entry.level)}</span>` : ""}
+    </div>`).join("")
+    : `<div class="empty">${ART_BOOK}<b>${f ? "No matches" : "Your words live here"}</b>${f ? "" : "Every word you look up is saved — reopening it is free."}</div>`;
+}
+$("#wordFilter").addEventListener("input", renderWords);
+$("#wordList").addEventListener("click", (e) => { const r = e.target.closest(".wrow"); if (r) openEntry(r.dataset.k); });
 
 // ---------- settings ----------
 function renderSettings() {
   $("#apiKey").value = settings.apiKey;
-  const radio = document.querySelector(`input[name=model][value="${settings.model}"]`) || document.querySelector("input[name=model]");
-  radio.checked = true;
-  $("#accent").value = settings.accent;
+  (document.querySelector(`input[name=model][value="${settings.model}"]`) || document.querySelector("input[name=model]")).checked = true;
+  document.querySelectorAll("#accentSeg button").forEach((b) => b.classList.toggle("on", b.dataset.a === settings.accent));
   $("#withExamples").checked = settings.withExamples;
-  $("#stats").textContent = `Words: ${Object.keys(words).length} · cards: ${cards.length}`;
+  $("#stats").textContent = `${plural(Object.keys(words).length, "word")} saved · ${plural(deck.length, "card")} in your deck`;
 }
+$("#accentSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("#accentSeg button").forEach((x) => x.classList.toggle("on", x === b));
+});
+$("#keyEye").addEventListener("click", () => { const i = $("#apiKey"); i.type = i.type === "password" ? "text" : "password"; });
 $("#saveSettings").addEventListener("click", () => {
   settings = {
     ...settings,
     apiKey: $("#apiKey").value.trim(),
     model: document.querySelector("input[name=model]:checked").value,
-    accent: $("#accent").value,
+    accent: document.querySelector("#accentSeg button.on")?.dataset.a || "en-GB",
     withExamples: $("#withExamples").checked,
   };
-  store.set("slovo.settings", settings);
+  saveSettings();
+  if (settings.apiKey) loadSdk().catch(() => {});
   toast("Saved");
+  if (!current) renderHome();
 });
-$("#backupBtn").addEventListener("click", async () => {
-  const data = JSON.stringify({ version: 1, words, cards, recent }, null, 1);
-  const file = new File([data], `word-by-word-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: "application/json" });
-  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+$("#backupBtn").addEventListener("click", () => {
+  const data = JSON.stringify({ app: "word-by-word", version: 2, words, deck, recent }, null, 1);
+  saveFile(data, `word-by-word-backup-${new Date().toISOString().slice(0, 10)}.json`, "application/json");
 });
 $("#restoreBtn").addEventListener("click", () => $("#restoreFile").click());
 $("#restoreFile").addEventListener("change", async (e) => {
   const f = e.target.files[0]; if (!f) return;
   try {
     const d = JSON.parse(await f.text());
-    if (!d || typeof d.words !== "object" || !Array.isArray(d.cards)) throw new Error();
-    if (!confirm("Replace current data with the backup?")) return;
-    words = d.words; cards = d.cards; recent = d.recent || [];
-    saveWords(); saveCards(); store.set("slovo.recent", recent); renderRecent(); renderSettings();
-    toast("Data restored");
-  } catch { toast("This doesn’t look like a Word by Word backup file"); }
+    if (!d || typeof d.words !== "object" || !Array.isArray(d.deck)) throw new Error();
+    if (!confirm("Replace your current words and deck with this backup?")) return;
+    words = d.words; deck = d.deck; recent = d.recent || [];
+    saveWords(); saveDeck(); store.set("slovo.recent", recent); renderRecent(); renderSettings();
+    toast("Backup restored");
+  } catch { toast("This doesn’t look like a Word by Word backup"); }
   e.target.value = "";
 });
 
 // ---------- init ----------
 renderRecent();
 updateBadge();
-if (!settings.apiKey) {
-  $("#result").innerHTML = `<div class="card"><b>Hi! 👋</b><p class="small">Type an English word and get its definition, the 3 most common collocations, idioms and examples. Each word becomes a few Quizlet flashcards: the definition, the collocations and the idioms.</p><p class="small">To start, add your Claude API key in <b>Settings</b>.</p><button id="toSettings">Open settings</button></div>`;
-  $("#toSettings").addEventListener("click", () => show("settings"));
-} else {
-  $("#result").innerHTML = `<div class="empty"><div class="big">🇬🇧</div>Type an English word above.</div>`;
-}
+renderHome();
 if (settings.apiKey) loadSdk().catch(() => {});
 if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
 </script>

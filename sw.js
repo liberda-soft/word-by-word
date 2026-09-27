@@ -1,4 +1,4 @@
-const CACHE = "wbw-v7";
+const CACHE = "wbw-v8";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", (e) => {
@@ -25,8 +25,8 @@ self.addEventListener("fetch", (e) => {
     );
     return;
   }
-  // CDN (pinned SDK version): cache first.
-  if (url.hostname === "cdn.jsdelivr.net") {
+  // CDN (pinned SDK version) and fonts: cache first.
+  if (url.hostname === "cdn.jsdelivr.net" || url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
     e.respondWith(
       caches.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
         const copy = r.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); return r;
