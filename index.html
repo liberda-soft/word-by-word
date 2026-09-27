@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word by Word</title>
+<meta name="description" content="English words: meanings, collocations, phrasal verbs and flashcards for Quizlet">
+<meta name="theme-color" content="#f7f6f3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Word by Word">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root {
+  --bg: #f7f6f3;
+  --card: #ffffff;
+  --text: #37352f;
+  --muted: #787774;
+  --line: #e9e8e4;
+  --accent: #448361;
+  --accent-soft: #e7f0ea;
+  --tan: #a88a62;
+  --yellow: #ffd500;
+  --yellow-soft: #fff7cc;
+  --danger: #d92d20;
+  --ok: #16a34a;
+  --shadow: 0 1px 2px rgba(0,0,0,.05), 0 1px 8px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #191919;
+    --card: #252525;
+    --text: #e6e6e4;
+    --muted: #9b9a97;
+    --line: #333331;
+    --accent: #5fa37f;
+    --accent-soft: #1f3228;
+    --tan: #c9a97f;
+    --yellow-soft: #3a3200;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--text); }
+body {
+  font: 17px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  -webkit-text-size-adjust: 100%;
+}
+header {
+  position: sticky; top: 0; z-index: 5;
+  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+header h1 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+header h1 em { color: var(--tan); font-weight: 700; }
+.pron { font-size: 15px; color: var(--tan); font-style: italic; margin-top: 2px; }
+main { padding: 0 16px 24px; max-width: 680px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; }
+
+.search { display: flex; gap: 8px; margin: 4px 0 12px; }
+.search input {
+  flex: 1; min-width: 0; font-size: 17px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--card); color: var(--text); outline: none;
+}
+.search input:focus { border-color: var(--accent); }
+button {
+  font: inherit; border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer;
+  background: var(--accent); color: #fff; font-weight: 600;
+}
+button.secondary { background: var(--accent-soft); color: var(--accent); }
+button.ghost { background: transparent; color: var(--accent); padding: 8px 10px; }
+button.danger { background: transparent; color: var(--danger); }
+button:disabled { opacity: .5; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row > button { flex: 1; }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chip {
+  background: var(--card); border: 1px solid var(--line); color: var(--text);
+  padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 500;
+}
+
+.card { background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.hint { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+
+.word-head { display: flex; align-items: flex-start; gap: 10px; }
+.word-head h2 { margin: 0; font-size: 30px; letter-spacing: -.01em; }
+.speak { background: var(--accent-soft); color: var(--accent); padding: 8px 12px; border-radius: 10px; font-size: 18px; }
+.ipa { font-size: 15px; color: var(--muted); margin-top: 2px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0 4px; }
+.badge { font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); }
+.badge.y { background: var(--yellow-soft); color: #7a5b00; }
+@media (prefers-color-scheme: dark) { .badge.y { color: var(--yellow); } }
+.translation { font-size: 20px; font-weight: 600; margin-top: 6px; }
+
+.section h3 {
+  font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+  margin: 0 0 8px; font-weight: 700;
+}
+.item { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.item:first-of-type { border-top: 0; padding-top: 2px; }
+.item .body { flex: 1; min-width: 0; }
+.item .term { font-weight: 600; }
+.item .ua { margin-top: 1px; }
+.item .ex { font-size: 15px; color: var(--muted); font-style: italic; margin-top: 3px; }
+.check {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line);
+  background: transparent; padding: 0; margin-top: 1px; display: grid; place-items: center; color: #fff; font-size: 15px;
+}
+.check.on { background: var(--accent); border-color: var(--accent); }
+.check.done { background: var(--tan); border-color: var(--tan); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { background: var(--bg); border-radius: 8px; padding: 4px 9px; font-size: 15px; }
+.tip { background: var(--yellow-soft); border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+
+.sticky-action {
+  position: fixed; left: 0; right: 0; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 4;
+  padding: 10px 16px; display: none;
+}
+.sticky-action.show { display: block; }
+body.has-sticky main { padding-bottom: 90px; }
+.sticky-action button { width: 100%; max-width: 648px; display: block; margin: 0 auto; box-shadow: 0 6px 20px rgba(68,131,97,.35); }
+
+.loading { text-align: center; padding: 36px 16px; }
+.spinner {
+  width: 34px; height: 34px; border: 3px solid var(--accent-soft); border-top-color: var(--accent);
+  border-radius: 50%; margin: 0 auto 12px; animation: spin 0.9s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { background: #fdecea; color: #8a1c12; border-radius: 12px; padding: 12px 14px; font-size: 15px; }
+@media (prefers-color-scheme: dark) { .error { background: #3b0f0b; color: #fca5a5; } }
+.empty { text-align: center; color: var(--muted); padding: 40px 16px; }
+.empty .big { font-size: 44px; margin-bottom: 6px; }
+
+.list-item { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+.list-item:first-child { border-top: 0; }
+.list-item .body { flex: 1; min-width: 0; }
+.list-item .t { font-weight: 600; overflow-wrap: anywhere; }
+.list-item .d { color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.pill { font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: var(--yellow-soft); color: #7a5b00; }
+.pill.ok { background: #dcfce7; color: #166534; }
+@media (prefers-color-scheme: dark) { .pill { color: var(--yellow); } .pill.ok { background: #052e16; color: #86efac; } }
+
+.seg { display: flex; background: var(--line); border-radius: 10px; padding: 2px; margin-bottom: 12px; }
+.seg button { flex: 1; background: transparent; color: var(--text); padding: 7px; font-size: 15px; border-radius: 8px; font-weight: 500; }
+.seg button.on { background: var(--card); box-shadow: var(--shadow); font-weight: 600; }
+
+label.field { display: block; margin-bottom: 14px; }
+label.field span { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+label.field input, label.field select {
+  width: 100%; font-size: 16px; padding: 11px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--bg); color: var(--text);
+}
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.toggle input { width: 22px; height: 22px; accent-color: var(--accent); }
+ol.steps { padding-left: 20px; margin: 8px 0 0; }
+ol.steps li { margin-bottom: 6px; }
+code { background: var(--bg); padding: 1px 5px; border-radius: 5px; font-size: 14px; }
+
+nav.tabs {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: flex;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--line);
+}
+nav.tabs button {
+  flex: 1; background: transparent; color: var(--muted); padding: 4px 0; font-size: 11px; font-weight: 500;
+  display: flex; flex-direction: column; align-items: center; gap: 2px; position: relative;
+}
+nav.tabs button .ic { font-size: 22px; line-height: 1.1; }
+nav.tabs button.on { color: var(--accent); }
+nav.tabs .count {
+  position: absolute; top: 0; left: 50%; margin-left: 8px; background: var(--danger); color: #fff;
+  font-size: 11px; font-weight: 700; border-radius: 999px; padding: 0 5px; min-width: 18px; line-height: 18px;
+}
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(20px);
+  background: rgba(17,24,39,.92); color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 15px;
+  opacity: 0; pointer-events: none; transition: .25s; z-index: 20; max-width: calc(100% - 32px); text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* Flashcard study */
+.study {
+  position: fixed; inset: 0; z-index: 30; background: var(--bg); display: none; flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 16px);
+}
+.study.show { display: flex; }
+.study .top { display: flex; justify-content: space-between; align-items: center; }
+.flip {
+  flex: 1; margin: 16px 0; background: var(--card); border-radius: 20px; box-shadow: var(--shadow);
+  display: grid; place-items: center; text-align: center; padding: 24px; font-size: 26px; font-weight: 600;
+  overflow-wrap: anywhere; cursor: pointer; user-select: none; -webkit-user-select: none;
+}
+.flip.back { background: var(--accent-soft); font-weight: 500; font-size: 22px; }
+.flip small { display: block; font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+</style>
+</head>
+<body>
+
+<header><h1 id="title">Word <em>by word</em></h1></header>
+
+<main>
+  <!-- SEARCH -->
+  <section class="view active" id="view-search">
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="q" type="search" enterkeyhint="search" placeholder="English word…" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button type="submit" id="goBtn">Search</button>
+    </form>
+    <div class="chips" id="recent"></div>
+    <div id="result"></div>
+  </section>
+
+  <!-- CARDS -->
+  <section class="view" id="view-cards">
+    <label class="field">
+      <span>Collection (= one Quizlet set)</span>
+      <select id="setPick"></select>
+    </label>
+    <div class="seg" id="cardFilter">
+      <button data-f="new" class="on">New</button>
+      <button data-f="all">All</button>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button id="exportBtn">Copy for Quizlet</button>
+      <button class="secondary" id="studyBtn">Practice</button>
+    </div>
+    <div class="row" style="margin-bottom:12px">
+      <button class="secondary" id="shareBtn">Share…</button>
+      <button class="secondary" id="markBtn">Mark as exported</button>
+    </div>
+    <div class="card" id="cardList"></div>
+    <details class="card small">
+      <summary><b>How to add cards to Quizlet</b></summary>
+      <ol class="steps">
+        <li>Tap <b>“Copy for Quizlet”</b>.</li>
+        <li>Open <b>quizlet.com</b> in Safari (import is only on the website; if you can’t see it, tap “aA” → “Request Desktop Website”).</li>
+        <li><b>Create → Flashcard set</b>, give it the same name as the collection here, then tap <b>+ Import</b>.</li>
+        <li>Paste the text. “Between term and definition”: <b>Tab</b>. “Between cards”: <b>New line</b>.</li>
+        <li>Tap <b>Import</b>, then <b>Create</b>. Come back here and tap “Mark as exported”.</li>
+        <li>Next time, for the same collection: open the set in Quizlet → <b>Edit → + Import</b> and paste only the new cards.</li>
+      </ol>
+    </details>
+  </section>
+
+  <!-- DICTIONARY -->
+  <section class="view" id="view-dict">
+    <div class="card" id="dictList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="card">
+      <label class="field">
+        <span>Claude API key</span>
+        <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <label class="field">
+        <span>Model</span>
+        <select id="model">
+          <option value="claude-haiku-4-5">Claude Haiku 4.5 — cheapest, fastest (~$0.01 / word)</option>
+          <option value="claude-sonnet-5">Claude Sonnet 5 — balanced (~$0.02 / word)</option>
+          <option value="claude-opus-5">Claude Opus 5 — best quality (~$0.05 / word)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Pronunciation</span>
+        <select id="accent">
+          <option value="en-GB">British</option>
+          <option value="en-US">American</option>
+        </select>
+      </label>
+      <div class="toggle"><span>Add example sentences to cards</span><input type="checkbox" id="withExamples"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="saveSettings">Save</button>
+      </div>
+      <p class="hint">The key is stored only on this phone and is sent only to api.anthropic.com.</p>
+    </div>
+    <div class="card">
+      <div class="section"><h3>Backup</h3></div>
+      <div class="row">
+        <button class="secondary" id="backupBtn">Save backup</button>
+        <button class="secondary" id="restoreBtn">Restore</button>
+      </div>
+      <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+      <p class="hint" id="stats"></p>
+    </div>
+  </section>
+</main>
+
+<div class="sticky-action" id="stickyAction"><button id="makeCardsBtn">Create cards</button></div>
+
+<nav class="tabs" id="tabs">
+  <button data-v="search" class="on"><span class="ic">🔎</span>Search</button>
+  <button data-v="cards"><span class="ic">🗂️</span>Cards<span class="count" id="newCount" hidden></span></button>
+  <button data-v="dict"><span class="ic">📚</span>Words</button>
+  <button data-v="settings"><span class="ic">⚙️</span>Settings</button>
+</nav>
+
+<div class="study" id="study">
+  <div class="top">
+    <button class="ghost" id="studyClose">Close</button>
+    <span class="muted" id="studyPos"></span>
+    <button class="ghost" id="studyShuffle">Shuffle</button>
+  </div>
+  <div class="flip" id="flip"></div>
+  <div class="row">
+    <button class="secondary" id="studyPrev">←</button>
+    <button id="studyNext">Next →</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// The SDK is loaded lazily so the app opens instantly (and offline) even before the CDN responds.
+const SDK_URL = "https://cdn.jsdelivr.net/npm/@anthropic-ai/sdk@0.128.0/+esm";
+let Anthropic = null;
+const loadSdk = () => import(SDK_URL).then((m) => (Anthropic = m.default));
+
+// ---------- storage ----------
+const store = {
+  get(key, fallback) {
+    try { const v = localStorage.getItem(key); return v == null ? fallback : JSON.parse(v); }
+    catch { return fallback; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); }
+    catch { toast("Couldn’t save data on this device"); }
+  },
+};
+let settings = Object.assign(
+  { apiKey: "", model: "claude-haiku-4-5", accent: "en-GB", withExamples: true, activeSet: "My words" },
+  store.get("slovo.settings", {})
+);
+let words = store.get("slovo.words", {});   // key -> { entry, addedAt }
+let cards = store.get("slovo.cards", []);   // { id, wordKey, term, def, exported, createdAt }
+let recent = store.get("slovo.recent", []);
+const saveWords = () => store.set("slovo.words", words);
+const saveCards = () => { store.set("slovo.cards", cards); updateBadge(); };
+
+// ---------- helpers ----------
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const keyOf = (w) => w.trim().toLowerCase();
+const cardsWord = (n) => `${n} card${n === 1 ? "" : "s"}`;
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+function speak(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = settings.accent;
+  const v = speechSynthesis.getVoices().find((v) => v.lang === settings.accent);
+  if (v) u.voice = v;
+  u.rate = 0.9;
+  speechSynthesis.speak(u);
+}
+
+// ---------- tabs ----------
+const titles = { search: "Word <em>by word</em>", cards: "Cards", dict: "My words", settings: "Settings" };
+let currentView = "search";
+function show(v) {
+  currentView = v;
+  document.querySelectorAll(".view").forEach((el) => el.classList.toggle("active", el.id === "view-" + v));
+  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.v === v));
+  $("#title").innerHTML = titles[v];
+  if (v === "cards") renderCards();
+  if (v === "dict") renderDict();
+  if (v === "settings") renderSettings();
+  updateSticky();
+  window.scrollTo(0, 0);
+}
+$("#tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.v); });
+function updateBadge() {
+  const n = cards.filter((c) => !c.exported).length;
+  const el = $("#newCount"); el.hidden = n === 0; el.textContent = n;
+}
+
+// ---------- Claude ----------
+const SYSTEM = `You are an expert English lexicographer and teacher. You prepare vocabulary study material for an English learner (roughly B1–C1). Everything you write is in English only; the learner studies English through English.
+
+The user sends one English word or short phrase. It may be misspelled or inflected (then use the correct dictionary form in "word"); if it is typed in another language, use its most common English equivalent.
+
+Rules:
+- "short_definition": a very short gloss of the main meaning, 2–8 words, like the back of a flashcard (e.g. "a choice made after thinking").
+- "meanings": the main senses (max 4), each with a simple, learner-friendly definition (Oxford Learner's / Cambridge style, using easier words than the headword) and one natural everyday example sentence.
+- "collocations": exactly 3 — the three most frequent and useful collocations of this word (verb+noun, adjective+noun, noun+preposition, etc., as in the Oxford Collocations Dictionary), most common first. Each with a short plain-English meaning and a short natural example.
+- "idioms": up to 4 of the most common idioms, fixed expressions and phrasal verbs that contain this word, most common first, each with a meaning and an example. Only real, widely used ones; empty list if none exist.
+- "synonyms" (up to 6) and "antonyms" (up to 4): single words or short phrases; empty list if none fit.
+- "word_family": related forms (other parts of speech), each with a short meaning (up to 6).
+- "tips": 1–3 sentences on usage, register, common learner mistakes, confusable words or false friends. Empty string if nothing useful.
+- "ipa": British IPA transcription between slashes, e.g. /ˈwɔːtə/.
+- "pronunciation": a simple respelling for learners using ordinary English letters, hyphen-separated syllables with the stressed syllable in CAPITALS, e.g. "WAW-tuh" for water, "dih-SIZH-uhn" for decision.
+- "level": CEFR level of the headword (A1, A2, B1, B2, C1 or C2).
+Prefer quality over quantity; never invent expressions.`;
+
+const item = (props) => ({ type: "object", additionalProperties: false, properties: props, required: Object.keys(props) });
+const S = { type: "string" };
+const SCHEMA = item({
+  word: S,
+  ipa: S,
+  pronunciation: S,
+  level: S,
+  parts_of_speech: { type: "array", items: S },
+  short_definition: S,
+  meanings: { type: "array", items: item({ part_of_speech: S, definition: S, example: S }) },
+  collocations: { type: "array", items: item({ phrase: S, meaning: S, example: S }) },
+  idioms: { type: "array", items: item({ phrase: S, meaning: S, example: S }) },
+  synonyms: { type: "array", items: S },
+  antonyms: { type: "array", items: S },
+  word_family: { type: "array", items: item({ word: S, part_of_speech: S, meaning: S }) },
+  tips: S,
+});
+
+// Per-model request settings and prices (USD per million tokens) for the cost line.
+const MODELS = {
+  // Haiku 4.5 takes no effort parameter and runs without extended thinking by default.
+  "claude-haiku-4-5": { price: [1, 5], extra: {} },
+  // Word lookups don't need reasoning: thinking off, low effort.
+  "claude-sonnet-5": { price: [2, 10], extra: { thinking: { type: "disabled" }, effort: "low" } },
+  // Opus 5: low effort; if a request is ever declined by a safety classifier, the API retries it on a recommended fallback model.
+  "claude-opus-5": { price: [5, 25], extra: { effort: "low" }, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" },
+};
+const costOf = (model, usage) => {
+  const [inP, outP] = (MODELS[model] || MODELS["claude-haiku-4-5"]).price;
+  return (usage.input_tokens * inP + usage.output_tokens * outP) / 1e6;
+};
+
+let inflight = null;
+async function lookup(word, onProgress) {
+  await loadSdk();
+  const client = new Anthropic({ apiKey: settings.apiKey, dangerouslyAllowBrowser: true });
+  const cfg = MODELS[settings.model] || MODELS["claude-haiku-4-5"];
+  const model = MODELS[settings.model] ? settings.model : "claude-haiku-4-5";
+  const params = {
+    model,
+    max_tokens: 16000,
+    system: SYSTEM,
+    messages: [{ role: "user", content: word }],
+    output_config: { format: { type: "json_schema", schema: SCHEMA } },
+  };
+  if (cfg.extra.thinking) params.thinking = cfg.extra.thinking;
+  if (cfg.extra.effort) params.output_config.effort = cfg.extra.effort;
+  let stream;
+  if (cfg.betas) {
+    stream = client.beta.messages.stream({ ...params, betas: cfg.betas, fallbacks: cfg.fallbacks });
+  } else {
+    stream = client.messages.stream(params);
+  }
+  inflight = stream;
+  let chars = 0;
+  stream.on("text", (delta) => { chars += delta.length; onProgress?.(chars); });
+  const msg = await stream.finalMessage();
+  if (msg.stop_reason === "refusal") throw new Error("The model declined to answer this request.");
+  if (msg.stop_reason === "max_tokens") throw new Error("The answer was too long. Please try again.");
+  const text = msg.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  const entry = JSON.parse(text);
+  entry._cost = costOf(msg.model || model, msg.usage);
+  return entry;
+}
+
+function describeError(err) {
+  if (!Anthropic) return "Couldn’t load the Claude module. Check your internet connection.";
+  if (err instanceof Anthropic.AuthenticationError) return "Invalid API key. Check it in Settings.";
+  if (err instanceof Anthropic.PermissionDeniedError) return "This key doesn’t have access to the selected model.";
+  if (err instanceof Anthropic.RateLimitError) return "Too many requests. Wait a minute and try again.";
+  if (err instanceof Anthropic.APIConnectionError) return "No internet connection, or the server is unreachable.";
+  if (err instanceof Anthropic.APIError) {
+    if (err.status === 400 && /credit/i.test(err.message)) return "Your API account is out of credits.";
+    return `API error (${err.status ?? "?"}): ${err.message}`;
+  }
+  if (err instanceof SyntaxError) return "Couldn’t read the answer. Please try again.";
+  return err?.message || String(err);
+}
+
+// ---------- search ----------
+let current = null;        // { key, entry }
+let selected = new Set();  // candidate ids selected for cards
+
+$("#searchForm").addEventListener("submit", (e) => { e.preventDefault(); search($("#q").value); });
+$("#recent").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) { $("#q").value = b.dataset.w; search(b.dataset.w); } });
+
+function renderRecent() {
+  $("#recent").innerHTML = recent.slice(0, 8).map((w) => `<button class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join("");
+}
+
+async function search(raw, { force = false } = {}) {
+  const q = raw.trim();
+  if (!q) return;
+  $("#q").blur();
+  const key = keyOf(q);
+  if (!force && words[key]) { openEntry(key); return; }
+  if (!settings.apiKey) {
+    $("#result").innerHTML = `<div class="error">First add your Claude API key in <b>Settings</b>.</div>`;
+    return;
+  }
+  inflight?.abort?.();
+  current = null; updateSticky();
+  $("#goBtn").disabled = true;
+  $("#result").innerHTML = `<div class="card loading"><div class="spinner"></div><div>Looking up “${esc(q)}”…</div><div class="small muted" id="prog">This usually takes 10–30 seconds</div></div>`;
+  try {
+    const entry = await lookup(q, (n) => { const p = $("#prog"); if (p) p.textContent = `Received ${n} characters…`; });
+    const k = keyOf(entry.word || q);
+    words[k] = { entry, addedAt: words[k]?.addedAt || Date.now() };
+    saveWords();
+    recent = [entry.word, ...recent.filter((w) => keyOf(w) !== k)].slice(0, 12);
+    store.set("slovo.recent", recent);
+    renderRecent();
+    openEntry(k);
+  } catch (err) {
+    if (err?.name === "AbortError" || (Anthropic && err instanceof Anthropic.APIUserAbortError)) return;
+    $("#result").innerHTML = `<div class="error">${esc(describeError(err))}</div>`;
+  } finally {
+    $("#goBtn").disabled = false;
+  }
+}
+
+// Flashcards per word: the definition, the top 3 collocations, and idioms/phrasal verbs. id is stable so re-adding doesn't duplicate.
+function candidates(key, e) {
+  const ex = (s) => (settings.withExamples && s ? ` — “${s}”` : "");
+  const list = [];
+  const pos = (e.parts_of_speech || []).join(", ");
+  list.push({ id: `${key}|main`, group: "main", term: `${e.word}${pos ? ` (${pos})` : ""}`, def: e.short_definition || e.meanings?.[0]?.definition || "" });
+  for (const [group, tag] of [["collocations", "c"], ["idioms", "i"]]) {
+    (e[group] || []).forEach((x) => list.push({ id: `${key}|${tag}|${keyOf(x.phrase)}`, group, term: `${x.phrase}${ex(x.example)}`, def: x.meaning }));
+  }
+  return list;
+}
+
+function openEntry(key) {
+  const rec = words[key];
+  if (!rec) return;
+  current = { key, entry: rec.entry };
+  const have = new Set(cards.map((c) => c.id));
+  selected = new Set(candidates(key, rec.entry).filter((c) => !have.has(c.id)).map((c) => c.id));
+  renderEntry();
+  show("search");
+}
+
+function checkBtn(id, have) {
+  if (have.has(id)) return `<button class="check done" title="Already in your cards" disabled>✓</button>`;
+  const on = selected.has(id);
+  return `<button class="check ${on ? "on" : ""}" data-id="${esc(id)}" aria-label="Add to cards">${on ? "✓" : ""}</button>`;
+}
+
+function renderEntry() {
+  const { key, entry: e } = current;
+  const have = new Set(cards.map((c) => c.id));
+  const cand = candidates(key, e);
+  const idOf = (group, i) => cand.filter((c) => c.group === group)[i]?.id;
+  let h = "";
+
+  h += `<div class="card">
+    <div class="word-head">
+      <div style="flex:1;min-width:0">
+        <h2>${esc(e.word)}</h2>
+        <div class="ipa">${esc(e.ipa)}</div>
+        ${e.pronunciation ? `<div class="pron">${esc(e.pronunciation)}</div>` : ""}
+      </div>
+      <button class="speak" data-say="${esc(e.word)}" aria-label="Pronounce">🔊</button>
+      ${checkBtn(`${key}|main`, have)}
+    </div>
+    <div class="badges">
+      ${e.level ? `<span class="badge y">${esc(e.level)}</span>` : ""}
+      ${(e.parts_of_speech || []).map((p) => `<span class="badge">${esc(p)}</span>`).join("")}
+    </div>
+    <div class="translation">${esc(e.short_definition)}</div>
+  </div>`;
+
+  const phraseSection = (title, group, arr) => arr?.length ? `<div class="card section"><h3>${title}</h3>` + arr.map((x, i) => `
+      <div class="item">${checkBtn(idOf(group, i), have)}<div class="body">
+        <div class="term">${esc(x.phrase)} <button class="ghost" style="padding:0 4px" data-say="${esc(x.phrase)}" aria-label="Pronounce">🔊</button></div>
+        <div class="ua">${esc(x.meaning)}</div>
+        <div class="ex">${esc(x.example)}</div>
+      </div></div>`).join("") + `</div>` : "";
+  h += phraseSection("Top 3 collocations", "collocations", e.collocations);
+  h += phraseSection("Idioms & phrasal verbs", "idioms", e.idioms);
+
+  if (e.meanings?.length) {
+    h += `<div class="card section"><h3>All meanings</h3>` + e.meanings.map((m) => `
+      <div class="item"><div class="body">
+        <div><span class="badge">${esc(m.part_of_speech)}</span> ${esc(m.definition)}</div>
+        <div class="ex">${esc(m.example)}</div>
+      </div></div>`).join("") + `</div>`;
+  }
+
+  const tagSection = (title, arr) => arr?.length ? `<div class="card section"><h3>${title}</h3><div class="tags">${arr.map((s) => `<button class="tag chip" data-w="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>` : "";
+  h += tagSection("Synonyms", e.synonyms);
+  h += tagSection("Antonyms", e.antonyms);
+  if (e.word_family?.length) {
+    h += `<div class="card section"><h3>Word family</h3>` + e.word_family.map((w) => `
+      <div class="item"><div class="body"><span class="term">${esc(w.word)}</span> <span class="muted small">${esc(w.part_of_speech)}</span><div class="ua">${esc(w.meaning)}</div></div></div>`).join("") + `</div>`;
+  }
+  if (e.tips) h += `<div class="tip">💡 ${esc(e.tips)}</div>`;
+  h += `<div class="row" style="margin-top:12px;justify-content:space-between"><button class="ghost" id="refresh">↻ Regenerate</button>${e._cost != null ? `<span class="small muted">Cost: $${e._cost.toFixed(4)}</span>` : ""}</div>`;
+
+  $("#result").innerHTML = h;
+  updateSticky();
+}
+
+$("#result").addEventListener("click", (ev) => {
+  const say = ev.target.closest("[data-say]");
+  if (say) { speak(say.dataset.say); return; }
+  const chk = ev.target.closest(".check[data-id]");
+  if (chk) {
+    const id = chk.dataset.id;
+    selected.has(id) ? selected.delete(id) : selected.add(id);
+    chk.classList.toggle("on", selected.has(id)); chk.textContent = selected.has(id) ? "✓" : "";
+    updateSticky();
+    return;
+  }
+  const tag = ev.target.closest(".tag[data-w]");
+  if (tag) { $("#q").value = tag.dataset.w; search(tag.dataset.w); window.scrollTo(0, 0); return; }
+  if (ev.target.closest("#refresh") && current) search(current.entry.word, { force: true });
+});
+
+function updateSticky() {
+  const on = currentView === "search" && current && selected.size > 0;
+  $("#stickyAction").classList.toggle("show", !!on);
+  document.body.classList.toggle("has-sticky", !!on);
+  if (on) $("#makeCardsBtn").textContent = `Add ${cardsWord(selected.size)} → “${settings.activeSet}”`;
+}
+
+$("#makeCardsBtn").addEventListener("click", () => {
+  if (!current) return;
+  const add = candidates(current.key, current.entry).filter((c) => selected.has(c.id));
+  const have = new Set(cards.map((c) => c.id));
+  const now = Date.now();
+  add.filter((c) => !have.has(c.id)).forEach((c, i) => cards.push({ id: c.id, wordKey: current.key, set: settings.activeSet, term: c.term, def: c.def, exported: false, createdAt: now + i }));
+  saveCards();
+  toast(`Added ${cardsWord(add.length)} to “${settings.activeSet}”`);
+  selected.clear();
+  renderEntry();
+});
+
+// ---------- cards ----------
+let cardFilter = "new";
+$("#cardFilter").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  cardFilter = b.dataset.f;
+  document.querySelectorAll("#cardFilter button").forEach((x) => x.classList.toggle("on", x === b));
+  renderCards();
+});
+const setOf = (c) => c.set || "My words";
+const setNames = () => [...new Set([settings.activeSet, ...cards.map(setOf)])];
+const visibleCards = () => cards.filter((c) => setOf(c) === settings.activeSet && (cardFilter === "all" || !c.exported));
+function renderSetPick() {
+  const sel = $("#setPick");
+  sel.innerHTML = setNames().map((n) => {
+    const k = cards.filter((c) => setOf(c) === n && !c.exported).length;
+    return `<option value="${esc(n)}">${esc(n)}${k ? ` · ${k} new` : ""}</option>`;
+  }).join("") + `<option value="__new">＋ New collection…</option>`;
+  sel.value = settings.activeSet;
+}
+$("#setPick").addEventListener("change", (e) => {
+  let v = e.target.value;
+  if (v === "__new") {
+    v = (prompt("Name of the new collection (e.g. “Lesson 5” or “Work”):") || "").trim();
+    if (!v) { renderSetPick(); return; }
+  }
+  settings.activeSet = v;
+  store.set("slovo.settings", settings);
+  renderCards();
+  toast(`New cards will go to “${v}”`);
+});
+
+function renderCards() {
+  renderSetPick();
+  const list = visibleCards();
+  $("#cardList").innerHTML = list.length ? list.map((c) => `
+    <div class="list-item" data-id="${esc(c.id)}">
+      <div class="body">
+        <div class="t">${esc(c.term)}</div>
+        <div class="d">${esc(c.def)}</div>
+      </div>
+      ${c.exported ? `<span class="pill ok">in Quizlet</span>` : `<span class="pill">new</span>`}
+      <button class="ghost" data-act="edit" aria-label="Edit">✏️</button>
+      <button class="danger" data-act="del" aria-label="Delete" style="padding:8px">✕</button>
+    </div>`).join("")
+    : `<div class="empty"><div class="big">🗂️</div>${cardFilter === "new" ? "No new cards. Look up a word and tick what to add." : "No cards yet."}</div>`;
+  const n = list.length;
+  ["#exportBtn", "#shareBtn", "#studyBtn", "#markBtn"].forEach((s) => ($(s).disabled = n === 0));
+  $("#markBtn").hidden = cardFilter === "all";
+}
+
+$("#cardList").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-act]"); if (!b) return;
+  const id = b.closest(".list-item").dataset.id;
+  const c = cards.find((x) => x.id === id); if (!c) return;
+  if (b.dataset.act === "del") {
+    if (!confirm("Delete this card?")) return;
+    cards = cards.filter((x) => x.id !== id);
+  } else {
+    const term = prompt("Term (front):", c.term); if (term == null) return;
+    const def = prompt("Definition (back):", c.def); if (def == null) return;
+    c.term = term.trim() || c.term; c.def = def.trim() || c.def;
+  }
+  saveCards(); renderCards();
+});
+
+// Quizlet import format: term <TAB> definition, one card per line.
+const clean = (s) => String(s).replace(/[\t\r\n]+/g, " ").trim();
+const quizletText = (list) => list.map((c) => `${clean(c.term)}\t${clean(c.def)}`).join("\n");
+
+$("#exportBtn").addEventListener("click", async () => {
+  const text = quizletText(visibleCards());
+  try { await navigator.clipboard.writeText(text); toast("Copied! Paste it in Quizlet → Import"); }
+  catch { fallbackCopy(text); }
+});
+function fallbackCopy(text) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+  const ok = document.execCommand("copy"); ta.remove();
+  toast(ok ? "Copied! Paste it in Quizlet → Import" : "Couldn’t copy");
+}
+$("#shareBtn").addEventListener("click", async () => {
+  const text = quizletText(visibleCards());
+  if (navigator.share) { try { await navigator.share({ title: "Cards for Quizlet", text }); } catch {} }
+  else fallbackCopy(text);
+});
+$("#markBtn").addEventListener("click", () => {
+  const list = visibleCards().filter((c) => !c.exported);
+  if (!list.length || !confirm(`Mark ${cardsWord(list.length)} from “${settings.activeSet}” as already added to Quizlet?`)) return;
+  list.forEach((c) => (c.exported = true));
+  saveCards(); renderCards(); toast("Done");
+});
+
+// ---------- study ----------
+let deck = [], pos = 0, flipped = false;
+function drawStudy() {
+  const c = deck[pos];
+  $("#studyPos").textContent = `${pos + 1} / ${deck.length}`;
+  const f = $("#flip");
+  f.classList.toggle("back", flipped);
+  f.innerHTML = flipped ? `<div><small>Answer</small>${esc(c.def)}</div>` : `<div><small>Tap to flip</small>${esc(c.term)}</div>`;
+}
+$("#studyBtn").addEventListener("click", () => {
+  deck = visibleCards().slice(); if (!deck.length) return;
+  pos = 0; flipped = false; $("#study").classList.add("show"); drawStudy();
+});
+$("#flip").addEventListener("click", () => { flipped = !flipped; drawStudy(); });
+$("#studyNext").addEventListener("click", () => { pos = (pos + 1) % deck.length; flipped = false; drawStudy(); });
+$("#studyPrev").addEventListener("click", () => { pos = (pos - 1 + deck.length) % deck.length; flipped = false; drawStudy(); });
+$("#studyShuffle").addEventListener("click", () => {
+  for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  pos = 0; flipped = false; drawStudy();
+});
+$("#studyClose").addEventListener("click", () => $("#study").classList.remove("show"));
+
+// ---------- dictionary ----------
+function renderDict() {
+  const list = Object.entries(words).filter(([, r]) => r).sort((a, b) => b[1].addedAt - a[1].addedAt);
+  $("#dictList").innerHTML = list.length ? list.map(([k, r]) => `
+    <div class="list-item" data-k="${esc(k)}">
+      <div class="body" data-act="open" style="cursor:pointer">
+        <div class="t">${esc(r.entry.word)} <span class="muted small">${esc(r.entry.level || "")}</span></div>
+        <div class="d">${esc(r.entry.short_definition || "")}</div>
+      </div>
+      <button class="danger" data-act="del" aria-label="Delete" style="padding:8px">✕</button>
+    </div>`).join("")
+    : `<div class="empty"><div class="big">📚</div>All the words you look up will appear here.</div>`;
+}
+$("#dictList").addEventListener("click", (e) => {
+  const act = e.target.closest("[data-act]"); if (!act) return;
+  const k = act.closest(".list-item").dataset.k;
+  if (act.dataset.act === "open") { openEntry(k); return; }
+  if (!confirm(`Remove “${words[k].entry.word}” from your words? Its cards will stay.`)) return;
+  delete words[k]; saveWords(); renderDict();
+});
+
+// ---------- settings ----------
+function renderSettings() {
+  $("#apiKey").value = settings.apiKey;
+  $("#model").value = settings.model;
+  $("#accent").value = settings.accent;
+  $("#withExamples").checked = settings.withExamples;
+  $("#stats").textContent = `Words: ${Object.keys(words).length} · cards: ${cards.length}`;
+}
+$("#saveSettings").addEventListener("click", () => {
+  settings = {
+    ...settings,
+    apiKey: $("#apiKey").value.trim(),
+    model: $("#model").value,
+    accent: $("#accent").value,
+    withExamples: $("#withExamples").checked,
+  };
+  store.set("slovo.settings", settings);
+  toast("Saved");
+});
+$("#backupBtn").addEventListener("click", async () => {
+  const data = JSON.stringify({ version: 1, words, cards, recent }, null, 1);
+  const file = new File([data], `word-by-word-backup-${new Date().toISOString().slice(0, 10)}.json`, { type: "application/json" });
+  if (navigator.canShare?.({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch {} return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+$("#restoreBtn").addEventListener("click", () => $("#restoreFile").click());
+$("#restoreFile").addEventListener("change", async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (!d || typeof d.words !== "object" || !Array.isArray(d.cards)) throw new Error();
+    if (!confirm("Replace current data with the backup?")) return;
+    words = d.words; cards = d.cards; recent = d.recent || [];
+    saveWords(); saveCards(); store.set("slovo.recent", recent); renderRecent(); renderSettings();
+    toast("Data restored");
+  } catch { toast("This doesn’t look like a Word by Word backup file"); }
+  e.target.value = "";
+});
+
+// ---------- init ----------
+renderRecent();
+updateBadge();
+if (!settings.apiKey) {
+  $("#result").innerHTML = `<div class="card"><b>Hi! 👋</b><p class="small">Type an English word and get its definition, the 3 most common collocations, idioms and examples. Each word becomes a few Quizlet flashcards: the definition, the collocations and the idioms.</p><p class="small">To start, add your Claude API key in <b>Settings</b>.</p><button id="toSettings">Open settings</button></div>`;
+  $("#toSettings").addEventListener("click", () => show("settings"));
+} else {
+  $("#result").innerHTML = `<div class="empty"><div class="big">🇬🇧</div>Type an English word above.</div>`;
+}
+if (settings.apiKey) loadSdk().catch(() => {});
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
