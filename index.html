@@ -158,6 +158,18 @@ label.field input, label.field select {
   width: 100%; font-size: 16px; padding: 11px 12px; border-radius: 10px;
   border: 1px solid var(--line); background: var(--bg); color: var(--text);
 }
+div.field { margin-bottom: 16px; }
+.field-label { display: block; font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+.models { display: grid; gap: 8px; }
+.model {
+  display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px;
+  border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+}
+.model:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.model input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; margin: 0; }
+.m-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.m-price { text-align: right; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.m-price small { display: block; font-weight: 500; font-size: 12px; color: var(--muted); }
 .toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
 .toggle input { width: 22px; height: 22px; accent-color: var(--accent); }
 ol.steps { padding-left: 20px; margin: 8px 0 0; }
@@ -264,14 +276,27 @@ nav.tabs .count {
         <span>Claude API key</span>
         <input id="apiKey" type="password" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false">
       </label>
-      <label class="field">
-        <span>Model</span>
-        <select id="model">
-          <option value="claude-haiku-4-5">Claude Haiku 4.5 — cheapest, fastest (~$0.01 / word)</option>
-          <option value="claude-sonnet-5">Claude Sonnet 5 — balanced (~$0.02 / word)</option>
-          <option value="claude-opus-5">Claude Opus 5 — best quality (~$0.05 / word)</option>
-        </select>
-      </label>
+      <div class="field">
+        <span class="field-label">Model</span>
+        <div class="models" id="modelPick">
+          <label class="model">
+            <input type="radio" name="model" value="claude-haiku-4-5">
+            <span class="m-body"><b>Claude Haiku 4.5</b><span class="muted small">Cheapest and fastest — plenty for vocabulary</span></span>
+            <span class="m-price">≈ $0.006<small>per word</small><small>≈ $0.60 / 100</small></span>
+          </label>
+          <label class="model">
+            <input type="radio" name="model" value="claude-sonnet-5">
+            <span class="m-body"><b>Claude Sonnet 5</b><span class="muted small">Balanced — a bit more nuance</span></span>
+            <span class="m-price">≈ $0.012<small>per word</small><small>≈ $1.20 / 100</small></span>
+          </label>
+          <label class="model">
+            <input type="radio" name="model" value="claude-opus-5">
+            <span class="m-body"><b>Claude Opus 5</b><span class="muted small">Best quality — rarely needed here</span></span>
+            <span class="m-price">≈ $0.04<small>per word</small><small>≈ $4 / 100</small></span>
+          </label>
+        </div>
+        <p class="hint">Estimates. The exact cost of each lookup is shown under the word.</p>
+      </div>
       <label class="field">
         <span>Pronunciation</span>
         <select id="accent">
@@ -785,7 +810,8 @@ $("#dictList").addEventListener("click", (e) => {
 // ---------- settings ----------
 function renderSettings() {
   $("#apiKey").value = settings.apiKey;
-  $("#model").value = settings.model;
+  const radio = document.querySelector(`input[name=model][value="${settings.model}"]`) || document.querySelector("input[name=model]");
+  radio.checked = true;
   $("#accent").value = settings.accent;
   $("#withExamples").checked = settings.withExamples;
   $("#stats").textContent = `Words: ${Object.keys(words).length} · cards: ${cards.length}`;
@@ -794,7 +820,7 @@ $("#saveSettings").addEventListener("click", () => {
   settings = {
     ...settings,
     apiKey: $("#apiKey").value.trim(),
-    model: $("#model").value,
+    model: document.querySelector("input[name=model]:checked").value,
     accent: $("#accent").value,
     withExamples: $("#withExamples").checked,
   };
