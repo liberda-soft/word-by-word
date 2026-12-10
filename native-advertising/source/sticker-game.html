@@ -23,7 +23,9 @@
           box-shadow: 0 2px 3px rgba(40,30,20,.25), 0 14px 22px rgba(40,30,20,.18), 0 46px 70px -16px rgba(40,30,20,.42); }
   .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 38px; }
   .slot { position: absolute; }
-  .slot svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+  .slot svg, .stk svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+  #lanes { position: absolute; inset: 0; z-index: 3; }
+  .stk { position: absolute; }
   .ready { position: absolute; z-index: 20; right: 130px; top: 606px; text-align: right; font: 64px/1 'Caveat', cursive; color: #2f3e66; }
 </style>
 </head>
@@ -35,6 +37,9 @@
     <feGaussianBlur in="w" stdDeviation="5" result="b"/><feOffset in="b" dx="2" dy="6" result="bo"/>
     <feFlood flood-color="#2b1f14" flood-opacity=".32"/><feComposite in2="bo" operator="in" result="shadow"/>
     <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
   </filter>
   <filter id="weave" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" seed="4" result="n"/>
@@ -53,7 +58,7 @@
   <div class="head">
     <div class="k">screenshot to catch</div>
     <h2>your kindle <i>case</i> ✦</h2>
-    <div class="gold">✦ catch the golden one = −20% on kindle paperwhite</div>
+    <div class="gold">✦ golden one in its slot = −20% on kindle paperwhite</div>
   </div>
 
   <div class="case" id="case">
@@ -79,6 +84,7 @@
     <div class="slot" id="s0" style="left:330px;top:96px;width:240px;height:240px"></div>
     <div class="slot" id="s1" style="left:120px;top:360px;width:210px;height:210px"></div>
     <div class="slot" id="s2" style="left:368px;top:560px;width:180px;height:180px"></div>
+    <div id="lanes"></div>
   </div>
   <div class="ready" id="ready"></div>
 </div>
@@ -111,30 +117,56 @@ const GOLD = `<circle cx="100" cy="100" r="80" fill="url(#gold)" ${SW}/><circle 
 const NAMES = Object.keys(S);
 let seed = 17; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
 const order = [0, 1, 2].map(() => { const a = NAMES.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; });
-const tilt = {}; NAMES.forEach(n => tilt[n] = Math.round(rnd() * 30 - 15));
+const tilt = {}; NAMES.forEach(n => tilt[n] = Math.round(rnd() * 24 - 12)); tilt.GOLD = -6;
 
-const FPS = 30, TOTAL = 300, START = 18, END = 288, STEP = 3;
-const GOLDEN = [[150, 152], [234, 236]];        // two 0.1 s windows per loop, always slot 0
-function draw(slot, name) {
+// Three sticker lanes slide across the case, alternating direction. Sticker j of lane k sits
+// exactly in its slot at frame A + j*T (T = gap / speed). The lane periods (21, 16, 18 frames)
+// only line up once per loop: frame 150 (5.0 s), when all three slots are filled at once and
+// the golden sticker sits in the top slot. It passes its slot exactly once more, at frame 234 (7.8 s).
+const FPS = 30, TOTAL = 300, A = 150;
+const LANES = [
+  { slot: 0, cx: 450, cy: 216, size: 240, dir:  1, gap: 420, v: 20, gold: [0, 4] },
+  { slot: 1, cx: 225, cy: 465, size: 210, dir: -1, gap: 384, v: 24, gold: [] },
+  { slot: 2, cx: 458, cy: 650, size: 180, dir:  1, gap: 360, v: 20, gold: [] },
+];
+const XMIN = -430, XMAX = 1070;            // case coords that are on screen
+const SPAWN = [6, 200];                    // stickers enter the screen between these frames
+const READY_END = 40, AGAIN = 278;
+
+function ring(slot, hit) {
   const el = document.getElementById('s' + slot);
-  if (!name) {
-    el.innerHTML = `<svg viewBox="-14 -14 228 228"><circle cx="100" cy="100" r="90" fill="#fff" fill-opacity=".08" stroke="#f4f6ee" stroke-width="4" stroke-dasharray="12 10" opacity=".85"/>` +
-      `<text x="100" y="112" text-anchor="middle" font-family="Caveat" font-size="40" fill="#f4f6ee" opacity=".9">sticker</text></svg>`;
-    return;
-  }
+  el.innerHTML = `<svg viewBox="-14 -14 228 228">` +
+    (hit ? `<circle cx="100" cy="100" r="104" fill="none" stroke="#fff4c4" stroke-width="10" filter="url(#glow)" opacity=".95"/>` : '') +
+    `<circle cx="100" cy="100" r="90" fill="#fff" fill-opacity=".08" stroke="#f4f6ee" stroke-width="4" stroke-dasharray="12 10" opacity=".85"/>` +
+    `<text x="100" y="112" text-anchor="middle" font-family="Caveat" font-size="40" fill="#f4f6ee" opacity=".9">sticker</text></svg>`;
+}
+function sticker(name, x, y, size, rot) {
   const body = name === 'GOLD' ? GOLD : S[name];
-  const r = name === 'GOLD' ? -8 : tilt[name];
-  el.innerHTML = `<svg viewBox="-14 -14 228 228"><g filter="url(#die)" transform="rotate(${r} 100 100)">${body}</g></svg>`;
+  return `<div class="stk" style="left:${x - size / 2}px;top:${y - size / 2}px;width:${size}px;height:${size}px">` +
+    `<svg viewBox="-14 -14 228 228"><g filter="url(#die)" transform="rotate(${rot.toFixed(1)} 100 100)">${body}</g></svg></div>`;
 }
 window.render = function (f) {
-  for (let k = 0; k < 3; k++) {
-    if (f < START || f >= END) { draw(k, null); continue; }
-    const i = Math.floor((f - START + k) / STEP);
-    let name = order[k][i % NAMES.length];
-    if (k === 0 && GOLDEN.some(([a, b]) => f >= a && f <= b)) name = 'GOLD';
-    draw(k, name);
-  }
-  document.getElementById('ready').textContent = f < START ? 'ready? ✦' : (f >= END ? 'again? ↻' : '');
+  let html = '';
+  LANES.forEach((L, k) => {
+    const T = L.gap / L.v, edge = L.dir > 0 ? XMIN : XMAX;
+    let hit = false;
+    // every j whose centre could be on screen this frame
+    const jc = (f - A) / T;
+    for (let j = Math.floor(jc - 8); j <= Math.ceil(jc + 8); j++) {
+      const d = L.v * (f - A) - j * L.gap;              // distance travelled past the slot centre
+      const x = L.cx + L.dir * d;
+      if (x < XMIN || x > XMAX) continue;
+      const enter = A + (j * L.gap + L.dir * (edge - L.cx)) / L.v;   // frame it came on screen
+      if (enter < SPAWN[0] || enter > SPAWN[1]) continue;
+      const name = L.gold.includes(j) ? 'GOLD' : order[k][((j % NAMES.length) + NAMES.length) % NAMES.length];
+      if (Math.abs(d) < 0.5) hit = true;
+      // it rolls as it slides and is upright (its own small tilt) only when it sits in the slot
+      html += sticker(name, x, L.cy, L.size, tilt[name] + d * 0.14);
+    }
+    ring(L.slot, hit);
+  });
+  document.getElementById('lanes').innerHTML = html;
+  document.getElementById('ready').textContent = f < READY_END ? 'ready? ✦' : (f >= AGAIN ? 'again? ↻' : '');
 };
 window.FRAMES = TOTAL; window.FPS = FPS;
 render(0);
