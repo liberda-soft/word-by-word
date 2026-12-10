@@ -13,18 +13,24 @@
   .tag b { font-weight: 700; }
   .head { position: absolute; z-index: 10; left: 110px; right: 110px; top: 312px; }
   .head .k { font: 400 46px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.5px; color: #5e4a3c; }
-  .head h2 { margin: 14px 0 0; font: 700 100px/0.95 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -5px; }
+  .head h2 { margin: 14px 0 0; font: 700 88px/0.95 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -4.5px; }
   .head h2 i { color: #5f6e48; }
   .gold { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 26px; border-radius: 40px; font: 700 30px 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.3px; color: #3a2e12;
           background: linear-gradient(110deg, #f7e7a1, #e2b85a 45%, #fff2c2 70%, #d9ab4a); box-shadow: 0 10px 26px -12px rgba(120,90,20,.55); }
 
-  /* the kindle case, top-down */
-  .case { position: absolute; z-index: 5; left: 222px; top: 690px; width: 636px; height: 860px; transform: rotate(-3deg); border-radius: 38px;
-          box-shadow: 0 2px 3px rgba(40,30,20,.25), 0 14px 22px rgba(40,30,20,.18), 0 46px 70px -16px rgba(40,30,20,.42); }
-  .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 38px; }
+  /* the back of a kindle paperwhite (jade), top-down */
+  .case { position: absolute; z-index: 5; left: 222px; top: 690px; width: 636px; height: 860px; transform: rotate(-3deg); border-radius: 46px;
+          box-shadow: 0 1px 1px rgba(30,24,18,.35), 0 4px 6px rgba(30,24,18,.18), 0 18px 26px -4px rgba(30,24,18,.2), 0 50px 80px -20px rgba(30,24,18,.45); }
+  .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 46px; }
   .slot { position: absolute; }
   .slot svg, .stk svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
   #lanes { position: absolute; inset: 0; z-index: 3; }
+  .slot { z-index: 2; }
+  /* the outline is the sticker's own shapes, re-styled: a wide dashed stroke whose inner half is masked
+     away by the die-cut area (shapes + 9 px), leaving a dashed line that follows the sticker's contour */
+  .o-dash * { fill: none !important; stroke: #fffdf6 !important; stroke-width: 26px !important; stroke-dasharray: 11 9 !important; stroke-linecap: butt !important; }
+  .o-cut * { fill: #000 !important; stroke: #000 !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
+  .o-fill * { fill: #fffdf6 !important; stroke: #fffdf6 !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
   .stk { position: absolute; }
   .ready { position: absolute; z-index: 20; right: 130px; top: 616px; text-align: right; font: 700 46px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -1.5px; color: #2f3e66; }
 </style>
@@ -40,6 +46,14 @@
   </filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
     <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="ghostHit" x="-40%" y="-40%" width="180%" height="180%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="a"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="17" result="b"/>
+    <feComposite in="b" in2="a" operator="out" result="ring"/>
+    <feGaussianBlur in="ring" stdDeviation="5" result="soft"/>
+    <feFlood flood-color="#fff1b8"/><feComposite in2="soft" operator="in" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="glow"/></feMerge>
   </filter>
   <filter id="weave" x="0" y="0" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" seed="4" result="n"/>
@@ -57,33 +71,40 @@
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
   <div class="head">
     <div class="k">screenshot to catch</div>
-    <h2>your kindle <i>case</i> ✦</h2>
-    <div class="gold">✦ golden one in its slot = −20% on kindle paperwhite</div>
+    <h2>your kindle <i>stickers</i> ✦</h2>
+    <div class="gold">✦ golden one in its outline = −20% on kindle paperwhite</div>
   </div>
 
   <div class="case" id="case">
     <svg class="fab" viewBox="0 0 636 860">
       <defs>
-        <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
-        <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2 L4 2" stroke="#6f7c5d" stroke-width=".8" opacity=".5"/><path d="M2 0 L2 4" stroke="#c7d1b6" stroke-width=".6" opacity=".35"/></pattern>
-        <clipPath id="cc"><rect width="636" height="860" rx="38"/></clipPath>
+        <linearGradient id="jade" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#a9bdb2"/><stop offset=".45" stop-color="#93a99d"/><stop offset="1" stop-color="#7d9488"/></linearGradient>
+        <radialGradient id="sheen" cx=".28" cy=".18" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+        <filter id="soft" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.22"/>
+        </filter>
+        <filter id="bevel" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+        <clipPath id="cc"><rect width="636" height="860" rx="46"/></clipPath>
       </defs>
       <g clip-path="url(#cc)">
-        <rect width="636" height="860" fill="#9aa985"/>
-        <rect width="636" height="860" filter="url(#weave)"/>
-        <rect width="636" height="860" fill="url(#hatch)" opacity=".5"/>
-        <rect width="636" height="860" fill="url(#light)"/>
-        <rect x="1.5" y="1.5" width="633" height="857" rx="37" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
-        <rect width="58" height="860" fill="url(#spine)"/>
-        <path d="M58 0 L58 860" stroke="#6f7c5d" stroke-width="2.5" opacity=".6"/>
-        <path d="M61 0 L61 860" stroke="#fff" stroke-width="1.5" opacity=".18"/>
-        <rect x="80" y="20" width="536" height="820" rx="24" fill="none" stroke="#e9eedf" stroke-width="2.4" stroke-dasharray="9 8" opacity=".55"/>
+        <rect width="636" height="860" fill="url(#jade)"/>
+        <rect width="636" height="860" filter="url(#soft)" opacity=".5"/>
+        <rect width="636" height="860" fill="url(#sheen)"/>
+        <!-- the back curves away at the edges: darker rounded band, light rim top-left -->
+        <rect x="0" y="0" width="636" height="860" rx="46" fill="none" stroke="url(#shade)" stroke-width="30" filter="url(#bevel)"/>
+        <rect x="2" y="2" width="632" height="856" rx="44" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+        <rect x=".5" y=".5" width="635" height="859" rx="45.5" fill="none" stroke="#1e2a24" stroke-opacity=".45" stroke-width="1.5"/>
+        <!-- debossed wordmark -->
+        <text x="318" y="803" text-anchor="middle" font-family="'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5" fill="#fff" fill-opacity=".22">kindle</text>
+        <text x="318" y="801.5" text-anchor="middle" font-family="'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5" fill="#33453b" fill-opacity=".32">kindle</text>
       </g>
     </svg>
     <div class="slot" id="s0" style="left:330px;top:96px;width:240px;height:240px"></div>
     <div class="slot" id="s1" style="left:120px;top:360px;width:210px;height:210px"></div>
-    <div class="slot" id="s2" style="left:368px;top:560px;width:180px;height:180px"></div>
+    <div class="slot" id="s2" style="left:368px;top:550px;width:180px;height:180px"></div>
     <div id="lanes"></div>
   </div>
   <div class="ready" id="ready"></div>
@@ -120,26 +141,31 @@ let seed = 17; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 23328
 const order = [0, 1, 2].map(() => { const a = NAMES.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; });
 const tilt = {}; NAMES.forEach(n => tilt[n] = Math.round(rnd() * 24 - 12)); tilt.GOLD = -6;
 
-// Three sticker lanes slide across the case, alternating direction. Sticker j of lane k sits
-// exactly in its slot at frame A + j*T (T = gap / speed). The lane periods (21, 16, 18 frames)
-// only line up once per loop: frame 150 (5.0 s), when all three slots are filled at once and
-// the golden sticker sits in the top slot. It passes its slot exactly once more, at frame 234 (7.8 s).
+// Three sticker lanes slide across the back of the kindle, alternating direction. Sticker j of lane k
+// sits exactly on its slot at frame A + j*T (T = gap / speed: 21, 16, 18 frames). Each slot is the
+// outline of one sticker (golden OLA20, heart, star). Matching stickers land in their outlines at:
+//   golden: 87, 150, 234 · heart: 86, 150, 198, 230 · star: 96, 150, 186, 222
+// so all three fit at once only at frame 150 (5.0 s); frames 86-87 are a near miss.
 const FPS = 30, TOTAL = 300, A = 150;
+// each slot is the outline of one sticker; only that sticker "fits" (and glows) when it lands there
 const LANES = [
-  { slot: 0, cx: 450, cy: 216, size: 240, dir:  1, gap: 420, v: 20, gold: [0, 4] },
-  { slot: 1, cx: 225, cy: 465, size: 210, dir: -1, gap: 384, v: 24, gold: [] },
-  { slot: 2, cx: 458, cy: 650, size: 180, dir:  1, gap: 360, v: 20, gold: [] },
+  { slot: 0, cx: 450, cy: 216, size: 240, dir:  1, gap: 420, v: 20, target: 'GOLD',  at: [-3, 0, 4] },
+  { slot: 1, cx: 225, cy: 465, size: 210, dir: -1, gap: 384, v: 24, target: 'heart', at: [-4, 0, 3, 5] },
+  { slot: 2, cx: 458, cy: 640, size: 180, dir:  1, gap: 360, v: 20, target: 'star',  at: [-3, 0, 2, 4] },
 ];
+const FILL = order.map(o => o.filter(n => n !== 'heart' && n !== 'star'));
 const XMIN = -430, XMAX = 1070;            // case coords that are on screen
 const SPAWN = [6, 200];                    // stickers enter the screen between these frames
 const READY_END = 40, AGAIN = 278;
 
-function ring(slot, hit) {
-  const el = document.getElementById('s' + slot);
-  el.innerHTML = `<svg viewBox="-14 -14 228 228">` +
-    (hit ? `<circle cx="100" cy="100" r="104" fill="none" stroke="#fff4c4" stroke-width="10" filter="url(#glow)" opacity=".95"/>` : '') +
-    `<circle cx="100" cy="100" r="90" fill="#fff" fill-opacity=".08" stroke="#f4f6ee" stroke-width="4" stroke-dasharray="12 10" opacity=".85"/>` +
-    `<text x="100" y="112" text-anchor="middle" font-family="${HV}" font-size="28" letter-spacing="-.5" fill="#f4f6ee" opacity=".9">sticker</text></svg>`;
+function ring(L, hit) {
+  const body = L.target === 'GOLD' ? GOLD : S[L.target];
+  const t = `rotate(${tilt[L.target]} 100 100)`, m = 'cut' + L.slot;
+  document.getElementById('s' + L.slot).innerHTML = `<svg viewBox="-14 -14 228 228">` +
+    `<defs><mask id="${m}" maskUnits="userSpaceOnUse" x="-60" y="-60" width="320" height="320"><rect x="-60" y="-60" width="320" height="320" fill="#fff"/><g class="o-cut" transform="${t}">${body}</g></mask></defs>` +
+    (hit ? `<g filter="url(#ghostHit)" transform="${t}">${body}</g>` : '') +
+    `<g class="o-fill" transform="${t}" opacity=".12">${body}</g>` +
+    `<g mask="url(#${m})" opacity=".92"><g class="o-dash" transform="${t}">${body}</g></g></svg>`;
 }
 function sticker(name, x, y, size, rot) {
   const body = name === 'GOLD' ? GOLD : S[name];
@@ -159,12 +185,12 @@ window.render = function (f) {
       if (x < XMIN || x > XMAX) continue;
       const enter = A + (j * L.gap + L.dir * (edge - L.cx)) / L.v;   // frame it came on screen
       if (enter < SPAWN[0] || enter > SPAWN[1]) continue;
-      const name = L.gold.includes(j) ? 'GOLD' : order[k][((j % NAMES.length) + NAMES.length) % NAMES.length];
-      if (Math.abs(d) < 0.5) hit = true;
+      const F = FILL[k], name = L.at.includes(j) ? L.target : F[((j % F.length) + F.length) % F.length];
+      if (Math.abs(d) < 0.5 && name === L.target) hit = true;
       // it rolls as it slides and is upright (its own small tilt) only when it sits in the slot
       html += sticker(name, x, L.cy, L.size, tilt[name] + d * 0.14);
     }
-    ring(L.slot, hit);
+    ring(L, hit);
   });
   document.getElementById('lanes').innerHTML = html;
   document.getElementById('ready').textContent = f < READY_END ? 'ready? ✦' : (f >= AGAIN ? 'again? ↻' : '');
