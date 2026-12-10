@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TikTok video – "screenshot to catch your kindle case" sticker game</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #777; }
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9e2d6 url(img/linen-tracker.jpg) center/cover; font-family: Inter, Arial, sans-serif; color: #2b2520; }
+  .tag { position: absolute; z-index: 60; top: 215px; left: 110px; font: 500 29px/1 Inter, sans-serif; color: #2b2520; background: rgba(255,255,255,.82);
+         border: 1.5px solid rgba(43,37,32,.18); padding: 13px 20px; border-radius: 40px; }
+  .tag b { font-weight: 700; }
+  .head { position: absolute; z-index: 10; left: 110px; right: 110px; top: 312px; }
+  .head .k { font: 66px/1 'Caveat', cursive; color: #5e4a3c; }
+  .head h2 { margin: 4px 0 0; font: 400 104px/0.95 'Instrument Serif', serif; letter-spacing: -2px; }
+  .head h2 i { color: #5f6e48; }
+  .gold { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 26px; border-radius: 40px; font: 600 30px Inter, sans-serif; color: #3a2e12;
+          background: linear-gradient(110deg, #f7e7a1, #e2b85a 45%, #fff2c2 70%, #d9ab4a); box-shadow: 0 10px 26px -12px rgba(120,90,20,.55); }
+
+  /* the kindle case, top-down */
+  .case { position: absolute; z-index: 5; left: 222px; top: 690px; width: 636px; height: 860px; transform: rotate(-3deg); border-radius: 38px;
+          box-shadow: 0 2px 3px rgba(40,30,20,.25), 0 14px 22px rgba(40,30,20,.18), 0 46px 70px -16px rgba(40,30,20,.42); }
+  .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 38px; }
+  .slot { position: absolute; }
+  .slot svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
+  .ready { position: absolute; z-index: 20; right: 130px; top: 606px; text-align: right; font: 64px/1 'Caveat', cursive; color: #2f3e66; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="die" x="-25%" y="-25%" width="150%" height="150%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="w"/>
+    <feFlood flood-color="#fffdf8" result="wh"/><feComposite in="wh" in2="w" operator="in" result="white"/>
+    <feGaussianBlur in="w" stdDeviation="5" result="b"/><feOffset in="b" dx="2" dy="6" result="bo"/>
+    <feFlood flood-color="#2b1f14" flood-opacity=".32"/><feComposite in2="bo" operator="in" result="shadow"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="weave" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .24  0 0 0 0 .16  0 0 0 1.1 -.2"/>
+  </filter>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff4c4"/><stop offset=".35" stop-color="#e9c262"/><stop offset=".55" stop-color="#fff0b8"/><stop offset=".8" stop-color="#cf9f3e"/><stop offset="1" stop-color="#f3d98a"/>
+  </linearGradient>
+  <linearGradient id="holo" x1="0" y1="1" x2="1" y2="0">
+    <stop offset="0" stop-color="#ffd6e8" stop-opacity=".0"/><stop offset=".45" stop-color="#d7f0ff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff6c8" stop-opacity=".6"/><stop offset="1" stop-color="#e6d6ff" stop-opacity="0"/>
+  </linearGradient>
+</defs></svg>
+
+<div id="v">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="head">
+    <div class="k">screenshot to catch</div>
+    <h2>your kindle <i>case</i> ✦</h2>
+    <div class="gold">✦ catch the golden one = −20% on kindle paperwhite</div>
+  </div>
+
+  <div class="case" id="case">
+    <svg class="fab" viewBox="0 0 636 860">
+      <defs>
+        <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+        <linearGradient id="spine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".7" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+        <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 2 L4 2" stroke="#6f7c5d" stroke-width=".8" opacity=".5"/><path d="M2 0 L2 4" stroke="#c7d1b6" stroke-width=".6" opacity=".35"/></pattern>
+        <clipPath id="cc"><rect width="636" height="860" rx="38"/></clipPath>
+      </defs>
+      <g clip-path="url(#cc)">
+        <rect width="636" height="860" fill="#9aa985"/>
+        <rect width="636" height="860" filter="url(#weave)"/>
+        <rect width="636" height="860" fill="url(#hatch)" opacity=".5"/>
+        <rect width="636" height="860" fill="url(#light)"/>
+        <rect x="1.5" y="1.5" width="633" height="857" rx="37" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3"/>
+        <rect width="58" height="860" fill="url(#spine)"/>
+        <path d="M58 0 L58 860" stroke="#6f7c5d" stroke-width="2.5" opacity=".6"/>
+        <path d="M61 0 L61 860" stroke="#fff" stroke-width="1.5" opacity=".18"/>
+        <rect x="80" y="20" width="536" height="820" rx="24" fill="none" stroke="#e9eedf" stroke-width="2.4" stroke-dasharray="9 8" opacity=".55"/>
+      </g>
+    </svg>
+    <div class="slot" id="s0" style="left:330px;top:96px;width:240px;height:240px"></div>
+    <div class="slot" id="s1" style="left:120px;top:360px;width:210px;height:210px"></div>
+    <div class="slot" id="s2" style="left:368px;top:560px;width:180px;height:180px"></div>
+  </div>
+  <div class="ready" id="ready"></div>
+</div>
+
+<script>
+const INK = '#3a322c', SW = 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+// 200 × 200 sticker drawings, centred on 100,100
+const S = {
+  cherry: `<path d="M86 118 C90 80 104 52 132 34 M112 124 C114 92 122 62 132 34" fill="none" ${SW}/><path d="M132 34 C150 22 172 30 176 44 C158 50 142 46 132 34Z" fill="#a3b18a" ${SW}/><circle cx="80" cy="134" r="32" fill="#d8695f" ${SW}/><circle cx="124" cy="140" r="30" fill="#e07a6f" ${SW}/><path d="M68 122 C72 116 78 114 84 116" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
+  bow: `<path d="M100 96 C54 50 22 102 66 116 C22 132 54 182 100 136 C146 182 178 132 134 116 C178 102 146 50 100 96Z" fill="#e8b0a3" ${SW}/><circle cx="100" cy="116" r="17" fill="#d6958a" ${SW}/>`,
+  daisy: `<g fill="#fffdf8" ${SW}>${[0,60,120,180,240,300].map(r => `<ellipse cx="100" cy="56" rx="22" ry="44" transform="rotate(${r} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="25" fill="#ebcf86" ${SW}/>`,
+  star: `<path d="M100 26 L118 76 L172 76 L128 108 L144 162 L100 130 L56 162 L72 108 L28 76 L82 76Z" fill="#f2d98f" ${SW}/>`,
+  matcha: `<path d="M58 46 L142 46 L132 170 C131 180 69 180 68 170Z" fill="#cfdcb7" ${SW}/><path d="M62 92 L138 92 L132 170 C131 180 69 180 68 170Z" fill="#9fb27e"/><rect x="72" y="60" width="24" height="22" rx="5" fill="#fff" opacity=".85" ${SW}/><rect x="102" y="70" width="24" height="22" rx="5" fill="#fff" opacity=".85" ${SW}/><path d="M58 46 L142 46 L132 170 C131 180 69 180 68 170Z" fill="none" ${SW}/><path d="M112 20 L100 100" ${SW}/>`,
+  moon: `<path d="M118 30 A72 72 0 1 0 160 140 A56 56 0 1 1 118 30Z" fill="#ebcf86" ${SW}/><path d="M60 52 L66 68 L82 72 L66 76 L60 92 L54 76 L38 72 L54 68Z" fill="#fffdf8" ${SW}/>`,
+  badge: `<circle cx="100" cy="100" r="74" fill="#ebcf86" ${SW}/><text x="100" y="108" text-anchor="middle" font-family="Instrument Serif" font-size="74" fill="${INK}">20</text><text x="100" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="14" letter-spacing="3" fill="${INK}">MIN A DAY</text>`,
+  books: `<rect x="40" y="52" width="32" height="112" rx="4" fill="#a3b18a" ${SW}/><rect x="74" y="68" width="30" height="96" rx="4" fill="#e6b4a6" ${SW}/><rect x="106" y="58" width="30" height="106" rx="4" fill="#ebcf86" ${SW}/><path d="M140 164 L140 64 L166 70 L166 164Z" fill="#c9ae8f" ${SW}/><path d="M30 166 L176 166" ${SW}/>`,
+  plant: `<path d="M64 112 L136 112 L128 176 L72 176Z" fill="#e6b4a6" ${SW}/><path d="M100 112 C96 82 86 62 62 42 M100 112 C106 78 120 60 144 50" fill="none" ${SW}/><g fill="#a3b18a" ${SW}><ellipse cx="60" cy="40" rx="22" ry="12" transform="rotate(-40 60 40)"/><ellipse cx="80" cy="76" rx="20" ry="11" transform="rotate(-60 80 76)"/><ellipse cx="146" cy="48" rx="22" ry="12" transform="rotate(30 146 48)"/><ellipse cx="124" cy="82" rx="20" ry="11" transform="rotate(55 124 82)"/></g>`,
+  butterfly: `<path d="M100 100 C70 40 22 46 34 92 C40 112 66 112 100 104 C66 116 44 142 62 164 C80 180 98 146 100 112 C102 146 120 180 138 164 C156 142 134 116 100 104 C134 112 160 112 166 92 C178 46 130 40 100 100Z" fill="#c9bde2" ${SW}/><path d="M100 70 L100 150 M100 70 C94 54 86 46 76 42 M100 70 C106 54 114 46 124 42" fill="none" ${SW}/>`,
+  heart: `<path d="M100 166 C40 124 26 92 38 66 C50 40 86 38 100 66 C114 38 150 40 162 66 C174 92 160 124 100 166Z" fill="#e9a99c" ${SW}/><text x="100" y="112" text-anchor="middle" font-family="Caveat" font-size="40" fill="#fffdf8">read</text>`,
+  mushroom: `<path d="M34 104 C34 54 166 54 166 104 C166 116 34 116 34 104Z" fill="#d8695f" ${SW}/><path d="M76 114 L70 166 C70 172 130 172 130 166 L124 114" fill="#f6ecd9" ${SW}/><g fill="#fffdf8"><circle cx="70" cy="82" r="9"/><circle cx="112" cy="70" r="11"/><circle cx="142" cy="94" r="7"/><circle cx="94" cy="98" r="6"/></g>`,
+  shh: `<path d="M30 60 C30 40 44 32 64 32 L140 32 C160 32 172 42 172 62 L172 112 C172 132 160 140 140 140 L80 140 L54 168 L58 140 C40 138 30 130 30 112Z" fill="#fffdf8" ${SW}/><text x="101" y="80" text-anchor="middle" font-family="Caveat" font-size="38" fill="${INK}">shh…</text><text x="101" y="118" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="32" fill="#7f8f68">reading</text>`,
+  coffee: `<path d="M52 72 L140 72 L132 164 C131 174 61 174 60 164Z" fill="#c9ae8f" ${SW}/><path d="M138 92 C170 92 170 136 134 138" fill="none" ${SW}/><path d="M80 58 C74 44 90 40 84 24 M112 58 C106 44 122 40 116 24" fill="none" ${SW}/><path d="M72 112 C90 100 104 124 122 112" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round"/>`,
+  sparkle: `<path d="M100 20 C108 76 124 92 180 100 C124 108 108 124 100 180 C92 124 76 108 20 100 C76 92 92 76 100 20Z" fill="#fff2c2" ${SW}/>`,
+  strawberry: `<path d="M100 172 C48 140 36 88 60 64 C78 48 122 48 140 64 C164 88 152 140 100 172Z" fill="#e07a6f" ${SW}/><path d="M72 58 L86 40 L100 56 L114 40 L128 58 C116 70 84 70 72 58Z" fill="#a3b18a" ${SW}/><g fill="#fff3c4">${[[78,92],[104,86],[126,98],[90,118],[116,124],[100,148],[72,124]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="6"/>`).join('')}</g>`,
+};
+const GOLD = `<circle cx="100" cy="100" r="80" fill="url(#gold)" ${SW}/><circle cx="100" cy="100" r="80" fill="url(#holo)"/><circle cx="100" cy="100" r="64" fill="none" stroke="#a5781f" stroke-width="2.5" stroke-dasharray="3 6" opacity=".7"/>` +
+  `<text x="100" y="102" text-anchor="middle" font-family="Instrument Serif" font-size="58" fill="#3a2e12">−20%</text><text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="22" letter-spacing="4" fill="#3a2e12">OLA20</text>` +
+  `<path d="M150 30 L156 46 L172 50 L156 54 L150 70 L144 54 L128 50 L144 46Z" fill="#fffdf8" ${SW}/>`;
+
+const NAMES = Object.keys(S);
+let seed = 17; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const order = [0, 1, 2].map(() => { const a = NAMES.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; });
+const tilt = {}; NAMES.forEach(n => tilt[n] = Math.round(rnd() * 30 - 15));
+
+const FPS = 30, TOTAL = 300, START = 18, END = 288, STEP = 3;
+const GOLDEN = [[150, 152], [234, 236]];        // two 0.1 s windows per loop, always slot 0
+function draw(slot, name) {
+  const el = document.getElementById('s' + slot);
+  if (!name) {
+    el.innerHTML = `<svg viewBox="-14 -14 228 228"><circle cx="100" cy="100" r="90" fill="#fff" fill-opacity=".08" stroke="#f4f6ee" stroke-width="4" stroke-dasharray="12 10" opacity=".85"/>` +
+      `<text x="100" y="112" text-anchor="middle" font-family="Caveat" font-size="40" fill="#f4f6ee" opacity=".9">sticker</text></svg>`;
+    return;
+  }
+  const body = name === 'GOLD' ? GOLD : S[name];
+  const r = name === 'GOLD' ? -8 : tilt[name];
+  el.innerHTML = `<svg viewBox="-14 -14 228 228"><g filter="url(#die)" transform="rotate(${r} 100 100)">${body}</g></svg>`;
+}
+window.render = function (f) {
+  for (let k = 0; k < 3; k++) {
+    if (f < START || f >= END) { draw(k, null); continue; }
+    const i = Math.floor((f - START + k) / STEP);
+    let name = order[k][i % NAMES.length];
+    if (k === 0 && GOLDEN.some(([a, b]) => f >= a && f <= b)) name = 'GOLD';
+    draw(k, name);
+  }
+  document.getElementById('ready').textContent = f < START ? 'ready? ✦' : (f >= END ? 'again? ↻' : '');
+};
+window.FRAMES = TOTAL; window.FPS = FPS;
+render(0);
+</script>
+</body>
+</html>
