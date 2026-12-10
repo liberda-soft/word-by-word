@@ -67,13 +67,21 @@
 
   /* CTA */
   .s7 { background: var(--oat); }
-  .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px 0; margin: 44px 0 24px; justify-items: center; }
-  .dots span { width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid rgba(94,74,60,.35); font: 500 24px/73px Inter, sans-serif; text-align: center; color: var(--muted); }
+  .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px 0; margin: 36px 0 18px; justify-items: center; }
+  .dots span { width: 66px; height: 66px; border-radius: 50%; border: 2.5px solid rgba(94,74,60,.35); font: 500 22px/61px Inter, sans-serif; text-align: center; color: var(--muted); }
   .dots span.f { background: var(--matcha); border-color: var(--matcha); color: #fff; }
   .pill { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 60px; padding: 30px 40px; font: 600 35px Inter, sans-serif; margin-top: 22px; }
   .pill.dark { background: var(--ink); color: var(--cream); }
   .pill.light { background: rgba(255,255,255,.7); color: var(--ink); border: 2px solid rgba(43,37,32,.12); font-weight: 500; }
   .pill small { font: 400 28px Inter, sans-serif; opacity: .7; }
+  .coupon { position: relative; display: grid; grid-template-columns: 250px 1fr; margin-top: 26px; background: var(--ink); color: var(--cream); border-radius: 34px; overflow: hidden; }
+  .coupon .off { font-family: 'Instrument Serif', serif; font-size: 118px; line-height: 1; letter-spacing: -3px; display: flex; align-items: center; justify-content: center; border-right: 3px dashed rgba(247,241,232,.35); padding: 34px 0; }
+  .coupon .off i { color: var(--matcha); }
+  .coupon .det { padding: 30px 36px; font: 400 29px/1.35 Inter, sans-serif; color: rgba(247,241,232,.8); }
+  .coupon .det b { display: block; color: var(--cream); font-weight: 600; font-size: 33px; margin-bottom: 6px; }
+  .coupon .code { display: inline-block; margin-top: 12px; font: 600 30px 'JetBrains Mono', monospace; letter-spacing: 4px; color: var(--ink); background: var(--cream); padding: 8px 18px; border-radius: 12px; }
+  .coupon::before, .coupon::after { content: ""; position: absolute; left: 232px; width: 36px; height: 36px; border-radius: 50%; background: var(--oat); }
+  .coupon::before { top: -18px; } .coupon::after { bottom: -18px; }
   .honest { font: 400 26px/1.4 Inter, sans-serif; color: var(--muted); margin-top: 30px; }
 </style>
 </head>
@@ -260,14 +268,17 @@
 <section class="slide s7" id="s7">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
   <div class="num">7/7</div>
-  <div class="in" style="padding-top:260px">
+  <div class="in" style="padding-top:240px">
     <div class="eyebrow">screenshot this ✦</div>
-    <h2 style="font-size:112px">january, <i>20 minutes a day.</i></h2>
+    <h2 style="font-size:104px">january, <i>20 min a day.</i></h2>
     <div class="dots" id="dots"></div>
     <p class="note" style="font-size:46px;margin-bottom:18px">fill one dot every day you read. that’s it.</p>
-    <div class="pill dark"><span>free #20for20 reading kit</span><small>link in bio ↗</small></div>
+    <div class="coupon">
+      <div class="off"><i>−20%</i></div>
+      <div class="det"><b>on kindle paperwhite, until 31.01</b>+ free #20for20 kit · link in bio ↗<br><span class="code">OLA20</span></div>
+    </div>
     <div class="pill light"><span>stitch this with your reading corner</span><small>#20for20</small></div>
-    <p class="honest">this is an ad: kindle paid me to make it. the ritual is mine, and it works with paper books too.</p>
+    <p class="honest">this is an ad: kindle paid me to make it and i earn a small commission on code OLA20. the ritual is mine, and it works with paper books too.</p>
   </div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>

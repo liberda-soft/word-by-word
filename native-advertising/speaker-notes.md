@@ -10,7 +10,7 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
 - **Open** *(show slide 1 full screen)*: "pov: you traded 20 minutes of scrolling for this. Twenty minutes of reading a day is about **20 books a year**, and most of us scroll away those 20 minutes before breakfast."
 - **Big idea:** we take those minutes back *inside the feed*. We use the cosy **#kindlecore** reading aesthetic that is already popular on TikTok and Pinterest. A BookTok creator shares her "20-minute reading ritual". Kindle pays for it, and it's clearly labelled.
 - **Objective (consideration):** make Kindle the brand people link with *building a reading habit*, during the New Year resolution period.
-- **SMART targets, 2 Jan – 15 Feb:** 500k viewers aged 20–34 in Poland, 10k saves, 5k kit downloads, +8 pts brand lift.
+- **SMART targets, 2 Jan – 15 Feb:** 500k viewers aged 20–34 in Poland, 10k saves, 5k kit downloads, **1,000 purchases with code OLA20**, +8 pts brand lift.
 - **Audience, "the lapsed reader":** 20–34, students and young professionals in Polish cities. They loved reading as teenagers, now finish 0–3 books a year, scroll TikTok in every spare minute, save cosy content on Pinterest, and trust creators more than ads.
 
 ## Speaker B: Medium & insight (≈1:45)
@@ -34,7 +34,8 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
 - **Core content:** the quiet math, the Polish data, then the **20-minute ritual in 7 steps**: same time every day, phone in another room, make it cosy, read on something that can't ping you, 50 pages then decide, next book ready, count days.
 - **Visual:** minimal "kindlecore": oat, latte and matcha colours, film grain, an editorial serif with handwritten notes, all lowercase. The live version uses real flat-lay photos.
 - **Brand role:** Kindle appears on **1 of 7 slides**, in a labelled partner note that also says "paper works just as well", and in the CTA.
-- **Modern CTA:** "screenshot this" (a January streak tracker), the **free #20for20 kit via link in bio**, and "**stitch this with your reading corner**".
+- **Modern CTA:** "screenshot this" (a January streak tracker), a minimal coupon with **−20% on Kindle Paperwhite, code OLA20, until 31 January** plus the free #20for20 kit via link in bio, and "**stitch this with your reading corner**".
+- Why a code: the deadline creates urgency, and a creator-specific code shows exactly how many sales this one post drove.
 
 ## Speaker D: Disclosure, KPIs & link to Project 2 (≈2:00)
 
@@ -42,13 +43,14 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
   - The platforms' own labels: TikTok's **"Paid partnership"** and Pinterest's **"Paid partnership with kindle"**.
   - **"reklama / #ad"** as the *first words* of the caption.
   - A readable **reklama tag on every slide and the pin**, so screenshots stay labelled.
-  - The last slide says plainly who paid.
+  - The last slide and the caption say plainly who paid and that the creator **earns a commission on the code**.
   - The soft aesthetic never hides the label.
 - **KPIs** (these match the course table):
   1. **Reach**, 500k: awareness.
   2. **Save rate** ≥ 2% and 300 stitches: proof that the content had real value.
   3. **CTR** ≥ 1% and 5k kit downloads: traffic and consideration.
-  4. **Brand lift** +8 pts.
-  5. **Disclosure recall** ≥ 70%: an ethics check that people knew it was an ad.
+  4. **Promo-code redemptions**, 1,000 orders with OLA20: sales (from the course's "promo-code uses" metric).
+  5. **Brand lift** +8 pts.
+  6. **Disclosure recall** ≥ 70%: an ethics check that people knew it was an ad.
 - **Bridge to Project 2:** in January, Kindle's own channels amplify this post (teaser, repost, Story poll and the best #20for20 stitches).
 - **Close:** "20 minutes a day. 20 books a year. Starting with the 20 minutes you were going to scroll anyway."
