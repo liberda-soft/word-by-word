@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsored: How to read 20 books next year — without finding extra time | The Unwind</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#1f1d1a; --muted:#6b655c; --paper:#fbf8f2; --tint:#f3ecdf; --accent:#c8621a; --sponsor:#0f4c5c; --line:#e3dccd; }
+  * { box-sizing: border-box; }
+  body { margin:0; background: var(--paper); color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: 17px; line-height: 1.62; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .sans { font-family: "Helvetica Neue", Arial, sans-serif; }
+
+  /* publication chrome */
+  .masthead { border-bottom: 1px solid var(--line); background:#fff; }
+  .masthead .inner { max-width: 1040px; margin: 0 auto; padding: 14px 28px; display:flex; align-items:center; justify-content:space-between; }
+  .logo { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; font-style: italic; }
+  .logo span { color: var(--accent); }
+  nav { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 13px; color: var(--muted); display:flex; gap: 20px; text-transform: uppercase; letter-spacing: .8px; }
+
+  /* sponsor bar – the disclosure, shown before the headline */
+  .sponsor-bar { background: var(--sponsor); color:#fff; font-family:"Helvetica Neue", Arial, sans-serif; }
+  .sponsor-bar .inner { max-width: 1040px; margin:0 auto; padding: 9px 28px; display:flex; justify-content:space-between; align-items:center; font-size: 13px; letter-spacing:.3px; }
+  .sponsor-bar b { letter-spacing: 1.6px; }
+  .sponsor-bar a { color:#fff; text-decoration: underline; }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 28px; }
+  .label { display:inline-block; margin-top: 34px; font-family:"Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight:700; letter-spacing: 1.6px; color: var(--sponsor); border: 1.5px solid var(--sponsor); padding: 4px 9px; border-radius: 3px; }
+  .label .dot { color: var(--accent); }
+  h1 { font-size: 44px; line-height: 1.1; margin: 16px 0 14px; letter-spacing: -0.6px; }
+  .standfirst { font-size: 21px; line-height: 1.45; color: #45413a; margin: 0 0 20px; }
+  .byline { font-family:"Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: var(--muted); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding: 10px 0; display:flex; justify-content:space-between; gap: 16px; }
+  .byline b { color: var(--ink); }
+
+  /* hero infographic */
+  .hero { max-width: 900px; margin: 30px auto 8px; padding: 0 28px; }
+  .shelf-card { background: var(--tint); border-radius: 6px; padding: 34px 40px 26px; display:grid; grid-template-columns: 1fr 1.5fr; gap: 30px; align-items:end; }
+  .equation { font-family:"Helvetica Neue", Arial, sans-serif; }
+  .equation .big { font-family: Georgia, serif; font-size: 58px; line-height: 1; font-weight: 700; }
+  .equation .big span { color: var(--accent); }
+  .equation .small { font-size: 14px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .shelf { display:flex; align-items:flex-end; gap: 4px; height: 150px; border-bottom: 9px solid #8a6a48; padding: 0 6px; }
+  .shelf i { display:block; flex: 1; border-radius: 2px 2px 0 0; position: relative; }
+  .shelf i::after { content:""; position:absolute; left:20%; right:20%; top: 14%; height: 3px; background: rgba(255,255,255,.55); }
+  .caption { font-family:"Helvetica Neue", Arial, sans-serif; font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+  article p { margin: 0 0 18px; }
+  article h2 { font-size: 25px; line-height: 1.25; margin: 38px 0 10px; }
+  .tip { display:grid; grid-template-columns: 50px 1fr; gap: 6px 14px; margin: 26px 0; }
+  .tip .num { font-family:"Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 30px; color: var(--accent); line-height: 1.1; }
+  .tip h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.3; }
+  .tip p { margin: 0 0 10px; }
+  .brand-note { font-family:"Helvetica Neue", Arial, sans-serif; font-size: 14px; background:#fff; border-left: 3px solid var(--sponsor); padding: 8px 12px; color:#334; }
+  .brand-note b { color: var(--sponsor); }
+
+  blockquote { margin: 34px 0; padding: 0 0 0 22px; border-left: 4px solid var(--accent); font-size: 25px; line-height: 1.4; font-style: italic; }
+  blockquote cite { display:block; margin-top: 8px; font-size: 14px; font-style: normal; font-family:"Helvetica Neue", Arial, sans-serif; color: var(--muted); }
+
+  .plan { background:#fff; border: 1px solid var(--line); border-radius: 6px; padding: 22px 26px; margin: 34px 0; font-family:"Helvetica Neue", Arial, sans-serif; font-size: 15px; break-inside: avoid; }
+  .plan h2 { font-family: Georgia, serif; margin-top: 0; }
+  .plan ol { margin: 0; padding: 0; list-style: none; counter-reset: d; }
+  .plan li { counter-increment: d; padding: 8px 0 8px 74px; border-top: 1px dashed var(--line); position: relative; line-height: 1.45; }
+  .plan li::before { content: "Day " counter(d); position:absolute; left:0; top: 8px; font-weight:700; color: var(--accent); }
+  .plan li::after { content:""; position:absolute; right: 0; top: 10px; width: 16px; height: 16px; border: 1.5px solid #b8ad99; border-radius: 3px; }
+  .plan li { padding-right: 30px; }
+
+  /* partner module = brand role + CTA */
+  .partner { margin: 40px 0 26px; background: var(--sponsor); color: #fff; border-radius: 8px; overflow:hidden; font-family:"Helvetica Neue", Arial, sans-serif; break-inside: avoid; }
+  .partner .top { padding: 7px 22px; background: rgba(0,0,0,.18); font-size: 11.5px; letter-spacing: 1.6px; font-weight: 700; }
+  .partner .body { padding: 22px 24px 24px; display:grid; grid-template-columns: 120px 1fr; gap: 24px; align-items:center; }
+  .device { width: 112px; height: 156px; background:#1b1b1b; border-radius: 12px; padding: 12px 10px 20px; box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+  .device .screen { background: #f1eadc; height: 100%; border-radius: 2px; padding: 9px 8px; }
+  .device .screen i { display:block; height: 3px; background:#9b9384; margin-bottom: 6px; border-radius: 2px; }
+  .partner h3 { font-family: Georgia, serif; font-size: 23px; margin: 0 0 6px; line-height: 1.25; }
+  .partner p { margin: 0 0 14px; font-size: 15px; line-height: 1.5; color: #e3f0f2; }
+  .btn { display:inline-block; background: #f2a23a; color:#1a1a1a; font-weight: 700; padding: 11px 18px; border-radius: 4px; text-decoration:none; font-size: 15px; }
+  .btn2 { display:inline-block; margin-left: 14px; color:#fff; font-size: 14px; }
+
+  .about { font-family:"Helvetica Neue", Arial, sans-serif; font-size: 13.5px; color: #4b463e; background: var(--tint); border-radius: 6px; padding: 16px 20px; margin-bottom: 26px; line-height: 1.55; }
+  .about b { color: var(--ink); }
+  .about a { color: var(--sponsor); }
+  .sources { font-family:"Helvetica Neue", Arial, sans-serif; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding: 12px 0 30px; line-height: 1.5; }
+  .student { font-family:"Helvetica Neue", Arial, sans-serif; text-align:center; font-size: 11.5px; color:#fff; background:#555; padding: 6px; }
+  @media (max-width: 700px) {
+    h1 { font-size: 32px; } .shelf-card { grid-template-columns: 1fr; } nav { display:none; }
+    .partner .body { grid-template-columns: 1fr; } .byline { flex-direction: column; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="student">Course mock-up · Student concept, not affiliated with Amazon or Kindle · “The Unwind” and Dr. Lena Marsh are fictional</div>
+
+<div class="masthead"><div class="inner">
+  <div class="logo">The Unwind<span>.</span></div>
+  <nav><span>Mind</span><span>Sleep</span><span>Habits</span><span>Culture</span><span>Partner Content</span></nav>
+</div></div>
+
+<div class="sponsor-bar"><div class="inner">
+  <span><b>SPONSORED</b> &nbsp;·&nbsp; Paid partnership with Kindle</span>
+  <a href="#about">What does this mean?</a>
+</div></div>
+
+<div class="wrap">
+  <span class="label">PARTNER CONTENT <span class="dot">●</span> SPONSORED BY KINDLE</span>
+  <h1>How to read 20 books next year — without finding extra time</h1>
+  <p class="standfirst">You didn’t stop loving books. Your phone just got better at winning your spare minutes. A behavioural scientist explains how to win them back.</p>
+  <div class="byline">
+    <span>By <b>Unwind Studio</b> with habit researcher <b>Dr. Lena Marsh</b></span>
+    <span>Sponsored by <b>Kindle</b> · 6 min read</span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="shelf-card">
+    <div class="equation">
+      <div class="big">20 min<br><span>=</span> 20 books</div>
+      <div class="small">20 minutes a day × ~250 words per minute ≈ 5,000 words a day. That’s an average novel every 2–3 weeks, or about 20 books a year.</div>
+    </div>
+    <div>
+      <div class="shelf" id="shelf"></div>
+    </div>
+  </div>
+  <div class="caption">One spine for every book that 20 minutes a day adds up to over a year. Illustration: Unwind Studio.</div>
+</div>
+
+<div class="wrap">
+<article>
+  <p>Ask a room of 25-year-olds whether they’d like to read more, and nearly every hand goes up. Ask how many books they finished last year, and the hands go down quickly. This isn’t just a feeling: researchers analysing two decades of the American Time Use Survey found that the share of people who read for pleasure on an average day dropped from 28% in 2004 to 16% in 2023, a fall of more than 40%.</p>
+  <p>“People tell me they don’t have time to read,” says Dr. Lena Marsh, a behavioural scientist who studies how habits form. “Then we look at their day and find forty minutes of scrolling split across the commute, the coffee queue and bed. The time is there. It just goes to whatever is easiest — and the easiest thing is almost always the phone.”</p>
+  <p>The good news: you don’t need a reading retreat. You need about 20 protected minutes a day. Here’s how to get them.</p>
+
+  <h2>7 ways to win back your reading time</h2>
+
+  <div class="tip"><div class="num">01</div><div>
+    <h3>Make the goal small</h3>
+    <p>“Read more” is a wish, not a plan. “Read for 20 minutes” is something you can actually do today. Small goals beat ambitious ones because you can still manage them on a bad day, and a habit is built on the bad days.</p>
+  </div></div>
+
+  <div class="tip"><div class="num">02</div><div>
+    <h3>Attach it to something you already do</h3>
+    <p>Pick a routine that already happens every day and add reading to it: <i>“After I pour my morning coffee, I read.”</i> <i>“When the train leaves the station, I open my book.”</i> Research on “if–then” plans shows that deciding <i>when and where</i> ahead of time makes you much more likely to actually do it.</p>
+  </div></div>
+
+  <div class="tip"><div class="num">03</div><div>
+    <h3>Make the phone the harder choice</h3>
+    <p>You don’t need more willpower; you need to move things around. Charge your phone outside the bedroom. Put your book where your phone usually goes — on the pillow, next to the kettle, in your jacket pocket. “We pick up whatever is closest,” says Marsh. “So make the book the closest thing.”</p>
+  </div></div>
+
+  <div class="tip"><div class="num">04</div><div>
+    <h3>Read on something that does only one thing</h3>
+    <p>Reading on your phone means every notification competes with the story. A paper book can’t ping you, and neither can a dedicated e-reader.</p>
+    <div class="brand-note"><b>From our partner:</b> Kindle e-readers have no social apps and no notifications, plus a warm light for reading in bed without lighting up the whole room.</div>
+  </div></div>
+
+  <div class="tip"><div class="num">05</div><div>
+    <h3>Give yourself permission to quit</h3>
+    <p>Nothing kills a reading habit faster than a book you don’t enjoy but feel you have to finish. Librarian Nancy Pearl’s “rule of 50”: give a book 50 pages. If it hasn’t won you over, put it down — guilt-free — and start the next one.</p>
+  </div></div>
+
+  <div class="tip"><div class="num">06</div><div>
+    <h3>Always have your next book ready</h3>
+    <p>A habit often breaks in the gap between finishing one book and starting another. Keep a short “up next” list, put holds on library books before you need them, and download free sample chapters so you can see which one pulls you in.</p>
+    <div class="brand-note"><b>From our partner:</b> on Kindle, the first chapters of most books are free to sample, and your library can carry hundreds of books without weighing more than a paperback.</div>
+  </div></div>
+
+  <div class="tip"><div class="num">07</div><div>
+    <h3>Track a streak, not page counts</h3>
+    <p>Counting pages turns reading into homework. Counting days builds identity: after two weeks of crossing off boxes, you stop being “someone who wants to read more” and become “someone who reads every day”. Doing it with a friend — or in public — helps even more.</p>
+  </div></div>
+
+  <blockquote>“You don’t become a reader by finding three free hours. You become one by protecting twenty minutes, again and again.”<cite>— Dr. Lena Marsh, behavioural scientist</cite></blockquote>
+
+  <div class="plan">
+    <h2>Your 7-day starter plan</h2>
+    <ol>
+      <li>Choose your 20-minute slot and write your “After I…, I read” sentence.</li>
+      <li>Pick three books you’re genuinely curious about — not ones you “should” read.</li>
+      <li>Move your phone charger out of the bedroom. Put the book where the phone was.</li>
+      <li>Read for 20 minutes. Stop when the timer ends, even mid-chapter — it makes tomorrow easier.</li>
+      <li>Hit page 50 of your book? Keep going or switch, no guilt either way.</li>
+      <li>Tell one friend what you’re reading. Bonus: get them to join you.</li>
+      <li>Look at your streak: 7 days, roughly 35,000 words. That’s almost half a novel.</li>
+    </ol>
+  </div>
+
+  <div class="partner">
+    <div class="top">SPONSORED · FROM OUR PARTNER, KINDLE</div>
+    <div class="body">
+      <div class="device"><div class="screen"><i></i><i></i><i style="width:80%"></i><i></i><i></i><i style="width:60%"></i><i></i><i></i><i style="width:75%"></i></div></div>
+      <div>
+        <h3>Take the #20for20 challenge</h3>
+        <p>20 minutes a day, 20 books a year. Download the free Reading Habit Kit: a printable streak tracker, this 7-day plan and 20 free first chapters picked by readers. It works with any book, on paper or on screen.</p>
+        <a class="btn" href="#">Get the free Reading Habit Kit</a>
+        <a class="btn2" href="#">Explore Kindle Paperwhite →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="about" id="about">
+    <b>About this content.</b> This article is <b>paid content</b> produced by Unwind Studio, The Unwind’s branded-content team, in partnership with <b>Kindle</b>. Kindle paid for this article and reviewed the parts that mention its products (marked “From our partner”). Dr. Lena Marsh was paid for her time; the advice is her own and was not changed by the sponsor. The Unwind’s editorial team was not involved. <a href="#">Read our partnership policy</a>.
+  </div>
+
+  <div class="sources">
+    Source: Bone, J. K., Bu, F., Sonke, J. K., &amp; Fancourt, D. (2025). The decline in reading for pleasure over 20 years of the American Time Use Survey. <i>iScience</i>. Reading-speed estimate assumes ~250 words per minute and an 80,000–90,000-word novel.
+  </div>
+</article>
+</div>
+
+<script>
+  // 20 book spines for the hero shelf
+  const colors = ['#c8621a','#0f4c5c','#d9a441','#7a8b6f','#a3423a','#3d5a80','#e0b07a','#5b4a3f','#2f6f6a','#b5838d'];
+  const shelf = document.getElementById('shelf');
+  for (let i = 0; i < 20; i++) {
+    const b = document.createElement('i');
+    b.style.background = colors[i % colors.length];
+    b.style.height = (68 + ((i * 37) % 30)) + '%';
+    shelf.appendChild(b);
+  }
+</script>
+</body>
+</html>
