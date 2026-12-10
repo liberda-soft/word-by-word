@@ -27,14 +27,14 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
 
 ## Speaker C: Format & sample walkthrough (≈2:15)
 
-*Show `tiktok-feed-mockup.png`, then swipe through `carousel/slide-1…7.png`, then `pinterest-pin.png`.*
+*Show `mockups/tiktok-feed.png`, swipe through `carousel/slide-1…8.png`, then `mockups/tiktok-comments.png` (pinned code) and `mockups/pinterest-pin-page.png`.*
 
-- **Format:** creator collab in an expert-guide style. A 7-slide TikTok photo carousel (9:16) plus one Pinterest pin (2:3).
-- **Headline:** "pov: you traded 20 minutes of scrolling for this." It sits over a flat-lay: Kindle in a sage case with stickers, matcha, phone face down.
+- **Format:** creator collab in an expert-guide style. An 8-slide TikTok photo carousel (9:16) plus one Pinterest pin (2:3).
+- **Headline:** "pov: you traded 20 minutes of scrolling for this." It sits over a warm photo flat-lay: Kindle in a sage case with stickers, iced matcha, a knit blanket.
 - **Core content:** the quiet math, the Polish data, then the **20-minute ritual in 7 steps**: same time every day, phone in another room, make it cosy, read on something that can't ping you, 50 pages then decide, next book ready, count days.
-- **Visual:** minimal "kindlecore": oat, latte and matcha colours, film grain, an editorial serif with handwritten notes, all lowercase. The live version uses real flat-lay photos.
-- **Brand role:** Kindle appears on **1 of 7 slides**, in a labelled partner note that also says "paper works just as well", and in the CTA.
-- **Modern CTA:** "screenshot this" (a January streak tracker), a minimal coupon with **−20% on Kindle Paperwhite, code OLA20, until 31 January** plus the free #20for20 kit via link in bio, and "**stitch this with your reading corner**".
+- **Visual:** minimal "kindlecore": oat, latte and matcha colours, film grain, an editorial serif with handwritten notes, all lowercase, built on real-looking photos. (Our mock-up photos are AI-generated stand-ins; the creator would shoot her own.)
+- **Brand role:** Kindle is the subject of **1 of 8 slides**, a labelled partner note that also says "paper works just as well", plus the final CTA slide.
+- **Modern CTA:** "screenshot this" (a real paper January tracker, taped down and pencilled in, slide 7), then a ticket on slide 8 with **−20% on Kindle Paperwhite, code OLA20, until 31 January** plus the free #20for20 kit via link in bio, and "**stitch this with your reading corner**".
 - Why a code: the deadline creates urgency, and a creator-specific code shows exactly how many sales this one post drove.
 
 ## Speaker D: Disclosure, KPIs & link to Project 2 (≈2:00)

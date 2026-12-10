@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App mock-ups – TikTok feed, TikTok comments, Pinterest pin</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f1e8; font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; padding: 30px; display: flex; gap: 40px; align-items: flex-start; }
+  /* device: 390 × 844 logical px (a typical modern phone) */
+  .device { width: 414px; height: 868px; background: #0d0d0d; border-radius: 62px; padding: 12px; box-shadow: 0 30px 60px rgba(60,40,30,.28), inset 0 0 0 2px #2a2a2a; flex: none; }
+  .scr { position: relative; width: 390px; height: 844px; border-radius: 50px; overflow: hidden; background: #000; color: #fff; }
+  .island { position: absolute; z-index: 30; top: 11px; left: 50%; transform: translateX(-50%); width: 122px; height: 35px; background: #000; border-radius: 20px; }
+  .status { position: absolute; z-index: 25; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 36px; font-weight: 600; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .status svg { height: 12px; }
+  .status.dark { color: #000; }
+  .home-ind { position: absolute; z-index: 30; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #fff; }
+  .home-ind.dark { background: #000; }
+
+  /* ---------- TikTok feed ---------- */
+  .tt .media { position: absolute; left: 0; right: 0; top: 0; bottom: 83px; }
+  .tt .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tt .shade { position: absolute; left: 0; right: 0; bottom: 83px; height: 300px; background: linear-gradient(transparent, rgba(0,0,0,.55)); }
+  .tt .tabs { position: absolute; z-index: 20; top: 58px; left: 0; right: 0; display: flex; justify-content: center; gap: 18px; font-weight: 600; font-size: 16.5px; color: rgba(255,255,255,.72); text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .tt .tabs b { color: #fff; position: relative; }
+  .tt .tabs b::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -7px; width: 26px; height: 3px; border-radius: 2px; background: #fff; }
+  .tt .tabs .live { position: absolute; left: 18px; top: 2px; font-size: 11px; border: 1.5px solid #fff; border-radius: 4px; padding: 0 3px; color: #fff; }
+  .tt .tabs .srch { position: absolute; right: 18px; top: -2px; }
+  .rail { position: absolute; z-index: 20; right: 8px; bottom: 150px; width: 54px; display: flex; flex-direction: column; align-items: center; gap: 15px; font-size: 12px; font-weight: 600; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
+  .rail .it { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .rail svg { width: 36px; height: 36px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+  .av { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid #fff; background: url(img/avatar.jpg) center/cover, #d9c7ad; position: relative; }
+  .av .plus { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 21px; height: 21px; border-radius: 50%; background: #fe2c55; color: #fff; font: 700 17px/20px Inter; text-align: center; }
+  .disc { width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle, #d9c7ad 0 34%, #222 35% 100%); border: 8px solid #2b2b2b; animation: none; }
+  .cap { position: absolute; z-index: 20; left: 12px; right: 78px; bottom: 98px; font-size: 14.5px; line-height: 1.35; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .cap .user { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .cap .pp { display: inline-flex; align-items: center; gap: 4px; background: rgba(0,0,0,.28); font-size: 12.5px; font-weight: 500; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px; }
+  .cap .tag { font-weight: 700; }
+  .cap .more { font-weight: 600; color: rgba(255,255,255,.75); }
+  .cap .snd { margin-top: 6px; font-size: 13.5px; display: flex; gap: 6px; align-items: center; }
+  .dots { position: absolute; z-index: 20; left: 0; right: 0; bottom: 89px; display: flex; justify-content: center; gap: 4px; }
+  .dots i { width: 5px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.45); }
+  .dots i.on { width: 14px; background: #fff; }
+  .searchbar { position: absolute; z-index: 21; left: 0; right: 0; bottom: 83px; height: 0; }
+  .nav { position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; height: 83px; background: #000; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 8px; font-size: 10.5px; color: rgba(255,255,255,.65); }
+  .nav .n { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .nav .n.on { color: #fff; }
+  .nav svg { width: 25px; height: 25px; }
+  .nav .add { width: 44px; height: 29px; border-radius: 8px; background: #fff; position: relative; margin-top: 2px; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55; color: #000; font: 700 22px/28px Inter; text-align: center; }
+
+  /* ---------- TikTok comments sheet ---------- */
+  .sheet { position: absolute; z-index: 22; left: 0; right: 0; bottom: 0; height: 600px; background: #fff; color: #161823; border-radius: 14px 14px 0 0; }
+  .sheet .hd { text-align: center; font-weight: 700; font-size: 14px; padding: 16px 0 10px; position: relative; }
+  .sheet .hd span { position: absolute; right: 16px; top: 13px; font-size: 20px; font-weight: 400; }
+  .cm { display: grid; grid-template-columns: 34px 1fr 26px; gap: 10px; padding: 9px 16px; font-size: 13.5px; line-height: 1.38; }
+  .cm .a { width: 34px; height: 34px; border-radius: 50%; }
+  .cm .n { color: #8a8b91; font-size: 12.5px; font-weight: 600; }
+  .cm .n em { font-style: normal; color: #fe2c55; font-weight: 600; margin-left: 4px; }
+  .cm .meta { color: #8a8b91; font-size: 12px; margin-top: 3px; }
+  .cm .lk { color: #8a8b91; font-size: 11px; text-align: center; padding-top: 6px; }
+  .cm .pin { color: #8a8b91; font-size: 11.5px; margin-bottom: 1px; }
+  .cm.reply { padding-left: 60px; grid-template-columns: 26px 1fr 26px; }
+  .cm.reply .a { width: 26px; height: 26px; }
+  .code { font-weight: 700; background: #f1f1f2; padding: 0 4px; border-radius: 3px; }
+  .inputbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; border-top: 1px solid #eee; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: #fff; }
+  .inputbar .f { flex: 1; background: #f1f1f2; color: #8a8b91; border-radius: 20px; padding: 9px 14px; font-size: 13.5px; }
+
+  /* ---------- Pinterest pin page ---------- */
+  .pin { background: #fff; color: #111; }
+  .pin .img { position: absolute; top: 54px; left: 8px; right: 8px; height: 520px; border-radius: 28px; overflow: hidden; }
+  .pin .img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .pin .back { position: absolute; z-index: 5; top: 68px; left: 22px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.9); color: #111; font: 600 20px/34px Inter; text-align: center; }
+  .pin .body { position: absolute; top: 586px; left: 18px; right: 18px; }
+  .pin .act { display: flex; align-items: center; justify-content: space-between; }
+  .pin .act .ic { display: flex; gap: 18px; font-size: 21px; }
+  .pin .btn { border-radius: 24px; padding: 12px 18px; font-weight: 700; font-size: 15px; background: #e9e9e9; }
+  .pin .btn.save { background: #e60023; color: #fff; }
+  .pin .by { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13.5px; }
+  .pin .by .a { width: 36px; height: 36px; border-radius: 50%; background: url(img/avatar.jpg) center/cover, #d9c7ad; }
+  .pin .by .s { color: #767676; font-size: 12px; }
+  .pin .pp { font-size: 12.5px; color: #111; margin-top: 12px; }
+  .pin .pp b { font-weight: 700; }
+  .pin h3 { font-size: 19px; margin: 6px 0 4px; line-height: 1.25; }
+  .pin p { margin: 0; font-size: 13.5px; color: #333; line-height: 1.4; }
+  .pin .nav2 { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; border-top: 1px solid #efefef; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 14px; font-size: 22px; color: #111; background: #fff; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 12l2.4-2.9a3.6 3.6 0 0 0-4.8 0zM8 3.2c2.6 0 5 1 6.8 2.7l1.2-1.4A11.4 11.4 0 0 0 8 1.3 11.4 11.4 0 0 0 0 4.5l1.2 1.4A9.6 9.6 0 0 1 8 3.2zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.4A8 8 0 0 0 8 4.8a8 8 0 0 0-5.3 2.1l1.2 1.4A6.1 6.1 0 0 1 8 6.7z"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="#fff" d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></symbol>
+  <symbol id="cmt" viewBox="0 0 24 24"><path fill="#fff" d="M12 3.5c5 0 9 3.4 9 7.7s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20.7l.9-3.6C4 15.7 3 13.6 3 11.2c0-4.3 4-7.7 9-7.7zM8 10a1.2 1.2 0 1 0 0 2.4A1.2 1.2 0 0 0 8 10zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm4 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></symbol>
+  <symbol id="bm" viewBox="0 0 24 24"><path fill="#ffd335" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1z"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path fill="#fff" d="M13.5 4.5 22 12l-8.5 7.5V15c-6 0-9.5 1.6-12 5 .9-5.6 4-10.3 12-11.3z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3 2.5 10.5V21h7v-6h5v6h7V10.5z"/></symbol>
+  <symbol id="friends" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9c0-3.5 3-6 7-6s7 2.5 7 6M17 11a3 3 0 1 0 0-6M19 14c2 .6 3.5 2.6 3.5 5"/></symbol>
+  <symbol id="inbox" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 5h16v11H14l-2 3-2-3H4z"/></symbol>
+  <symbol id="prof" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path fill="none" stroke="#fff" stroke-width="2.4" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5"/></symbol>
+</defs></svg>
+
+<!-- 1 · TikTok For You feed -->
+<div class="device" id="m1"><div class="scr tt">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12" fill="#fff" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" fill="#fff" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" fill="#fff" color="#fff" width="27"><use href="#bat"/></svg></span></div>
+  <div class="media"><img src="../carousel/slide-1.png" alt=""></div>
+  <div class="shade"></div>
+  <div class="tabs"><span class="live">LIVE</span><span>Explore</span><span>Following</span><b>For You</b><svg class="srch" width="24" height="24"><use href="#search"/></svg></div>
+  <div class="rail">
+    <div class="it"><div class="av"><div class="plus">+</div></div></div>
+    <div class="it" style="margin-top:8px"><svg><use href="#heart"/></svg>48.2K</div>
+    <div class="it"><svg><use href="#cmt"/></svg>1,204</div>
+    <div class="it"><svg><use href="#bm"/></svg>9,871</div>
+    <div class="it"><svg><use href="#share"/></svg>3,302</div>
+    <div class="it"><div class="disc"></div></div>
+  </div>
+  <div class="cap">
+    <div class="user">ola.reads.slow</div>
+    <div class="pp">Paid partnership</div>
+    <div><span class="tag">reklama / #ad</span> my screen time said 3h 40m a day. so i stole 20 minutes back 🍵 <span class="tag">#20for20</span> <span class="tag">#kindlecore</span> <span class="more">… more</span></div>
+    <div class="snd">♫ <span>original sound – ola.reads.slow</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="nav">
+    <div class="n on"><svg><use href="#home"/></svg>Home</div>
+    <div class="n"><svg><use href="#friends"/></svg>Friends</div>
+    <div class="n"><div class="add">+</div></div>
+    <div class="n"><svg><use href="#inbox"/></svg>Inbox</div>
+    <div class="n"><svg><use href="#prof"/></svg>Profile</div>
+  </div>
+  <div class="home-ind"></div>
+</div></div>
+
+<!-- 2 · TikTok comments -->
+<div class="device" id="m2"><div class="scr tt">
+  <div class="island"></div>
+  <div class="status"><span>9:42</span><span class="r"><svg viewBox="0 0 18 12" fill="#fff" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" fill="#fff" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" fill="#fff" color="#fff" width="27"><use href="#bat"/></svg></span></div>
+  <div class="media" style="top:54px;bottom:600px;background:#000"><img src="../carousel/slide-8.png" alt="" style="object-fit:contain"></div>
+  <div class="sheet">
+    <div class="hd">1,204 comments <span>✕</span></div>
+    <div class="cm"><div class="a" style="background:url(img/avatar.jpg) center/cover,#d9c7ad"></div><div>
+      <div class="pin">📌 Pinned by creator</div>
+      <div class="n">ola.reads.slow <em>Creator</em></div>
+      code <span class="code">OLA20</span> = −20% on kindle paperwhite until 31.01 ✨ free #20for20 kit + link in bio. (ad, i earn a small commission on the code)
+      <div class="meta">2d · Reply</div></div><div class="lk">♡<br>812</div></div>
+    <div class="cm"><div class="a" style="background:#c9b59c"></div><div>
+      <div class="n">maja.czyta</div>after my morning coffee, i read ☕️ starting 1.01
+      <div class="meta">1d · Reply</div></div><div class="lk">♡<br>304</div></div>
+    <div class="cm reply"><div class="a" style="background:url(img/avatar.jpg) center/cover,#d9c7ad"></div><div>
+      <div class="n">ola.reads.slow <em>Creator</em></div>perfect slot! start with something cosy and short 🤍
+      <div class="meta">1d · Reply</div></div><div class="lk">♡<br>41</div></div>
+    <div class="cm"><div class="a" style="background:#a3b18a"></div><div>
+      <div class="n">kuba.k</div>is this sponsored?
+      <div class="meta">1d · Reply</div></div><div class="lk">♡<br>12</div></div>
+    <div class="cm reply"><div class="a" style="background:url(img/avatar.jpg) center/cover,#d9c7ad"></div><div>
+      <div class="n">ola.reads.slow <em>Creator</em></div>yes, paid partnership with kindle. it’s labelled on every slide. the ritual works with paper books too!
+      <div class="meta">1d · Reply</div></div><div class="lk">♡<br>96</div></div>
+    <div class="cm"><div class="a" style="background:#e6c6bb"></div><div>
+      <div class="n">zuzia.reads</div>doing #20for20 with my roommate, saved the tracker 🫶
+      <div class="meta">20h · Reply</div></div><div class="lk">♡<br>58</div></div>
+    <div class="inputbar"><div class="f">Add comment…</div><span style="font-size:20px">😊</span><span style="font-size:20px">@</span></div>
+  </div>
+  <div class="home-ind dark"></div>
+</div></div>
+
+<!-- 3 · Pinterest pin page -->
+<div class="device" id="m3"><div class="scr pin">
+  <div class="island"></div>
+  <div class="status dark"><span>9:43</span><span class="r"><svg viewBox="0 0 18 12" fill="#000" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" fill="#000" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" fill="#000" color="#000" width="27"><use href="#bat"/></svg></span></div>
+  <div class="img"><img src="../pinterest-pin.png" alt=""></div>
+  <div class="back">‹</div>
+  <div class="body">
+    <div class="act"><div class="ic" style="align-items:center"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2" d="M12 20s-7-4.3-8.9-8.6C1.9 8.5 3.8 5 7 5c2 0 3.4 1.1 5 2.8C13.6 6.1 15 5 17 5c3.2 0 5.1 3.5 3.9 6.4C19 15.7 12 20 12 20z"/></svg><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2" d="M12 3.5c5 0 9 3.4 9 7.7s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20.7l.9-3.6C4 15.7 3 13.6 3 11.2c0-4.3 4-7.7 9-7.7z"/></svg><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 13v6h14v-6"/></svg><span style="font-weight:800;letter-spacing:1px">···</span></div><div style="display:flex;gap:8px"><span class="btn">Visit</span><span class="btn save">Save</span></div></div>
+    <div class="pp">Paid partnership with <b>kindle</b></div>
+    <h3>the 20-minute reading ritual ✦ cozy reading routine</h3>
+    <p>a calm 20-minute ritual for reading more in 2027: phone in another room, lamp on, one chapter. free printable tracker via the link.</p>
+    <div class="by"><div class="a"></div><div><b>ola.reads.slow</b><div class="s">12.4k followers</div></div><span class="btn" style="margin-left:auto;padding:9px 14px;font-size:13px">Follow</span></div>
+  </div>
+  <div class="nav2"><svg width="26" height="26" viewBox="0 0 24 24"><path fill="#111" d="M12 3 2.5 10.5V21h7v-6h5v6h7V10.5z"/></svg><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2.4" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5"/></svg><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" d="M12 4v16M4 12h16"/></svg><svg width="26" height="26" viewBox="0 0 24 24"><path fill="none" stroke="#111" stroke-width="2" d="M12 3.5c5 0 9 3.4 9 7.7s-4 7.6-9 7.6c-.9 0-1.8-.1-2.6-.3L5 20.7l.9-3.6C4 15.7 3 13.6 3 11.2c0-4.3 4-7.7 9-7.7z"/></svg><span style="width:28px;height:28px;border-radius:50%;background:url(img/avatar.jpg) center/cover;display:block"></span></div>
+  <div class="home-ind dark"></div>
+</div></div>
+
+</body>
+</html>

@@ -22,11 +22,11 @@
   .in { position: absolute; inset: 0; z-index: 5; padding: 210px 110px 0; }
 
   /* disclosure tag: always top-left, readable, lowercase to match the aesthetic */
-  .tag { position: absolute; z-index: 60; top: 120px; left: 110px; font: 500 29px/1 Inter, sans-serif; letter-spacing: .3px;
+  .tag { position: absolute; z-index: 60; top: 215px; left: 110px; font: 500 29px/1 Inter, sans-serif; letter-spacing: .3px;
          color: var(--ink); background: rgba(255,255,255,.78); border: 1.5px solid rgba(43,37,32,.18);
          padding: 13px 20px; border-radius: 40px; backdrop-filter: blur(6px); }
   .tag b { font-weight: 700; }
-  .num { position: absolute; z-index: 60; top: 128px; right: 110px; font: 500 28px Inter, sans-serif; color: var(--muted); letter-spacing: 2px; }
+  .num { position: absolute; z-index: 60; top: 223px; right: 150px; font: 500 28px Inter, sans-serif; color: var(--muted); letter-spacing: 2px; }
   .handle { position: absolute; z-index: 60; left: 110px; bottom: 420px; font: 500 27px Inter, sans-serif; color: var(--muted); letter-spacing: .5px; }
 
   .eyebrow { font: 600 27px Inter, sans-serif; letter-spacing: 6px; text-transform: lowercase; color: var(--muted); margin: 0 0 34px; }
@@ -37,8 +37,7 @@
   .rule { height: 2px; background: rgba(43,37,32,.14); margin: 46px 0; }
 
   /* slide 1 */
-  .s1 { background: var(--oat); }
-  .s1 .in { padding-top: 250px; }
+  .s1 .in { padding-top: 330px; }
   .s1 .pov { font-family: 'Caveat', cursive; font-size: 74px; color: var(--mocha); margin-bottom: 4px; }
   .s1 h1 { font-size: 118px; }
   .flatlay { position: absolute; left: 0; right: 0; top: 700px; height: 1220px; z-index: 4; }
@@ -60,13 +59,11 @@
   .step .note { font-size: 48px; margin-top: 12px; }
 
   /* product slide */
-  .s5 { background: #e9ece1; }
   .s5 .device { position: absolute; z-index: 4; left: 0; right: 0; top: 190px; height: 760px; }
   .partner { margin-top: 26px; font: 400 31px/1.4 Inter, sans-serif; color: #4d5a44; background: rgba(255,255,255,.6); border-radius: 26px; padding: 22px 28px; }
   .partner b { font-weight: 600; }
 
   /* CTA */
-  .s7 { background: var(--oat); }
   .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px 0; margin: 36px 0 18px; justify-items: center; }
   .dots span { width: 66px; height: 66px; border-radius: 50%; border: 2.5px solid rgba(94,74,60,.35); font: 500 22px/61px Inter, sans-serif; text-align: center; color: var(--muted); }
   .dots span.f { background: var(--matcha); border-color: var(--matcha); color: #fff; }
@@ -83,6 +80,78 @@
   .coupon::before, .coupon::after { content: ""; position: absolute; left: 232px; width: 36px; height: 36px; border-radius: 50%; background: var(--oat); }
   .coupon::before { top: -18px; } .coupon::after { bottom: -18px; }
   .honest { font: 400 26px/1.4 Inter, sans-serif; color: var(--muted); margin-top: 30px; }
+
+  /* ---------- photo-real layer ---------- */
+  .linen { background: #efe8dc url(img/linen-plain.jpg) center/cover; }
+  .linen::after { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(247,241,232,.62); }
+  .ph { position: absolute; z-index: 3; background-size: cover; background-position: center; }
+  .s1 { background: linear-gradient(#2c241c 0, #3a2e23 520px, #9d8064 1600px, #5a4838 1920px); color: #f4ece0; }
+  .s1 .ph { left: -13px; top: 500px; width: 1106px; height: 1080px; background-image: url(img/cover-b.jpg);
+            -webkit-mask-image: linear-gradient(transparent 0, #000 260px, #000 900px, transparent 1080px); mask-image: linear-gradient(transparent 0, #000 260px, #000 900px, transparent 1080px); }
+  .s1 .pov { color: #efd9a0; }
+  .s1 h1 i { color: #cfdab5; }
+  .s1 .tag { background: rgba(255,255,255,.88); }
+  .s1 .num, .s1 .handle { color: rgba(244,236,224,.7); }
+  .s1 .swipe { color: #f4ece0; }
+  .s1 .facedown { position: absolute; z-index: 6; left: 110px; top: 880px; font: 52px 'Caveat', cursive; color: #f4ece0; transform: rotate(-6deg); text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+
+  .s5 { background: linear-gradient(#2a211a 0, #2a211a 1000px, #2f251d 1920px); color: #f4ece0; }
+  .s5 .ph { left: 0; top: 0; width: 1080px; height: 1180px; background-image: url(img/night-a.jpg); background-position: center 30%;
+            -webkit-mask-image: linear-gradient(#000 0, #000 860px, transparent 1180px); mask-image: linear-gradient(#000 0, #000 860px, transparent 1180px); }
+  .s5 .step h3 { color: #f7f1e8; } .s5 .step p { color: rgba(247,241,232,.78); } .s5 .step .k { color: #c9ae8f; }
+  .s5 .partner { background: rgba(247,241,232,.1); color: rgba(247,241,232,.85); border: 1.5px solid rgba(247,241,232,.18); }
+  .s5 .num { color: rgba(244,236,224,.75); }
+  .s5 .scrawl { position: absolute; z-index: 6; font: 54px/1.05 'Caveat', cursive; color: #fff4dc; text-shadow: 0 2px 14px rgba(0,0,0,.45); }
+
+  /* realistic paper tracker */
+  .s7 { background: #e9e2d6 url(img/linen-tracker.jpg) center/cover; }
+  .s7 .eyebrow { color: #6d5d4f; }
+  .paper { position: absolute; z-index: 6; left: 92px; top: 540px; width: 896px; padding: 56px 58px 46px;
+           background: #fbf8f2; transform: rotate(-1.6deg); border-radius: 3px;
+           box-shadow: 0 1px 1px rgba(60,45,30,.12), 0 6px 10px rgba(60,45,30,.10), 0 26px 46px -8px rgba(60,45,30,.28); }
+  .paper::before { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; opacity: .55;
+           background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.35), transparent 40%, rgba(120,95,70,.05)); }
+  .tape { position: absolute; z-index: 7; width: 190px; height: 58px; opacity: .82;
+          clip-path: polygon(3% 0, 97% 4%, 100% 22%, 96% 45%, 100% 70%, 97% 100%, 2% 96%, 0 74%, 4% 50%, 0 25%); }
+  .tape.t1 { background: repeating-linear-gradient(90deg, #b9c6a2 0 14px, #aebc96 14px 28px); left: 60px; top: 518px; transform: rotate(-24deg); }
+  .tape.t2 { background: repeating-linear-gradient(90deg, #ebcdc2 0 10px, #e3c1b5 10px 20px); right: 70px; top: 510px; transform: rotate(18deg); }
+  .paper .hd { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2b2520; padding-bottom: 14px; }
+  .paper .mo { font: 112px/0.8 'Caveat', cursive; color: #2b2520; }
+  .paper .yr { font: 500 26px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #8a7a6b; text-align: right; line-height: 1.5; }
+  .paper .sub { font: 400 30px 'Instrument Serif', serif; font-style: italic; color: #5e4a3c; margin: 16px 0 18px; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px 8px; }
+  .cal .wd { font: 600 20px 'JetBrains Mono', monospace; color: #a3927f; text-align: center; letter-spacing: 1px; padding-bottom: 4px; }
+  .cal .d { position: relative; height: 92px; }
+  .cal .d svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .cal .d span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font: 500 22px Inter, sans-serif; color: #8a7a6b; }
+  .paper .lines { margin-top: 26px; font: 400 26px/1 Inter, sans-serif; color: #6d5d4f; }
+  .paper .ln { display: flex; align-items: flex-end; gap: 14px; margin-top: 22px; }
+  .paper .ln u { flex: 1; text-decoration: none; border-bottom: 1.5px solid #c9bba9; height: 40px; position: relative; }
+  .paper .ln u em { position: absolute; left: 12px; bottom: -6px; font: 50px/1 'Caveat', cursive; font-style: normal; color: #2f3e66; }
+  .paper .stamp { position: absolute; right: 50px; bottom: 44px; font: 600 18px 'JetBrains Mono', monospace; letter-spacing: 2px; color: #a3927f; }
+  .s7 .below { position: absolute; z-index: 8; left: 110px; right: 110px; top: 1468px; }
+
+  /* coupon ticket on linen */
+  .s8 { background: #e9e2d6 url(img/linen-coupon.jpg) center/cover; }
+  .ticket { position: relative; z-index: 6; display: grid; grid-template-columns: 1fr 230px; margin: 40px -10px 0; transform: rotate(1.2deg);
+            background: #fbf8f2; border-radius: 6px;
+            box-shadow: 0 1px 1px rgba(60,45,30,.12), 0 8px 14px rgba(60,45,30,.10), 0 30px 50px -10px rgba(60,45,30,.30); }
+  .ticket::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5; border-radius: 6px;
+           background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .09 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>"); }
+  .ticket .main { padding: 46px 50px 44px; }
+  .ticket .off { font: 400 190px/0.85 'Instrument Serif', serif; letter-spacing: -6px; color: #2b2520; }
+  .ticket .off i { color: #7f8f68; }
+  .ticket .what { font: 600 34px Inter, sans-serif; margin-top: 16px; color: #2b2520; }
+  .ticket .when { font: 400 28px/1.4 Inter, sans-serif; color: #6d5d4f; margin-top: 6px; }
+  .ticket .stub { border-left: 3px dashed #cbbda9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; position: relative; }
+  .ticket .stub::before, .ticket .stub::after { content: ""; position: absolute; left: -22px; width: 40px; height: 40px; border-radius: 50%; background: #e6dfd3; box-shadow: inset 0 2px 4px rgba(60,45,30,.18); }
+  .ticket .stub::before { top: -20px; } .ticket .stub::after { bottom: -20px; }
+  .ticket .codev { writing-mode: vertical-rl; transform: rotate(180deg); font: 700 58px 'JetBrains Mono', monospace; letter-spacing: 10px; color: #2b2520; }
+  .ticket .codel { font: 600 18px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #a3927f; }
+  .kit { display: flex; gap: 24px; align-items: center; margin-top: 40px; background: rgba(251,248,242,.9); border-radius: 28px; padding: 26px 30px; font: 400 30px/1.4 Inter, sans-serif; color: #4a4038; box-shadow: 0 10px 30px -12px rgba(60,45,30,.25); }
+  .kit b { color: #2b2520; }
+  .s8 .honest { background: rgba(251,248,242,.82); border-radius: 22px; padding: 20px 26px; color: #6d5d4f; }
 </style>
 </head>
 <body>
@@ -123,47 +192,23 @@
 <!-- 1 · HOOK / COVER -->
 <section class="slide s1" id="s1">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">1/7</div>
+  <div class="num">1/8</div>
+  <div class="ph"></div>
   <div class="in">
     <div class="pov">pov:</div>
     <h1>you traded 20 minutes of scrolling <i>for this.</i></h1>
   </div>
-  <svg class="flatlay" viewBox="0 0 1080 1220">
-    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d8"/><stop offset="1" stop-color="#efe6d8" stop-opacity="0"/></linearGradient></defs>
-    <rect x="0" y="0" width="1080" height="1220" fill="#eadfcd"/>
-    <rect x="0" y="0" width="1080" height="1220" fill="url(#knit)" opacity=".7"/>
-    <rect x="0" y="0" width="1080" height="170" fill="url(#fade)"/>
-    <!-- eucalyptus sprig -->
-    <g stroke="#8d9a78" stroke-width="4" fill="#a3b18a">
-      <path d="M40 720 C100 610 170 520 270 450" fill="none"/>
-      <ellipse cx="85" cy="650" rx="26" ry="17" transform="rotate(-40 85 650)"/>
-      <ellipse cx="128" cy="585" rx="26" ry="17" transform="rotate(-50 128 585)"/>
-      <ellipse cx="180" cy="525" rx="24" ry="16" transform="rotate(-30 180 525)"/>
-      <ellipse cx="232" cy="478" rx="22" ry="15" transform="rotate(-20 232 478)"/>
-      <ellipse cx="70" cy="700" rx="20" ry="14" transform="rotate(20 70 700)"/>
-    </g>
-    <!-- phone, face down, half out of frame -->
-    <g transform="translate(905 20) rotate(20)"><rect x="0" y="0" width="190" height="370" rx="36" fill="#3a3430"/><circle cx="48" cy="52" r="20" fill="#2a2522"/></g>
-    <text x="650" y="120" font-family="Caveat" font-size="46" fill="#5e4a3c" transform="rotate(-8 650 120)">face down :)</text>
-    <!-- kindle -->
-    <g filter="url(#soft)" transform="translate(290 150) rotate(-7)"><use href="#kindle"/></g>
-    <!-- matcha latte, top-down -->
-    <g filter="url(#soft)" transform="translate(840 560)">
-      <rect x="92" y="-22" width="70" height="44" rx="22" fill="#f4efe6"/>
-      <circle r="118" fill="#f4efe6"/><circle r="94" fill="#a9b98a"/>
-      <path d="M0 40 C-60 -5 -38 -58 0 -28 C38 -58 60 -5 0 40Z" fill="#e7ecd7" opacity=".9"/>
-    </g>
-  </svg>
+  <div class="facedown">phone? other room :)</div>
   <div class="handle">@ola.reads.slow</div>
   <div class="swipe">the 20-minute ritual →</div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
 <!-- 2 · THE QUIET MATH -->
-<section class="slide" id="s2">
+<section class="slide linen" id="s2">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">2/7</div>
-  <div class="in" style="padding-top:330px">
+  <div class="num">2/8</div>
+  <div class="in" style="padding-top:340px">
     <div class="eyebrow">the quiet math</div>
     <div class="big">20 min</div>
     <div class="big" style="font-size:150px;letter-spacing:-4px;margin-top:20px"><i>a day ≈ 20 books</i></div>
@@ -178,9 +223,9 @@
 </section>
 
 <!-- 3 · INSIGHT -->
-<section class="slide" id="s3" style="background:#f3ece2">
+<section class="slide linen" id="s3">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">3/7</div>
+  <div class="num">3/8</div>
   <div class="in" style="padding-top:360px">
     <div class="eyebrow">it’s not you. it’s the scroll.</div>
     <div class="big" style="font-size:400px">41<span style="font-size:200px">%</span></div>
@@ -194,10 +239,10 @@
 </section>
 
 <!-- 4 · RITUAL 01–03 -->
-<section class="slide" id="s4">
+<section class="slide linen" id="s4">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">4/7</div>
-  <div class="in" style="padding-top:300px">
+  <div class="num">4/8</div>
+  <div class="in" style="padding-top:330px">
     <div class="eyebrow">the 20-minute ritual</div>
     <div class="step"><div class="k">01</div><div>
       <h3>same time, every day</h3>
@@ -220,17 +265,11 @@
 <!-- 5 · RITUAL 04 – the (only) product moment -->
 <section class="slide s5" id="s5">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">5/7</div>
-  <svg class="device" viewBox="0 0 1080 860">
-    <ellipse cx="540" cy="800" rx="330" ry="34" fill="#cdd3c0" opacity=".7"/>
-    <g filter="url(#soft)" transform="translate(360 130) rotate(4)"><use href="#kindle"/></g>
-    <text x="150" y="250" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(-8 150 250)">no apps.</text>
-    <text x="110" y="330" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(-8 110 330)">no pings.</text>
-    <path d="M300 300 C330 320 345 340 352 370" stroke="#5e4a3c" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <text x="780" y="650" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(6 780 650)">warm light</text>
-    <text x="790" y="705" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(6 790 705)">for 11pm.</text>
-  </svg>
-  <div class="in" style="padding-top:960px">
+  <div class="num">5/8</div>
+  <div class="ph"></div>
+  <div class="scrawl" style="left:96px;top:340px;transform:rotate(-7deg)">no apps.<br>no pings.</div>
+  <div class="scrawl" style="right:150px;top:330px;transform:rotate(5deg);text-align:right">warm light<br>for 11pm ✦</div>
+  <div class="in" style="padding-top:1010px">
     <div class="step" style="padding-top:0"><div class="k">04</div><div>
       <h3>read on something that can’t ping you</h3>
       <p>every notification steals the story. a paper book can’t interrupt you. neither can an e-reader.</p>
@@ -241,10 +280,10 @@
 </section>
 
 <!-- 6 · RITUAL 05–07 -->
-<section class="slide" id="s6">
+<section class="slide linen" id="s6">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">6/7</div>
-  <div class="in" style="padding-top:300px">
+  <div class="num">6/8</div>
+  <div class="in" style="padding-top:330px">
     <div class="eyebrow">the 20-minute ritual, cont.</div>
     <div class="step"><div class="k">05</div><div>
       <h3>50 pages, then decide</h3>
@@ -264,55 +303,63 @@
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
-<!-- 7 · CTA: tracker + modern actions -->
+<!-- 7 · TRACKER (realistic paper) -->
 <section class="slide s7" id="s7">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
-  <div class="num">7/7</div>
-  <div class="in" style="padding-top:240px">
+  <div class="num">7/8</div>
+  <div class="in" style="padding-top:320px">
     <div class="eyebrow">screenshot this ✦</div>
-    <h2 style="font-size:104px">january, <i>20 min a day.</i></h2>
-    <div class="dots" id="dots"></div>
-    <p class="note" style="font-size:46px;margin-bottom:18px">fill one dot every day you read. that’s it.</p>
-    <div class="coupon">
-      <div class="off"><i>−20%</i></div>
-      <div class="det"><b>on kindle paperwhite, until 31.01</b>+ free #20for20 kit · link in bio ↗<br><span class="code">OLA20</span></div>
+    <h2 style="font-size:96px">my tracker. <i>steal it.</i></h2>
+  </div>
+  <div class="tape t1"></div><div class="tape t2"></div>
+  <div class="paper">
+    <div class="hd"><div class="mo">january</div><div class="yr">#20for20<br>2027</div></div>
+    <div class="sub">20 minutes a day · one scribble per day</div>
+    <div class="cal" id="cal"></div>
+    <div class="lines">
+      <div class="ln">after<u><em>my morning coffee</em></u>, i read.</div>
+      <div class="ln">now reading:<u><em>the house in the cerulean sea</em></u></div>
     </div>
-    <div class="pill light"><span>stitch this with your reading corner</span><small>#20for20</small></div>
+  </div>
+  <div class="below">
+    <p class="note" style="font-size:50px;color:#4a3a2e">fill one day every time you read. that’s it.</p>
+  </div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 8 · CTA: code + kit + stitch -->
+<section class="slide s8" id="s8">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">8/8</div>
+  <div class="in" style="padding-top:320px">
+    <div class="eyebrow">if you want my setup</div>
+    <h2 style="font-size:100px">start tonight, <i>not “someday”.</i></h2>
+    <div class="ticket">
+      <div class="main">
+        <div class="off"><i>−20%</i></div>
+        <div class="what">kindle paperwhite</div>
+        <div class="when">with my code, until 31.01.2027<br>link in bio ↗</div>
+      </div>
+      <div class="stub"><div class="codel">CODE</div><div class="codev">OLA20</div></div>
+    </div>
+    <div class="kit"><span style="font-size:52px">🗂</span><span><b>free #20for20 kit:</b> this tracker as a printable + 30 bookmarks. same link.</span></div>
+    <div class="pill dark" style="margin-top:30px"><span>stitch this with your reading corner</span><small>#20for20</small></div>
     <p class="honest">this is an ad: kindle paid me to make it and i earn a small commission on code OLA20. the ritual is mine, and it works with paper books too.</p>
   </div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
 <!-- PINTEREST PIN (1000 × 1500, 2:3) -->
-<section class="slide pin" id="p1" style="width:1000px;height:1500px;background:var(--oat)">
-  <div class="in" style="padding:110px 90px 0">
-    <div class="eyebrow" style="margin-bottom:22px">reading ritual · #20for20</div>
-    <h1 style="font-size:124px">the 20-minute <i>reading ritual</i></h1>
-    <p class="note" style="font-size:50px;margin-top:16px">20 min a day ≈ 20 books a year</p>
+<section class="slide pin" id="p1" style="width:1000px;height:1500px;background:#f3ede3">
+  <div class="ph" style="left:0;top:0;width:1000px;height:930px;background-image:url(img/pin.jpg);background-position:center 70%;-webkit-mask-image:linear-gradient(#000 0,#000 760px,transparent 930px);mask-image:linear-gradient(#000 0,#000 760px,transparent 930px)"></div>
+  <div class="tag" style="top:60px;left:auto;right:60px;font-size:25px"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="in" style="padding:900px 80px 0">
+    <div class="eyebrow" style="margin-bottom:18px">cozy reading routine · #20for20</div>
+    <h1 style="font-size:112px">the 20-minute <i>reading ritual</i></h1>
+    <p class="note" style="font-size:48px;margin-top:12px">20 min a day ≈ 20 books a year</p>
   </div>
-  <svg style="position:absolute;z-index:4;left:0;top:560px;width:1000px;height:520px" viewBox="0 0 1000 520">
-    <rect width="1000" height="520" fill="#eadfcd"/><rect width="1000" height="520" fill="url(#knit)" opacity=".7"/>
-    <g stroke="#8d9a78" stroke-width="4" fill="#a3b18a">
-      <path d="M60 470 C120 380 180 320 260 280" fill="none"/>
-      <ellipse cx="105" cy="410" rx="24" ry="16" transform="rotate(-40 105 410)"/>
-      <ellipse cx="150" cy="355" rx="24" ry="16" transform="rotate(-45 150 355)"/>
-      <ellipse cx="205" cy="310" rx="22" ry="15" transform="rotate(-25 205 310)"/>
-    </g>
-    <g filter="url(#soft)" transform="translate(335 66) scale(.80) rotate(-6)"><use href="#kindle"/></g>
-    <g filter="url(#soft)" transform="translate(780 300)">
-      <rect x="80" y="-20" width="62" height="40" rx="20" fill="#f4efe6"/>
-      <circle r="104" fill="#f4efe6"/><circle r="83" fill="#a9b98a"/>
-      <path d="M0 36 C-54 -5 -34 -52 0 -25 C34 -52 54 -5 0 36Z" fill="#e7ecd7" opacity=".9"/>
-    </g>
-  </svg>
-  <div style="position:absolute;z-index:5;left:90px;right:90px;top:1120px;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font:400 30px/1.35 Inter,sans-serif;color:#4a4038">
-    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">01 </span>same time, every day</div>
-    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">02 </span>phone in another room</div>
-    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">03 </span>lamp, blanket, warm drink</div>
-    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">04 </span>read on something that can’t ping you</div>
-  </div>
-  <div style="position:absolute;z-index:5;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font:500 27px Inter,sans-serif;color:var(--muted)">
-    <span><b style="color:var(--ink)">reklama</b> · paid partnership with kindle</span><span style="background:var(--ink);color:var(--cream);padding:14px 26px;border-radius:40px">free kit ↗</span>
+  <div style="position:absolute;z-index:5;left:80px;right:80px;bottom:62px;display:flex;justify-content:space-between;align-items:center;font:500 27px Inter,sans-serif;color:var(--muted)">
+    <span>7 steps + free printable tracker</span><span style="background:var(--ink);color:var(--cream);padding:14px 26px;border-radius:40px">get the kit ↗</span>
   </div>
   <svg class="grain" width="1000" height="1500"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
@@ -320,8 +367,33 @@
 <script>
   const t = document.getElementById('tally');
   for (let i = 0; i < 20; i++) { const s = document.createElement('span'); s.style.height = (55 + ((i * 41) % 45)) + '%'; t.appendChild(s); }
-  const d = document.getElementById('dots');
-  for (let i = 1; i <= 31; i++) { const s = document.createElement('span'); s.textContent = i; if (i <= 3) s.className = 'f'; d.appendChild(s); }
+
+  // january 2027 starts on a friday
+  const cal = document.getElementById('cal');
+  'mtwtfss'.split('').forEach(w => { const e = document.createElement('div'); e.className = 'wd'; e.textContent = w; cal.appendChild(e); });
+  for (let i = 0; i < 4; i++) cal.appendChild(document.createElement('div'));
+  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  // hand-drawn circle: slightly wobbly, not closed perfectly
+  const ring = () => { let d = ''; const r = 34, cx = 50, cy = 46; const a0 = rnd() * 6.28;
+    for (let k = 0; k <= 26; k++) { const a = a0 + k / 24 * 6.28 * 1.04; const rr = r + (rnd() - .5) * 3.2;
+      d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a) * .94).toFixed(1); }
+    return `<path d="${d}" fill="none" stroke="#7b6c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`; };
+  // graphite scribble fill
+  const scribble = () => { let d = 'M' + (24 + rnd() * 6) + ' ' + (30 + rnd() * 6); for (let k = 0; k < 15; k++) {
+      const y = 22 + k * 3.6 + rnd() * 2; const x = k % 2 ? 22 + rnd() * 8 : 70 + rnd() * 8; const yy = Math.min(Math.max(y, 16), 74);
+      const w = 30 - Math.abs(yy - 46) * .55; d += ` L${(k % 2 ? 50 - w : 50 + w).toFixed(1)} ${yy.toFixed(1)}`; }
+    const r = (rnd() * 70 - 35).toFixed(0), w = (4 + rnd() * 2).toFixed(1);
+    return `<g transform="rotate(${r} 50 46)"><path d="${d}" fill="none" stroke="#4b4640" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${(.5 + rnd() * .2).toFixed(2)}"/></g>`; };
+  const filled = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 };
+  for (let day = 1; day <= 31; day++) {
+    const e = document.createElement('div'); e.className = 'd';
+    let svg = `<svg viewBox="0 0 100 92">${ring()}${filled[day] ? scribble() : ''}</svg>`;
+    e.innerHTML = svg + (filled[day] ? '' : `<span>${day}</span>`);
+    cal.appendChild(e);
+  }
+  // handwritten streak note next to the last filled day
+  cal.style.position = 'relative';
+  cal.insertAdjacentHTML('beforeend', '<i style="position:absolute;left:30px;top:62px;font:44px Caveat,cursive;color:#2f3e66;transform:rotate(-5deg);white-space:nowrap">6-day streak, let’s go →</i>');
 </script>
 </body>
 </html>
