@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram carousel – @ola.reads.slow × Kindle (paid partnership)</title>
+<style>
+  :root { --ink:#1f1d1a; --muted:#6b655c; --paper:#fbf6ec; --tint:#f1e6d3; --accent:#c8621a; --teal:#0f4c5c; --line:#e3d7c2; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #888; font-family: "Helvetica Neue", Arial, sans-serif; }
+  .slide { width: 1080px; height: 1350px; position: relative; display: flex; flex-direction: column; justify-content: center; overflow: hidden; background: var(--paper); color: var(--ink); padding: 96px 90px 120px; margin: 0 0 40px; }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  /* disclosure pill (UOKiK: visible at the start, in the audience's language) */
+  .ad { position: absolute; top: 40px; left: 90px; background: var(--teal); color: #fff; font-weight: 700; font-size: 25px; letter-spacing: 2px; padding: 10px 20px; border-radius: 8px; }
+  .ad span { font-weight: 400; letter-spacing: .5px; opacity: .9; }
+  .count { position: absolute; top: 44px; right: 70px; font-size: 26px; color: var(--muted); font-weight: 600; }
+  .foot { position: absolute; left: 90px; right: 90px; bottom: 44px; display: flex; justify-content: space-between; font-size: 24px; color: var(--muted); }
+  .foot b { color: var(--teal); }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -1px; }
+  .kicker { font-size: 28px; font-weight: 700; letter-spacing: 3px; color: var(--accent); text-transform: uppercase; margin-bottom: 24px; }
+  p { font-size: 38px; line-height: 1.42; margin: 0 0 26px; }
+  .swipe { position: absolute; right: 90px; bottom: 110px; font-size: 30px; font-weight: 700; color: var(--accent); }
+
+  /* slide 1 */
+  .s1 { background: var(--tint); padding-top: 150px; justify-content: flex-start; }
+  .s1 h1 { font-size: 100px; line-height: 1.0; }
+  .s1 h1 em { color: var(--accent); font-style: normal; }
+  .s1 .sub { font-size: 40px; color: #4a453d; margin-top: 34px; line-height: 1.35; }
+  .shelf { position: absolute; left: 90px; right: 90px; bottom: 190px; height: 290px; display: flex; gap: 8px; align-items: flex-end; border-bottom: 18px solid #8a6a48; padding: 0 10px; }
+  .shelf i { flex: 1; border-radius: 4px 4px 0 0; position: relative; }
+  .shelf i::after { content:""; position:absolute; left: 22%; right: 22%; top: 14%; height: 6px; background: rgba(255,255,255,.55); }
+  .phone-down { position: absolute; right: 120px; top: 640px; width: 150px; height: 64px; background: #222; border-radius: 16px; transform: rotate(-8deg); box-shadow: 0 10px 20px rgba(0,0,0,.25); }
+  .phone-down::after { content:"face down"; position: absolute; left: 0; right: 0; top: 78px; text-align: center; font-size: 22px; color: var(--muted); transform: rotate(8deg); }
+
+  /* maths slide */
+  .eq { display: grid; grid-template-columns: 1fr; gap: 22px; margin-top: 40px; }
+  .eq div { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 30px 34px; font-size: 36px; display: flex; justify-content: space-between; align-items: baseline; }
+  .eq b { font-family: Georgia, serif; font-size: 54px; color: var(--accent); }
+  .eq .total { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .eq .total b { color: #f2a23a; }
+
+  /* stat slide */
+  .big { font-family: Georgia, serif; font-size: 230px; font-weight: 700; line-height: 1; color: var(--accent); letter-spacing: -6px; }
+  .src { font-size: 24px; color: var(--muted); }
+
+  /* tips */
+  .tip { display: grid; grid-template-columns: 110px 1fr; gap: 0 22px; margin-bottom: 46px; }
+  .tip .n { font-family: Georgia, serif; font-size: 84px; color: var(--accent); line-height: .9; font-weight: 700; }
+  .tip h3 { font-family: Georgia, serif; font-size: 50px; margin: 0 0 10px; line-height: 1.1; }
+  .tip p { font-size: 34px; margin: 0; color: #3b372f; }
+  .partner { margin-top: 18px; background: #fff; border-left: 8px solid var(--teal); border-radius: 0 12px 12px 0; padding: 18px 22px; font-size: 29px; line-height: 1.4; color: #2b3a40; }
+  .partner b { color: var(--teal); }
+
+  /* plan */
+  .plan { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: d; }
+  .plan li { counter-increment: d; font-size: 32px; line-height: 1.32; padding: 17px 60px 17px 130px; border-top: 2px dashed var(--line); position: relative; }
+  .plan li::before { content: "Day " counter(d); position: absolute; left: 0; top: 17px; font-weight: 700; color: var(--accent); }
+  .plan li::after { content: ""; position: absolute; right: 0; top: 20px; width: 34px; height: 34px; border: 3px solid #b8ad99; border-radius: 6px; }
+  .save { align-self: flex-start; display: inline-block; margin-top: 26px; background: var(--ink); color: #fff; font-size: 30px; font-weight: 700; padding: 14px 24px; border-radius: 40px; }
+
+  /* CTA slide */
+  .s8 { background: var(--teal); color: #fff; }
+  .s8 .ad { background: #fff; color: var(--teal); }
+  .s8 .count, .s8 .foot { color: #cfe3e6; }
+  .s8 .foot b { color: #fff; }
+  .s8 h2 { font-size: 104px; line-height: 1.02; margin-top: 70px; }
+  .s8 h2 span { color: #f2a23a; }
+  .s8 p { color: #e3f0f2; }
+  .kit { background: #fff; color: var(--ink); border-radius: 22px; padding: 34px 38px; margin-top: 44px; display: grid; grid-template-columns: 150px 1fr; gap: 34px; align-items: center; }
+  .kindle { width: 140px; height: 196px; background: #1b1b1b; border-radius: 16px; padding: 15px 13px 26px; }
+  .kindle div { background: #f1eadc; height: 100%; border-radius: 3px; padding: 12px 10px; }
+  .kindle i { display: block; height: 4px; background: #9b9384; margin-bottom: 9px; border-radius: 2px; }
+  .kit h3 { font-family: Georgia, serif; font-size: 44px; margin: 0 0 10px; }
+  .kit p { font-size: 30px; color: #3b372f; margin: 0 0 18px; }
+  .btn { display: inline-block; background: #f2a23a; color: #1a1a1a; font-weight: 700; font-size: 30px; padding: 14px 26px; border-radius: 10px; }
+  .honest { font-size: 27px !important; margin-top: 34px !important; color: #cfe3e6 !important; }
+</style>
+</head>
+<body>
+
+<!-- 1 · HOOK -->
+<section class="slide s1" id="s1">
+  <div class="ad">REKLAMA <span>· Paid partnership with Kindle</span></div>
+  <div class="count">1/8</div>
+  <h1>You just scrolled for 20 minutes.<br><em>That’s 20 books<br>a year.</em></h1>
+  <div class="sub">How I went from 2 books to 21 without finding extra time →</div>
+  <div class="shelf" id="shelf"></div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 2 · THE MATHS -->
+<section class="slide" id="s2">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">2/8</div>
+  <div class="kicker">The 20-minute maths</div>
+  <h2 style="font-size:76px;line-height:1.05">You don’t need a free weekend. You need 20 minutes.</h2>
+  <div class="eq">
+    <div>20 min × ~250 words a minute <b>5,000 words</b></div>
+    <div>= one average novel every <b>~2.5 weeks</b></div>
+    <div class="total">over a whole year <b>≈ 20 books</b></div>
+  </div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 3 · INSIGHT / STAT -->
+<section class="slide" id="s3">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">3/8</div>
+  <div class="kicker">It’s not just you</div>
+  <div class="big">41%</div>
+  <p style="font-size:44px;margin-top:20px">of Poles read <b>at least one book</b> in 2025. Only <b>7%</b> read seven or more.</p>
+  <p>We didn’t stop loving books. Our phones just win every spare minute: the tram, the coffee queue, bed. So the fix isn’t more motivation. It’s making it harder for the phone to win.</p>
+  <p class="src">Source: Biblioteka Narodowa, Stan czytelnictwa w Polsce w 2025 r.</p>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 4 · TIPS 1–2 -->
+<section class="slide" id="s4">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">4/8</div>
+  <div class="kicker">7 things that actually worked</div>
+  <div class="tip"><div class="n">1</div><div>
+    <h3>Make the goal tiny</h3>
+    <p>“Read more” is a wish. “Read 20 minutes” is a plan you can keep even on your worst day, and the bad days are what build a habit.</p>
+  </div></div>
+  <div class="tip"><div class="n">2</div><div>
+    <h3>Attach it to something you already do</h3>
+    <p>Write your sentence: <i>“After I pour my coffee, I read.”</i> <i>“When the tram leaves my stop, I open my book.”</i> Deciding <b>when and where</b> in advance makes you far more likely to do it.</p>
+  </div></div>
+  <div class="swipe">swipe →</div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 5 · TIPS 3–4 (brand appears) -->
+<section class="slide" id="s5">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">5/8</div>
+  <div class="tip"><div class="n">3</div><div>
+    <h3>Make the phone the harder choice</h3>
+    <p>Charger out of the bedroom. Book on the pillow, in your bag, next to the kettle. We grab whatever is closest, so make the book the closest thing.</p>
+  </div></div>
+  <div class="tip"><div class="n">4</div><div>
+    <h3>Read on something that does one thing</h3>
+    <p>Reading on your phone means every notification competes with the story. A paper book can’t ping you, and neither can an e-reader.</p>
+    <div class="partner"><b>Partner note:</b> I read on my Kindle: no apps, no notifications, and a warm light for reading in bed. Paper works just as well!</div>
+  </div></div>
+  <div class="swipe">swipe →</div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 6 · TIPS 5–7 -->
+<section class="slide" id="s6">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">6/8</div>
+  <div class="tip"><div class="n">5</div><div>
+    <h3>Give a book 50 pages, then quit guilt-free</h3>
+    <p>Librarian Nancy Pearl’s “rule of 50”. Forcing yourself through a boring book is the fastest way to kill the habit.</p>
+  </div></div>
+  <div class="tip"><div class="n">6</div><div>
+    <h3>Always have your next book ready</h3>
+    <p>The habit usually breaks between books. Keep an “up next” list, reserve library books early and read free first chapters to see which one hooks you.</p>
+  </div></div>
+  <div class="tip"><div class="n">7</div><div>
+    <h3>Count days, not pages</h3>
+    <p>A streak turns you into “someone who reads every day”. Page counts just feel like homework.</p>
+  </div></div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 7 · 7-DAY PLAN (save trigger) -->
+<section class="slide" id="s7">
+  <div class="ad">REKLAMA <span>· with Kindle</span></div>
+  <div class="count">7/8</div>
+  <div class="kicker">Your 7-day starter plan</div>
+  <h2 style="font-size:70px">Save this for 1 January</h2>
+  <ol class="plan">
+    <li>Pick your 20-minute slot. Write your “After I…, I read” sentence.</li>
+    <li>Choose 3 books you’re curious about, not ones you “should” read.</li>
+    <li>Charger out of the bedroom. Book where the phone was.</li>
+    <li>Read 20 min. Stop when the timer ends, even mid-chapter.</li>
+    <li>Page 50? Keep going or switch. No guilt.</li>
+    <li>Tell one friend what you’re reading, or tag them below.</li>
+    <li>7 days ≈ 35,000 words. Almost half a novel!</li>
+  </ol>
+  <div class="save">🔖 Save · ↗ Send to your reading buddy</div>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<!-- 8 · CTA -->
+<section class="slide s8" id="s8">
+  <div class="ad">REKLAMA <span>· Paid partnership with Kindle</span></div>
+  <div class="count">8/8</div>
+  <h2>Read with me in January: <span>#20for20</span></h2>
+  <p style="margin-top:30px">20 minutes a day. 20 books a year. Comment your “After I…, I read” sentence and I’ll reply with a book recommendation.</p>
+  <div class="kit">
+    <div class="kindle"><div><i></i><i></i><i style="width:80%"></i><i></i><i></i><i style="width:60%"></i><i></i><i style="width:75%"></i></div></div>
+    <div>
+      <h3>Free Reading Habit Kit</h3>
+      <p>Printable streak tracker, this 7-day plan and 20 free first chapters picked by readers. Works with any book.</p>
+      <span class="btn">Link in bio</span>
+    </div>
+  </div>
+  <p class="honest">This post is an ad: Kindle paid me to make it. The tips are my own, and they work with paper books too.</p>
+  <div class="foot"><span>@ola.reads.slow</span><b>#20for20</b></div>
+</section>
+
+<script>
+  const colors = ['#c8621a','#0f4c5c','#d9a441','#7a8b6f','#a3423a','#3d5a80','#e0b07a','#5b4a3f','#2f6f6a','#b5838d'];
+  const shelf = document.getElementById('shelf');
+  for (let i = 0; i < 20; i++) {
+    const b = document.createElement('i');
+    b.style.background = colors[i % colors.length];
+    b.style.height = (66 + ((i * 37) % 32)) + '%';
+    shelf.appendChild(b);
+  }
+</script>
+</body>
+</html>

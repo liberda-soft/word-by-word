@@ -1,51 +1,53 @@
-# Speaker notes — Kindle "20 Minutes a Day" (Project 1, 8 minutes)
+# Speaker notes: Kindle "20 Minutes a Day" (Project 1, 8 minutes)
 
-Four speakers, about 2 minutes each. With three people, Speaker C also covers disclosure and Speaker D's part is shared by A and B.
+Presentation: 17 December. **Hard limit 8:00.** Each started minute over costs 1 point, so rehearse at about 7:15. Timing starts with the first sentence.
+Four speakers, about 1:50 each. With three people, Speaker C also covers the disclosure part, and the metrics are split between A and B.
 
 ---
 
-## Speaker A — Big idea, objective & audience (≈1:45)
+## Speaker A: Big idea, objective & audience (≈1:45)
 
-- **Open with a question:** "Hands up if you'd like to read more books. Now keep them up if you finished more than five last year." (Most hands go down. That gap is our campaign.)
-- **Big idea:** most people don't need more time to read. They need *20 phone-free minutes a day*. 20 minutes × ~250 words per minute ≈ 5,000 words a day ≈ **20 books a year**.
-- **Objective:** make Kindle the brand people link with *building a reading habit*, and move "lapsed readers" to consider an e-reader during the New Year resolution period.
-- **Audience:** 20–34-year-old students and young professionals who loved reading as teenagers, now finish 0–3 books a year, spend their spare minutes on the phone, and already read self-improvement content.
-- Targets: 150k readers, 15k Reading Habit Kit downloads, +8 pts brand lift.
+- **Open** *(show slide 1 of the carousel)*: "Quick question: how many minutes did you spend on Instagram before this class? For most of us it's about 20. Twenty minutes of reading a day is about **20 books a year**."
+- **Big idea:** we take back those minutes *in the feed itself*. A book creator posts a useful, swipeable guide, paid for by Kindle and clearly labelled.
+- **Objective (consideration):** make Kindle the brand people link with *building a reading habit*, during the New Year resolution period.
+- **SMART targets, 2 Jan – 15 Feb:** 500k reach among 20–34-year-olds in Poland, 10k saves, 5k Reading Habit Kit downloads, +8 pts brand lift.
+- **Audience, "the lapsed reader":** 20–34, students and young professionals in Polish cities. They loved reading as teenagers, now finish 0–3 books a year, spend their spare minutes on Instagram, and trust creators more than ads.
 
-## Speaker B — Medium & insight (≈1:45)
+## Speaker B: Medium & insight (≈1:45)
 
-- **Medium:** sponsored long-form article in a digital lifestyle and wellbeing magazine ("The Unwind", a fictional publication we invented), plus its newsletter and social feeds.
+- **Medium:** the Instagram feed, through a paid partnership with a book and lifestyle creator (fictional: @ola.reads.slow, about 90k followers). It runs **organically** on her profile and as a **Partnership Ad**, so Kindle can extend the reach to the whole target group.
 - Why it fits:
-  1. Readers come there for habits, sleep and screen-time content, so our guide fits naturally.
-  2. A long article asks people to *read*. The medium matches the message.
-  3. There is room to teach a real method, which a banner can't do.
-  4. "How to read more" is a typical January topic, and the article stays findable through search.
+  1. We meet people *exactly where the problem happens*: mid-scroll.
+  2. A carousel guide is native to Instagram. People swipe it, save it and send it, like the creator's normal posts.
+  3. Creator trust: tips from a reader you follow are more credible than tips from the brand.
+  4. Precise targeting and measurable results.
 - **Insight:** *"I haven't stopped loving books. My phone just wins every spare minute."*
-- Evidence: daily reading for pleasure in the US fell from 28% (2004) to 16% (2023), more than 40% (iScience, 2025).
-- So the problem is **friction and distraction, not motivation**. Kindle fits because it does only one thing: no apps, no notifications.
+- Evidence: only **41% of Poles** read at least one book in 2025; only **7%** read seven or more (Biblioteka Narodowa).
+- So the problem is **distraction, not motivation**, and Kindle fits as a device that does one thing: no apps, no notifications.
 
-## Speaker C — Format & sample walkthrough (≈2:15)
+## Speaker C: Format & sample walkthrough (≈2:15)
 
-*Show sample-article.pdf / the preview image.*
+*Show `instagram-feed-mockup.png`, then the slides in `carousel/`.*
 
-- **Headline:** "How to read 20 books next year — without finding extra time."
-- **Standfirst:** "You didn't stop loving books. Your phone just got better at winning your spare minutes."
-- **Visual:** a hero infographic of 20 book spines, "20 min = 20 books". Calm, warm editorial style, no product photos in the body.
-- **Value:** 7 tips based on research: small goal, attach it to an existing routine, make the phone harder to reach, read on a device that does one thing, the 50-page rule, keep your next book ready, track a streak. It ends with a printable 7-day plan.
-- **Brand role:** Kindle appears in only **2 of 7 tips**, each in a clearly marked "From our partner" note. Paper books and libraries are mentioned as equally good options. Visible but not pushy.
-- **CTA:** "Take the #20for20 challenge — get the free Reading Habit Kit." The secondary link goes to Kindle Paperwhite.
+- **Format:** creator collab in an expert-guide style. 8 slides, 4:5, plus one Story with a link sticker.
+- **Headline / hook:** "You just scrolled for 20 minutes. That's 20 books a year."
+- **Core content:** the 20-minute maths, Polish reading data, **7 tips** (tiny goal, attach it to an existing routine, make the phone the harder choice, read on something that does one thing, 50-page rule, next book ready, count days), then the **7-day plan**: "Save this for 1 January".
+- **Visual:** a calm "slow living" look that matches the creator's feed. In the live version slide 1 is a photo of a phone face down next to an open book.
+- **Brand role:** Kindle appears on **1 of 8 slides**, in a labelled partner note that also says "paper works just as well", and in the CTA. Visible but not pushy.
+- **CTA:** "Read with me in January: #20for20". Free Reading Habit Kit via the link in bio. Comment your "After I…, I read" sentence.
 
-## Speaker D — Disclosure, metrics & link to Project 2 (≈2:00)
+## Speaker D: Disclosure, KPIs & link to Project 2 (≈2:00)
 
-- **Disclosure:** you can't miss it.
-  - A teal "SPONSORED · Paid partnership with Kindle" bar and label *above the headline*.
-  - The byline names the sponsor. An "About this content" box explains who paid, that the expert was paid, and that her advice wasn't changed.
-  - Partner content has its own colour, newsletter slots say "Sponsored", and social posts use the "Paid partnership" label plus #ad.
-  - This follows the FTC native advertising guidance, the EU Unfair Commercial Practices Directive and IAB principles.
-- **Metrics:**
-  1. Engaged time ≥ 2:30 and ≥ 60% scroll depth: people actually read it.
-  2. CTA clicks / 15k kit downloads: the content leads to action.
-  3. Brand lift +8 pts: the perception of Kindle changed.
-  4. Disclosure recall ≥ 70%: an ethics check that people knew it was an ad.
-- **Bridge to Project 2:** the #20for20 challenge moves from this article to social media. Same brand, same idea, now as a community challenge.
-- Close: "20 minutes a day. 20 books a year. That's the whole campaign."
+- **Disclosure, following the UOKiK 2022 recommendations:**
+  - Instagram's **"Paid partnership with Kindle"** label.
+  - **"REKLAMA / #ad"** as the *first words* of the caption, not hidden at the end.
+  - A "Reklama" badge on **every slide** and on the Story, so screenshots stay labelled.
+  - The last slide says plainly who paid and that the tips are the creator's own. The live version is in Polish.
+- **KPIs** (these match the course table):
+  1. **Reach**, 500k: awareness.
+  2. **Save rate** ≥ 2%: proof that the content had real value.
+  3. **Link CTR** ≥ 1% and 5k kit downloads: traffic and consideration.
+  4. **Brand lift** +8 pts: perception changed.
+  5. **Disclosure recall** ≥ 70%: an ethics check that people knew it was an ad.
+- **Bridge to Project 2:** in January, Kindle's own channels amplify this post (Reel teaser, repost of the carousel, Story poll) under the same **#20for20**.
+- **Close:** "20 minutes a day. 20 books a year. Starting with the 20 minutes you were going to scroll anyway."
