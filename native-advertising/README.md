@@ -9,7 +9,8 @@ Student concept, not affiliated with Amazon. The creator @ola.reads.slow is fict
 | `campaign-brief.pdf` | **Submit:** campaign brief (2 A4 pages) covering all 7 required points |
 | `sample-material.pdf` | **Submit:** sample material. Page 1: the post in the TikTok feed and on Pinterest, with headline, caption, CTA and disclosure. Page 2: all slides and the pin |
 | `mockups/tiktok-feed.png`, `tiktok-comments.png`, `pinterest-pin-page.png` | Realistic phone screens: the post in the For You feed, the comments with the pinned OLA20 code, and the Pinterest pin page, for the presentation |
-| `carousel/slide-1…8.png` | The TikTok slides at full size (1080 × 1920); slide 7 is the paper tracker, slide 8 the code ticket |
+| `carousel/slide-1…8.png` | The TikTok slides at full size (1080 × 1920); slide 7 is the bookshelf tracker ("comment BOOK"), slide 8 the code ticket |
+| `printable-tracker.pdf` | The free A4 printable the creator DMs to everyone who comments "BOOK": blank bookshelf tracker + 5 cut-out bookmarks |
 | `pinterest-pin.png` | The Pinterest pin (1000 × 1500) |
 | `speaker-notes.md` | 8-minute script split across 4 team members |
 | `source/` | Editable HTML sources with bundled fonts (Instrument Serif, Caveat; SIL Open Font License) and photos in `source/img/` |

@@ -106,7 +106,7 @@
   /* realistic paper tracker */
   .s7 { background: #e9e2d6 url(img/linen-tracker.jpg) center/cover; }
   .s7 .eyebrow { color: #6d5d4f; }
-  .paper { position: absolute; z-index: 6; left: 92px; top: 540px; width: 896px; padding: 56px 58px 46px;
+  .paper { position: absolute; z-index: 6; left: 92px; top: 560px; width: 896px; padding: 56px 58px 46px;
            background: #fbf8f2; transform: rotate(-1.6deg); border-radius: 3px;
            box-shadow: 0 1px 1px rgba(60,45,30,.12), 0 6px 10px rgba(60,45,30,.10), 0 26px 46px -8px rgba(60,45,30,.28); }
   .paper::before { content: ""; position: absolute; inset: 0; border-radius: 3px; pointer-events: none; opacity: .55;
@@ -114,23 +114,26 @@
   .paper::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgba(255,255,255,.35), transparent 40%, rgba(120,95,70,.05)); }
   .tape { position: absolute; z-index: 7; width: 190px; height: 58px; opacity: .82;
           clip-path: polygon(3% 0, 97% 4%, 100% 22%, 96% 45%, 100% 70%, 97% 100%, 2% 96%, 0 74%, 4% 50%, 0 25%); }
-  .tape.t1 { background: repeating-linear-gradient(90deg, #b9c6a2 0 14px, #aebc96 14px 28px); left: 60px; top: 518px; transform: rotate(-24deg); }
-  .tape.t2 { background: repeating-linear-gradient(90deg, #ebcdc2 0 10px, #e3c1b5 10px 20px); right: 70px; top: 510px; transform: rotate(18deg); }
+  .tape.t1 { background: repeating-linear-gradient(90deg, #b9c6a2 0 14px, #aebc96 14px 28px); left: 60px; top: 538px; transform: rotate(-24deg); }
+  .tape.t2 { background: repeating-linear-gradient(90deg, #ebcdc2 0 10px, #e3c1b5 10px 20px); right: 70px; top: 530px; transform: rotate(18deg); }
   .paper .hd { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #2b2520; padding-bottom: 14px; }
   .paper .mo { font: 112px/0.8 'Caveat', cursive; color: #2b2520; }
   .paper .yr { font: 500 26px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #8a7a6b; text-align: right; line-height: 1.5; }
-  .paper .sub { font: 400 30px 'Instrument Serif', serif; font-style: italic; color: #5e4a3c; margin: 16px 0 18px; }
+  .paper .sub { font: 400 32px 'Instrument Serif', serif; font-style: italic; color: #5e4a3c; margin: 16px 0 6px; }
+  .paper .kind { font: 600 20px Inter, sans-serif; letter-spacing: 6px; color: #8a7a6b; margin-top: 10px; }
+  .paper .shelf { display: block; width: 780px; height: 470px; }
+  .paper .count { position: absolute; right: 70px; top: 214px; font: 46px 'Caveat', cursive; color: #2f3e66; transform: rotate(-6deg); }
   .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px 8px; }
   .cal .wd { font: 600 20px 'JetBrains Mono', monospace; color: #a3927f; text-align: center; letter-spacing: 1px; padding-bottom: 4px; }
   .cal .d { position: relative; height: 92px; }
   .cal .d svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .cal .d span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); font: 500 22px Inter, sans-serif; color: #8a7a6b; }
-  .paper .lines { margin-top: 26px; font: 400 26px/1 Inter, sans-serif; color: #6d5d4f; }
+  .paper .lines { margin-top: 10px; font: 400 26px/1 Inter, sans-serif; color: #6d5d4f; }
   .paper .ln { display: flex; align-items: flex-end; gap: 14px; margin-top: 22px; }
   .paper .ln u { flex: 1; text-decoration: none; border-bottom: 1.5px solid #c9bba9; height: 40px; position: relative; }
   .paper .ln u em { position: absolute; left: 12px; bottom: -6px; font: 50px/1 'Caveat', cursive; font-style: normal; color: #2f3e66; }
   .paper .stamp { position: absolute; right: 50px; bottom: 44px; font: 600 18px 'JetBrains Mono', monospace; letter-spacing: 2px; color: #a3927f; }
-  .s7 .below { position: absolute; z-index: 8; left: 110px; right: 110px; top: 1468px; }
+  .s7 .below { position: absolute; z-index: 8; left: 110px; right: 110px; top: 1482px; }
 
   /* coupon ticket on linen */
   .s8 { background: #e9e2d6 url(img/linen-coupon.jpg) center/cover; }
@@ -308,21 +311,21 @@
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
   <div class="num">7/8</div>
   <div class="in" style="padding-top:320px">
-    <div class="eyebrow">screenshot this ✦</div>
-    <h2 style="font-size:96px">my tracker. <i>steal it.</i></h2>
+    <h2 style="font-size:90px">comment <i>“BOOK”</i><br>and it’s yours.</h2>
   </div>
   <div class="tape t1"></div><div class="tape t2"></div>
   <div class="paper">
-    <div class="hd"><div class="mo">january</div><div class="yr">#20for20<br>2027</div></div>
-    <div class="sub">20 minutes a day · one scribble per day</div>
-    <div class="cal" id="cal"></div>
+    <div class="hd"><div><div class="mo">january</div><div class="kind">reading tracker</div></div><div class="yr">#20for20<br>2027</div></div>
+    <div class="sub">20 minutes = colour in one book</div>
+    <svg class="shelf" id="shelf" width="780" height="470"></svg>
     <div class="lines">
       <div class="ln">after<u><em>my morning coffee</em></u>, i read.</div>
       <div class="ln">now reading:<u><em>the house in the cerulean sea</em></u></div>
     </div>
+    <div class="count">6 / 31 ✓</div>
   </div>
   <div class="below">
-    <p class="note" style="font-size:50px;color:#4a3a2e">fill one day every time you read. that’s it.</p>
+    <p class="note" style="font-size:48px;color:#4a3a2e">free a4 printable in your DMs. or just screenshot it.</p>
   </div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
@@ -342,7 +345,7 @@
       </div>
       <div class="stub"><div class="codel">CODE</div><div class="codev">OLA20</div></div>
     </div>
-    <div class="kit"><span style="font-size:52px">🗂</span><span><b>free #20for20 kit:</b> this tracker as a printable + 30 bookmarks. same link.</span></div>
+    <div class="kit"><span style="font-size:52px">🗂</span><span><b>comment “BOOK”</b> and i’ll DM you the tracker as an a4 printable + 30 bookmarks. free, no purchase needed.</span></div>
     <div class="pill dark" style="margin-top:30px"><span>stitch this with your reading corner</span><small>#20for20</small></div>
     <p class="honest">this is an ad: kindle paid me to make it and i earn a small commission on code OLA20. the ritual is mine, and it works with paper books too.</p>
   </div>
@@ -364,36 +367,12 @@
   <svg class="grain" width="1000" height="1500"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
+<script src="tracker.js"></script>
 <script>
   const t = document.getElementById('tally');
   for (let i = 0; i < 20; i++) { const s = document.createElement('span'); s.style.height = (55 + ((i * 41) % 45)) + '%'; t.appendChild(s); }
 
-  // january 2027 starts on a friday
-  const cal = document.getElementById('cal');
-  'mtwtfss'.split('').forEach(w => { const e = document.createElement('div'); e.className = 'wd'; e.textContent = w; cal.appendChild(e); });
-  for (let i = 0; i < 4; i++) cal.appendChild(document.createElement('div'));
-  let seed = 7; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  // hand-drawn circle: slightly wobbly, not closed perfectly
-  const ring = () => { let d = ''; const r = 34, cx = 50, cy = 46; const a0 = rnd() * 6.28;
-    for (let k = 0; k <= 26; k++) { const a = a0 + k / 24 * 6.28 * 1.04; const rr = r + (rnd() - .5) * 3.2;
-      d += (k ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a) * .94).toFixed(1); }
-    return `<path d="${d}" fill="none" stroke="#7b6c5e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`; };
-  // graphite scribble fill
-  const scribble = () => { let d = 'M' + (24 + rnd() * 6) + ' ' + (30 + rnd() * 6); for (let k = 0; k < 15; k++) {
-      const y = 22 + k * 3.6 + rnd() * 2; const x = k % 2 ? 22 + rnd() * 8 : 70 + rnd() * 8; const yy = Math.min(Math.max(y, 16), 74);
-      const w = 30 - Math.abs(yy - 46) * .55; d += ` L${(k % 2 ? 50 - w : 50 + w).toFixed(1)} ${yy.toFixed(1)}`; }
-    const r = (rnd() * 70 - 35).toFixed(0), w = (4 + rnd() * 2).toFixed(1);
-    return `<g transform="rotate(${r} 50 46)"><path d="${d}" fill="none" stroke="#4b4640" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${(.5 + rnd() * .2).toFixed(2)}"/></g>`; };
-  const filled = { 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1 };
-  for (let day = 1; day <= 31; day++) {
-    const e = document.createElement('div'); e.className = 'd';
-    let svg = `<svg viewBox="0 0 100 92">${ring()}${filled[day] ? scribble() : ''}</svg>`;
-    e.innerHTML = svg + (filled[day] ? '' : `<span>${day}</span>`);
-    cal.appendChild(e);
-  }
-  // handwritten streak note next to the last filled day
-  cal.style.position = 'relative';
-  cal.insertAdjacentHTML('beforeend', '<i style="position:absolute;left:30px;top:62px;font:44px Caveat,cursive;color:#2f3e66;transform:rotate(-5deg);white-space:nowrap">6-day streak, let’s go →</i>');
+  drawShelf(document.getElementById('shelf'), { filled: 6, seed: 23 });
 </script>
 </body>
 </html>
