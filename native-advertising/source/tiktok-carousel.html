@@ -155,6 +155,41 @@
   .kit { display: flex; gap: 24px; align-items: center; margin-top: 40px; background: rgba(251,248,242,.9); border-radius: 28px; padding: 26px 30px; font: 400 30px/1.4 Inter, sans-serif; color: #4a4038; box-shadow: 0 10px 30px -12px rgba(60,45,30,.25); }
   .kit b { color: #2b2520; }
   .s8 .honest { background: rgba(251,248,242,.82); border-radius: 22px; padding: 20px 26px; color: #6d5d4f; }
+
+  /* screen-time card (slide 2) */
+  .st { position: relative; margin-top: 54px; background: rgba(255,255,255,.95); border-radius: 46px; padding: 40px 48px 30px; box-shadow: 0 2px 4px rgba(60,45,30,.06), 0 26px 50px -18px rgba(60,45,30,.35); }
+  .st .h { display: flex; justify-content: space-between; font: 600 25px Inter, sans-serif; color: #8e8e93; letter-spacing: .3px; }
+  .st .v { font: 700 80px/1 Inter, sans-serif; color: #1c1c1e; letter-spacing: -2.5px; margin-top: 16px; }
+  .st .v small { font: 500 28px Inter, sans-serif; color: #8e8e93; letter-spacing: 0; margin-left: 14px; }
+  .st .chart { position: relative; display: flex; gap: 30px; align-items: flex-end; height: 190px; margin-top: 26px; padding: 0 6px; border-bottom: 2px solid #e5e5ea; }
+  .st .chart div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+  .st .chart i { display: block; border-radius: 8px 8px 0 0; background: #8fb0d6; }
+  .st .chart i + i { border-radius: 0; background: #e0b98f; }
+  .st .chart .avg { position: absolute; display: block; height: 0; left: 0; right: 0; border-top: 2.5px dashed #34c27a; }
+  .st .avg span { position: absolute; left: -2px; top: -30px; font: 600 20px Inter, sans-serif; color: #34c27a; }
+  .st .days { display: flex; gap: 30px; padding: 10px 6px 0; font: 600 20px Inter, sans-serif; color: #aeaeb2; }
+  .st .days span { flex: 1; text-align: center; }
+  .st .leg { display: flex; gap: 28px; margin-top: 18px; font: 500 22px Inter, sans-serif; color: #8e8e93; }
+  .st .leg b { display: inline-block; width: 16px; height: 16px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+  .st .scrawl2 { margin-top: 20px; transform: rotate(-2deg); font: 54px/1 'Caveat', cursive; color: #2f3e66; }
+  .st .scrawl2 s { text-decoration: none; }
+
+  /* day planner (slide 3) */
+  .plan { position: relative; margin-top: 46px; background: #fbf8f2; border-radius: 4px; padding: 44px 50px 36px; transform: rotate(1.3deg);
+          box-shadow: 0 1px 1px rgba(60,45,30,.12), 0 8px 14px rgba(60,45,30,.10), 0 30px 50px -10px rgba(60,45,30,.28); }
+  .plan::before { content: ""; position: absolute; left: 50%; top: -26px; margin-left: -95px; width: 190px; height: 54px; opacity: .85; transform: rotate(-3deg);
+          background: repeating-linear-gradient(90deg, #ebcd86 0 12px, #e3c27a 12px 24px);
+          clip-path: polygon(3% 0, 97% 4%, 100% 22%, 96% 45%, 100% 70%, 97% 100%, 2% 96%, 0 74%, 4% 50%, 0 25%); }
+  .plan .ph2 { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #2b2520; padding-bottom: 10px; margin-bottom: 8px; }
+  .plan .ph2 .d { font: 84px/0.8 'Caveat', cursive; }
+  .plan .ph2 .m { font: 500 22px 'JetBrains Mono', monospace; letter-spacing: 3px; color: #8a7a6b; }
+  .plan .r { display: grid; grid-template-columns: 130px 1fr; align-items: baseline; padding: 13px 0; border-bottom: 1.5px solid #e6ddd0; font: 400 33px Inter, sans-serif; color: #3a322c; }
+  .plan .r:last-child { border-bottom: 0; }
+  .plan .r .t { font: 500 26px 'JetBrains Mono', monospace; color: #a3927f; }
+  .plan .r s { text-decoration: line-through; text-decoration-color: #2f3e66; text-decoration-thickness: 4px; color: #8a7a6b; }
+  .plan .r em { font: 46px/0.9 'Caveat', cursive; font-style: normal; color: #2f3e66; margin-left: 16px; }
+  .prompt { margin-top: 34px; display: inline-flex; align-items: center; gap: 16px; background: rgba(251,248,242,.92); border-radius: 50px; padding: 18px 30px; font: 500 30px Inter, sans-serif; color: #3a322c; box-shadow: 0 10px 30px -14px rgba(60,45,30,.35); }
+  .prompt span { font: 44px/1 'Caveat', cursive; color: #2f3e66; }
 </style>
 </head>
 <body>
@@ -198,12 +233,10 @@
   <div class="num">1/8</div>
   <div class="ph"></div>
   <div class="in">
-    <div class="pov">pov:</div>
-    <h1>you traded 20 minutes of scrolling <i>for this.</i></h1>
+    <div class="pov">pov: uni, a part-time job,</div>
+    <h1>and still <i>20 books</i><br>this year.</h1>
   </div>
   <div class="facedown">phone? other room :)</div>
-  <div class="handle">@ola.reads.slow</div>
-  <div class="swipe">the 20-minute ritual →</div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
@@ -213,15 +246,23 @@
   <div class="num">2/8</div>
   <div class="in" style="padding-top:340px">
     <div class="eyebrow">the quiet math</div>
-    <div class="big">20 min</div>
-    <div class="big" style="font-size:150px;letter-spacing:-4px;margin-top:20px"><i>a day ≈ 20 books</i></div>
-    <div class="tally" id="tally"></div>
-    <p class="body" style="font-size:32px;color:var(--muted)">20 books, one bar each</p>
-    <div class="rule"></div>
-    <p class="body">20 min × ~250 words a minute = 5,000 words a day. that’s an average novel every ~2.5 weeks.</p>
-    <p class="note" style="margin-top:44px">no reading retreat needed.</p>
+    <div class="big" style="font-size:280px">20 min</div>
+    <div class="big" style="font-size:132px;letter-spacing:-4px;margin-top:14px"><i>a day ≈ 20 books</i></div>
+    <div class="st">
+      <div class="h"><span>SCREEN TIME</span><span>this week</span></div>
+      <div class="v">3h 40m<small>daily average</small></div>
+      <div class="chart">
+        <div><i style="height:52%"></i><i style="height:22%"></i></div><div><i style="height:44%"></i><i style="height:18%"></i></div>
+        <div><i style="height:58%"></i><i style="height:26%"></i></div><div><i style="height:40%"></i><i style="height:20%"></i></div>
+        <div><i style="height:47%"></i><i style="height:30%"></i></div><div><i style="height:62%"></i><i style="height:28%"></i></div>
+        <div><i style="height:55%"></i><i style="height:24%"></i></div>
+        <div class="avg" style="bottom:73%"><span>avg</span></div>
+      </div>
+      <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+      <div class="scrawl2">−20 min a day = 20 books a year ✦</div>
+    </div>
+    <p class="body" style="margin-top:46px">20 min × ~250 words a minute ≈ a novel every ~2.5 weeks. it’s one episode. or one tiktok rabbit hole.</p>
   </div>
-  <div class="handle">@ola.reads.slow</div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
@@ -229,15 +270,22 @@
 <section class="slide linen" id="s3">
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
   <div class="num">3/8</div>
-  <div class="in" style="padding-top:360px">
+  <div class="in" style="padding-top:340px">
     <div class="eyebrow">it’s not you. it’s the scroll.</div>
-    <div class="big" style="font-size:400px">41<span style="font-size:200px">%</span></div>
-    <p class="body" style="font-size:46px;margin-top:40px;color:var(--ink)">of poles read <b>at least one book</b> last year. only <b>7%</b> read seven or more.</p>
-    <div class="rule"></div>
-    <p class="body">we didn’t stop loving books. the phone just wins every spare minute: the tram, the queue, bed. you don’t need more motivation. you need a ritual.</p>
-    <p class="body" style="font-size:24px;color:var(--muted);margin-top:40px">source: biblioteka narodowa, stan czytelnictwa w polsce w 2025 r.</p>
+    <div class="big" style="font-size:250px">41<span style="font-size:130px">%</span></div>
+    <p class="body" style="font-size:40px;margin-top:22px;color:var(--ink)">of poles read <b>at least one book</b> last year. only <b>7%</b> read seven or more.</p>
+    <div class="plan">
+      <div class="ph2"><span class="d">tuesday</span><span class="m">uni · work · life</span></div>
+      <div class="r"><span class="t">08:00</span><span>lecture (statistics 🫠)</span></div>
+      <div class="r"><span class="t">11:30</span><span>group project call</span></div>
+      <div class="r"><span class="t">14:00</span><span>shift at the café</span></div>
+      <div class="r"><span class="t">19:00</span><span>gym? <em style="font-size:40px">(no)</em></span></div>
+      <div class="r"><span class="t">21:00</span><span><s>“quick” scroll</s><em>read 20 min ✓</em></span></div>
+      <div class="r"><span class="t">23:40</span><span><s>still scrolling</s><em>asleep 🌙</em></span></div>
+    </div>
+    <p class="note" style="margin-top:40px;font-size:52px">you’re not lazy. you’re juggling.</p>
+    <p class="body" style="font-size:22px;color:var(--muted);margin-top:16px">source: biblioteka narodowa, stan czytelnictwa w polsce w 2025 r.</p>
   </div>
-  <div class="handle">@ola.reads.slow</div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
@@ -250,18 +298,19 @@
     <div class="step"><div class="k">01</div><div>
       <h3>same time, every day</h3>
       <p>attach it to something you already do.</p>
-      <div class="note">“after my morning coffee, i read.”</div>
+      <div class="note">“after my last lecture, i read.”</div>
     </div></div>
     <div class="step"><div class="k">02</div><div>
       <h3>phone in another room</h3>
-      <p>not on silent. not face down next to you. another room. we pick up whatever is closest.</p>
+      <p>not on silent. not face down next to you. another room (or the bottom of your tote). we pick up whatever is closest.</p>
     </div></div>
     <div class="step"><div class="k">03</div><div>
       <h3>make it cozy</h3>
-      <p>same lamp, same blanket, something warm to drink. your brain learns: this means reading time.</p>
+      <p>desk lamp, blanket, iced matcha. your brain learns: this isn’t study time. this one’s mine.</p>
     </div></div>
+    <div class="prompt">drop your slot 👇 <span>after ___, i read.</span></div>
   </div>
-  <div class="handle">@ola.reads.slow</div>
+  
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
@@ -270,14 +319,14 @@
   <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
   <div class="num">5/8</div>
   <div class="ph"></div>
-  <div class="scrawl" style="left:96px;top:340px;transform:rotate(-7deg)">no apps.<br>no pings.</div>
+  <div class="scrawl" style="left:96px;top:340px;transform:rotate(-7deg)">no group chat.<br>no pings.</div>
   <div class="scrawl" style="right:150px;top:330px;transform:rotate(5deg);text-align:right">warm light<br>for 11pm ✦</div>
   <div class="in" style="padding-top:1010px">
     <div class="step" style="padding-top:0"><div class="k">04</div><div>
       <h3>read on something that can’t ping you</h3>
-      <p>every notification steals the story. a paper book can’t interrupt you. neither can an e-reader.</p>
+      <p>no group chat, no “quick question?” from your manager. a paper book can’t ping you. neither can an e-reader.</p>
     </div></div>
-    <div class="partner"><b>partner note:</b> mine is a kindle in a matcha-green case. paper works just as well.</div>
+    <div class="partner"><b>partner note:</b> mine is a kindle in a matcha-green case. it lives in my tote next to the laptop. paper works just as well.</div>
   </div>
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
@@ -290,7 +339,7 @@
     <div class="eyebrow">the 20-minute ritual, cont.</div>
     <div class="step"><div class="k">05</div><div>
       <h3>50 pages, then decide</h3>
-      <p>not hooked? quit, guilt-free. a boring book kills the habit faster than anything.</p>
+      <p>uni gives you enough mandatory reading. this one’s for fun. not hooked? quit, guilt-free.</p>
     </div></div>
     <div class="step"><div class="k">06</div><div>
       <h3>always have the next one ready</h3>
@@ -298,11 +347,11 @@
     </div></div>
     <div class="step"><div class="k">07</div><div>
       <h3>count days, not pages</h3>
-      <p>a streak makes you “someone who reads”. page counts make it homework.</p>
-      <div class="note">dot by dot →</div>
+      <p>exam week? 5 minutes still counts. page counts make it homework. days make you “someone who reads”.</p>
+      <div class="note">colour one book a day →</div>
     </div></div>
   </div>
-  <div class="handle">@ola.reads.slow</div>
+  
   <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
 </section>
 
@@ -319,8 +368,8 @@
     <div class="sub">20 minutes = colour in one book</div>
     <svg class="shelf" id="shelf" width="780" height="470"></svg>
     <div class="lines">
-      <div class="ln">after<u><em>my morning coffee</em></u>, i read.</div>
-      <div class="ln">now reading:<u><em>the house in the cerulean sea</em></u></div>
+      <div class="ln">after<u><em>my last lecture</em></u>, i read.</div>
+      <div class="ln">now reading:<u><em>fourth wing (again)</em></u></div>
     </div>
     <div class="count">6 / 31 ✓</div>
   </div>
@@ -336,7 +385,7 @@
   <div class="num">8/8</div>
   <div class="in" style="padding-top:320px">
     <div class="eyebrow">if you want my setup</div>
-    <h2 style="font-size:100px">start tonight, <i>not “someday”.</i></h2>
+    <h2 style="font-size:100px">start tonight, <i>not after exams.</i></h2>
     <div class="ticket">
       <div class="main">
         <div class="off"><i>−20%</i></div>
@@ -357,7 +406,7 @@
   <div class="ph" style="left:0;top:0;width:1000px;height:930px;background-image:url(img/pin.jpg);background-position:center 70%;-webkit-mask-image:linear-gradient(#000 0,#000 760px,transparent 930px);mask-image:linear-gradient(#000 0,#000 760px,transparent 930px)"></div>
   <div class="tag" style="top:60px;left:auto;right:60px;font-size:25px"><b>reklama</b> · paid partnership with kindle</div>
   <div class="in" style="padding:900px 80px 0">
-    <div class="eyebrow" style="margin-bottom:18px">cozy reading routine · #20for20</div>
+    <div class="eyebrow" style="margin-bottom:18px">for uni, work + everything · #20for20</div>
     <h1 style="font-size:112px">the 20-minute <i>reading ritual</i></h1>
     <p class="note" style="font-size:48px;margin-top:12px">20 min a day ≈ 20 books a year</p>
   </div>
@@ -369,8 +418,6 @@
 
 <script src="tracker.js"></script>
 <script>
-  const t = document.getElementById('tally');
-  for (let i = 0; i < 20; i++) { const s = document.createElement('span'); s.style.height = (55 + ((i * 41) % 45)) + '%'; t.appendChild(s); }
 
   drawShelf(document.getElementById('shelf'), { filled: 6, seed: 23 });
 </script>

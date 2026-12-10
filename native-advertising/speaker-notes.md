@@ -7,11 +7,11 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
 
 ## Speaker A: Big idea, objective & audience (≈1:45)
 
-- **Open** *(show slide 1 full screen)*: "pov: you traded 20 minutes of scrolling for this. Twenty minutes of reading a day is about **20 books a year**, and most of us scroll away those 20 minutes before breakfast."
+- **Open** *(show slide 1 full screen)*: "pov: uni, a part-time job, and still 20 books this year. Sounds impossible? Twenty minutes of reading a day is about **20 books a year**, and most of us scroll away those 20 minutes between lectures."
 - **Big idea:** we take those minutes back *inside the feed*. We use the cosy **#kindlecore** reading aesthetic that is already popular on TikTok and Pinterest. A BookTok creator shares her "20-minute reading ritual". Kindle pays for it, and it's clearly labelled.
-- **Objective (consideration):** make Kindle the brand people link with *building a reading habit*, during the New Year resolution period.
-- **SMART targets, 2 Jan – 15 Feb:** 500k viewers aged 20–34 in Poland, 10k saves, 5k printable kits sent, **1,000 purchases with code OLA20**, +8 pts brand lift.
-- **Audience, "the lapsed reader":** 20–34, students and young professionals in Polish cities. They loved reading as teenagers, now finish 0–3 books a year, scroll TikTok in every spare minute, save cosy content on Pinterest, and trust creators more than ads.
+- **Objective (consideration):** make Kindle the brand people link with *building a reading habit*, during the New Year resolutions and the winter exam session, framed as a screen-free break, not one more task.
+- **SMART targets, 2 Jan – 15 Feb:** 500k viewers aged 19–26 in Poland, 10k saves, 5k printable kits sent, **1,000 purchases with code OLA20**, +8 pts brand lift.
+- **Audience, "the juggler":** 19–26, students and first-jobbers in Polish cities, often studying and working at once. They loved reading as teenagers, now finish 0–3 books a year, use the phone as their default break, save "romanticise your study life" content on Pinterest, and trust creators more than ads.
 
 ## Speaker B: Medium & insight (≈1:45)
 
@@ -30,7 +30,8 @@ Four speakers, about 1:50 each. With three people, Speaker C also covers the dis
 *Show `mockups/tiktok-feed.png`, swipe through `carousel/slide-1…8.png`, then `mockups/tiktok-comments.png` (pinned code) and `mockups/pinterest-pin-page.png`.*
 
 - **Format:** creator collab in an expert-guide style. An 8-slide TikTok photo carousel (9:16) plus one Pinterest pin (2:3).
-- **Headline:** "pov: you traded 20 minutes of scrolling for this." It sits over a warm photo flat-lay: Kindle in a sage case with stickers, iced matcha, a knit blanket.
+- **Headline:** "pov: uni, a part-time job, and still 20 books this year." It sits over a warm photo flat-lay: Kindle in a sage case with stickers, iced matcha, a knit blanket.
+- **Made for them:** slide 2 is a screen-time card ("−20 min a day = 20 books a year"), slide 3 a packed Tuesday (lecture, group call, café shift) where "quick scroll" is crossed out and replaced with "read 20 min", and slide 4 asks "drop your slot 👇" to start comments.
 - **Core content:** the quiet math, the Polish data, then the **20-minute ritual in 7 steps**: same time every day, phone in another room, make it cosy, read on something that can't ping you, 50 pages then decide, next book ready, count days.
 - **Visual:** minimal "kindlecore": oat, latte and matcha colours, film grain, an editorial serif with handwritten notes, all lowercase, built on real-looking photos. (Our mock-up photos are AI-generated stand-ins; the creator would shoot her own.)
 - **Brand role:** Kindle is the subject of **1 of 8 slides**, a labelled partner note that also says "paper works just as well", plus the final CTA slide.
