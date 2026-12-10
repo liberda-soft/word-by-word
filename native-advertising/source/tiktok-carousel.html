@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TikTok photo carousel – @ola.reads.slow × Kindle (paid partnership)</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    --oat:#efe6d8; --cream:#f7f1e8; --latte:#c9ae8f; --mocha:#5e4a3c; --ink:#2b2520;
+    --matcha:#a3b18a; --matcha-d:#7f8f68; --blush:#e6c6bb; --butter:#efd9a0; --muted:#8a7a6b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #777; }
+  .serif { font-family: 'Instrument Serif', Georgia, serif; }
+  .hand { font-family: 'Caveat', cursive; }
+  .slide { width: 1080px; height: 1920px; position: relative; overflow: hidden; margin: 0 0 40px;
+           background: var(--cream); color: var(--ink); font-family: Inter, Arial, sans-serif; }
+  /* film grain + lamp glow */
+  .slide::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+    background: radial-gradient(1100px 900px at 85% 8%, rgba(255,214,150,.35), transparent 60%); }
+  .grain { position: absolute; inset: 0; z-index: 50; pointer-events: none; opacity: .10; mix-blend-mode: multiply; }
+  .in { position: absolute; inset: 0; z-index: 5; padding: 210px 110px 0; }
+
+  /* disclosure tag: always top-left, readable, lowercase to match the aesthetic */
+  .tag { position: absolute; z-index: 60; top: 120px; left: 110px; font: 500 29px/1 Inter, sans-serif; letter-spacing: .3px;
+         color: var(--ink); background: rgba(255,255,255,.78); border: 1.5px solid rgba(43,37,32,.18);
+         padding: 13px 20px; border-radius: 40px; backdrop-filter: blur(6px); }
+  .tag b { font-weight: 700; }
+  .num { position: absolute; z-index: 60; top: 128px; right: 110px; font: 500 28px Inter, sans-serif; color: var(--muted); letter-spacing: 2px; }
+  .handle { position: absolute; z-index: 60; left: 110px; bottom: 420px; font: 500 27px Inter, sans-serif; color: var(--muted); letter-spacing: .5px; }
+
+  .eyebrow { font: 600 27px Inter, sans-serif; letter-spacing: 6px; text-transform: lowercase; color: var(--muted); margin: 0 0 34px; }
+  h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; margin: 0; letter-spacing: -1.5px; line-height: .98; }
+  h1 i, h2 i { color: var(--mocha); }
+  .body { font: 400 38px/1.45 Inter, sans-serif; color: #4a4038; margin: 0; }
+  .note { font-family: 'Caveat', cursive; font-size: 54px; color: var(--mocha); line-height: 1.05; }
+  .rule { height: 2px; background: rgba(43,37,32,.14); margin: 46px 0; }
+
+  /* slide 1 */
+  .s1 { background: var(--oat); }
+  .s1 .in { padding-top: 250px; }
+  .s1 .pov { font-family: 'Caveat', cursive; font-size: 74px; color: var(--mocha); margin-bottom: 4px; }
+  .s1 h1 { font-size: 118px; }
+  .flatlay { position: absolute; left: 0; right: 0; top: 700px; height: 1220px; z-index: 4; }
+  .s1 .swipe { position: absolute; z-index: 60; right: 110px; bottom: 420px; font: 500 28px Inter, sans-serif; color: var(--mocha); }
+
+  /* slide 2 */
+  .big { font-family: 'Instrument Serif', Georgia, serif; font-size: 330px; line-height: .82; letter-spacing: -10px; }
+  .big i { color: var(--matcha-d); }
+  .tally { display: flex; gap: 17px; margin: 60px 0 22px; align-items: flex-end; height: 170px; }
+  .tally span { width: 26px; border-radius: 14px 14px 4px 4px; background: var(--latte); }
+  .tally span:nth-child(3n) { background: var(--matcha); } .tally span:nth-child(4n) { background: var(--blush); } .tally span:nth-child(5n) { background: var(--mocha); }
+
+  /* steps */
+  .step { display: grid; grid-template-columns: 120px 1fr; gap: 0 20px; padding: 44px 0; border-top: 2px solid rgba(43,37,32,.12); }
+  .step:first-of-type { border-top: 0; }
+  .step .k { font-family: 'Instrument Serif', serif; font-style: italic; font-size: 70px; color: var(--latte); line-height: 1; }
+  .step h3 { font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 72px; line-height: 1; margin: 0 0 14px; letter-spacing: -.8px; }
+  .step p { font: 400 35px/1.45 Inter, sans-serif; color: #5a4e44; margin: 0; }
+  .step .note { font-size: 48px; margin-top: 12px; }
+
+  /* product slide */
+  .s5 { background: #e9ece1; }
+  .s5 .device { position: absolute; z-index: 4; left: 0; right: 0; top: 190px; height: 760px; }
+  .partner { margin-top: 26px; font: 400 31px/1.4 Inter, sans-serif; color: #4d5a44; background: rgba(255,255,255,.6); border-radius: 26px; padding: 22px 28px; }
+  .partner b { font-weight: 600; }
+
+  /* CTA */
+  .s7 { background: var(--oat); }
+  .dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 22px 0; margin: 44px 0 24px; justify-items: center; }
+  .dots span { width: 78px; height: 78px; border-radius: 50%; border: 2.5px solid rgba(94,74,60,.35); font: 500 24px/73px Inter, sans-serif; text-align: center; color: var(--muted); }
+  .dots span.f { background: var(--matcha); border-color: var(--matcha); color: #fff; }
+  .pill { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-radius: 60px; padding: 30px 40px; font: 600 35px Inter, sans-serif; margin-top: 22px; }
+  .pill.dark { background: var(--ink); color: var(--cream); }
+  .pill.light { background: rgba(255,255,255,.7); color: var(--ink); border: 2px solid rgba(43,37,32,.12); font-weight: 500; }
+  .pill small { font: 400 28px Inter, sans-serif; opacity: .7; }
+  .honest { font: 400 26px/1.4 Inter, sans-serif; color: var(--muted); margin-top: 30px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#5e4a3c" flood-opacity=".22"/></filter>
+    <pattern id="knit" width="44" height="40" patternUnits="userSpaceOnUse">
+      <path d="M2 4 L22 30 L42 4" fill="none" stroke="#e2d5c1" stroke-width="7" stroke-linecap="round"/>
+    </pattern>
+    <!-- reusable kindle in sage case with stickers -->
+    <g id="kindle">
+      <rect x="0" y="0" width="360" height="510" rx="40" fill="#9dab88"/>
+      <rect x="22" y="22" width="316" height="466" rx="26" fill="#211d1a"/>
+      <rect x="46" y="50" width="268" height="380" rx="6" fill="#efe9dc"/>
+      <text x="180" y="118" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="34" fill="#3a312b">chapter one</text>
+      <g fill="#b7ac9c">
+        <rect x="74" y="150" width="212" height="7" rx="3.5"/><rect x="74" y="176" width="200" height="7" rx="3.5"/>
+        <rect x="74" y="202" width="212" height="7" rx="3.5"/><rect x="74" y="228" width="170" height="7" rx="3.5"/>
+        <rect x="74" y="266" width="212" height="7" rx="3.5"/><rect x="74" y="292" width="190" height="7" rx="3.5"/>
+        <rect x="74" y="318" width="212" height="7" rx="3.5"/><rect x="74" y="344" width="120" height="7" rx="3.5"/>
+      </g>
+      <text x="180" y="410" text-anchor="middle" font-family="Inter" font-size="15" fill="#9c9183">12 min left in chapter</text>
+      <!-- stickers on the case -->
+      <g transform="translate(300 -14) rotate(14)">
+        <circle r="38" fill="#efd9a0"/><text y="12" text-anchor="middle" font-family="Instrument Serif" font-size="38" fill="#5e4a3c">20</text>
+      </g>
+      <g transform="translate(18 470) rotate(-12)">
+        <path d="M0 0 C-30 -26 -46 6 -20 14 C-46 24 -28 52 0 28 C28 52 46 24 20 14 C46 6 30 -26 0 0Z" fill="#e6c6bb"/>
+        <circle r="8" fill="#d6a99c"/>
+      </g>
+      <path transform="translate(330 470)" d="M0 -26 L7 -8 L26 -8 L11 4 L17 23 L0 11 L-17 23 L-11 4 L-26 -8 L-7 -8Z" fill="#fff8e6" stroke="#e8d7ad" stroke-width="3"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1 · HOOK / COVER -->
+<section class="slide s1" id="s1">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">1/7</div>
+  <div class="in">
+    <div class="pov">pov:</div>
+    <h1>you traded 20 minutes of scrolling <i>for this.</i></h1>
+  </div>
+  <svg class="flatlay" viewBox="0 0 1080 1220">
+    <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d8"/><stop offset="1" stop-color="#efe6d8" stop-opacity="0"/></linearGradient></defs>
+    <rect x="0" y="0" width="1080" height="1220" fill="#eadfcd"/>
+    <rect x="0" y="0" width="1080" height="1220" fill="url(#knit)" opacity=".7"/>
+    <rect x="0" y="0" width="1080" height="170" fill="url(#fade)"/>
+    <!-- eucalyptus sprig -->
+    <g stroke="#8d9a78" stroke-width="4" fill="#a3b18a">
+      <path d="M40 720 C100 610 170 520 270 450" fill="none"/>
+      <ellipse cx="85" cy="650" rx="26" ry="17" transform="rotate(-40 85 650)"/>
+      <ellipse cx="128" cy="585" rx="26" ry="17" transform="rotate(-50 128 585)"/>
+      <ellipse cx="180" cy="525" rx="24" ry="16" transform="rotate(-30 180 525)"/>
+      <ellipse cx="232" cy="478" rx="22" ry="15" transform="rotate(-20 232 478)"/>
+      <ellipse cx="70" cy="700" rx="20" ry="14" transform="rotate(20 70 700)"/>
+    </g>
+    <!-- phone, face down, half out of frame -->
+    <g transform="translate(905 20) rotate(20)"><rect x="0" y="0" width="190" height="370" rx="36" fill="#3a3430"/><circle cx="48" cy="52" r="20" fill="#2a2522"/></g>
+    <text x="650" y="120" font-family="Caveat" font-size="46" fill="#5e4a3c" transform="rotate(-8 650 120)">face down :)</text>
+    <!-- kindle -->
+    <g filter="url(#soft)" transform="translate(290 150) rotate(-7)"><use href="#kindle"/></g>
+    <!-- matcha latte, top-down -->
+    <g filter="url(#soft)" transform="translate(840 560)">
+      <rect x="92" y="-22" width="70" height="44" rx="22" fill="#f4efe6"/>
+      <circle r="118" fill="#f4efe6"/><circle r="94" fill="#a9b98a"/>
+      <path d="M0 40 C-60 -5 -38 -58 0 -28 C38 -58 60 -5 0 40Z" fill="#e7ecd7" opacity=".9"/>
+    </g>
+  </svg>
+  <div class="handle">@ola.reads.slow</div>
+  <div class="swipe">the 20-minute ritual →</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 2 · THE QUIET MATH -->
+<section class="slide" id="s2">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">2/7</div>
+  <div class="in" style="padding-top:330px">
+    <div class="eyebrow">the quiet math</div>
+    <div class="big">20 min</div>
+    <div class="big" style="font-size:150px;letter-spacing:-4px;margin-top:20px"><i>a day ≈ 20 books</i></div>
+    <div class="tally" id="tally"></div>
+    <p class="body" style="font-size:32px;color:var(--muted)">20 books, one bar each</p>
+    <div class="rule"></div>
+    <p class="body">20 min × ~250 words a minute = 5,000 words a day. that’s an average novel every ~2.5 weeks.</p>
+    <p class="note" style="margin-top:44px">no reading retreat needed.</p>
+  </div>
+  <div class="handle">@ola.reads.slow</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 3 · INSIGHT -->
+<section class="slide" id="s3" style="background:#f3ece2">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">3/7</div>
+  <div class="in" style="padding-top:360px">
+    <div class="eyebrow">it’s not you. it’s the scroll.</div>
+    <div class="big" style="font-size:400px">41<span style="font-size:200px">%</span></div>
+    <p class="body" style="font-size:46px;margin-top:40px;color:var(--ink)">of poles read <b>at least one book</b> last year. only <b>7%</b> read seven or more.</p>
+    <div class="rule"></div>
+    <p class="body">we didn’t stop loving books. the phone just wins every spare minute: the tram, the queue, bed. you don’t need more motivation. you need a ritual.</p>
+    <p class="body" style="font-size:24px;color:var(--muted);margin-top:40px">source: biblioteka narodowa, stan czytelnictwa w polsce w 2025 r.</p>
+  </div>
+  <div class="handle">@ola.reads.slow</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 4 · RITUAL 01–03 -->
+<section class="slide" id="s4">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">4/7</div>
+  <div class="in" style="padding-top:300px">
+    <div class="eyebrow">the 20-minute ritual</div>
+    <div class="step"><div class="k">01</div><div>
+      <h3>same time, every day</h3>
+      <p>attach it to something you already do.</p>
+      <div class="note">“after my morning coffee, i read.”</div>
+    </div></div>
+    <div class="step"><div class="k">02</div><div>
+      <h3>phone in another room</h3>
+      <p>not on silent. not face down next to you. another room. we pick up whatever is closest.</p>
+    </div></div>
+    <div class="step"><div class="k">03</div><div>
+      <h3>make it cozy</h3>
+      <p>same lamp, same blanket, something warm to drink. your brain learns: this means reading time.</p>
+    </div></div>
+  </div>
+  <div class="handle">@ola.reads.slow</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 5 · RITUAL 04 – the (only) product moment -->
+<section class="slide s5" id="s5">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">5/7</div>
+  <svg class="device" viewBox="0 0 1080 860">
+    <ellipse cx="540" cy="800" rx="330" ry="34" fill="#cdd3c0" opacity=".7"/>
+    <g filter="url(#soft)" transform="translate(360 130) rotate(4)"><use href="#kindle"/></g>
+    <text x="150" y="250" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(-8 150 250)">no apps.</text>
+    <text x="110" y="330" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(-8 110 330)">no pings.</text>
+    <path d="M300 300 C330 320 345 340 352 370" stroke="#5e4a3c" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="780" y="650" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(6 780 650)">warm light</text>
+    <text x="790" y="705" font-family="Caveat" font-size="50" fill="#5e4a3c" transform="rotate(6 790 705)">for 11pm.</text>
+  </svg>
+  <div class="in" style="padding-top:960px">
+    <div class="step" style="padding-top:0"><div class="k">04</div><div>
+      <h3>read on something that can’t ping you</h3>
+      <p>every notification steals the story. a paper book can’t interrupt you. neither can an e-reader.</p>
+    </div></div>
+    <div class="partner"><b>partner note:</b> mine is a kindle in a matcha-green case. paper works just as well.</div>
+  </div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 6 · RITUAL 05–07 -->
+<section class="slide" id="s6">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">6/7</div>
+  <div class="in" style="padding-top:300px">
+    <div class="eyebrow">the 20-minute ritual, cont.</div>
+    <div class="step"><div class="k">05</div><div>
+      <h3>50 pages, then decide</h3>
+      <p>not hooked? quit, guilt-free. a boring book kills the habit faster than anything.</p>
+    </div></div>
+    <div class="step"><div class="k">06</div><div>
+      <h3>always have the next one ready</h3>
+      <p>a short “up next” list, library reservations, free first chapters. the habit breaks <i>between</i> books.</p>
+    </div></div>
+    <div class="step"><div class="k">07</div><div>
+      <h3>count days, not pages</h3>
+      <p>a streak makes you “someone who reads”. page counts make it homework.</p>
+      <div class="note">dot by dot →</div>
+    </div></div>
+  </div>
+  <div class="handle">@ola.reads.slow</div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- 7 · CTA: tracker + modern actions -->
+<section class="slide s7" id="s7">
+  <div class="tag"><b>reklama</b> · paid partnership with kindle</div>
+  <div class="num">7/7</div>
+  <div class="in" style="padding-top:260px">
+    <div class="eyebrow">screenshot this ✦</div>
+    <h2 style="font-size:112px">january, <i>20 minutes a day.</i></h2>
+    <div class="dots" id="dots"></div>
+    <p class="note" style="font-size:46px;margin-bottom:18px">fill one dot every day you read. that’s it.</p>
+    <div class="pill dark"><span>free #20for20 reading kit</span><small>link in bio ↗</small></div>
+    <div class="pill light"><span>stitch this with your reading corner</span><small>#20for20</small></div>
+    <p class="honest">this is an ad: kindle paid me to make it. the ritual is mine, and it works with paper books too.</p>
+  </div>
+  <svg class="grain" width="1080" height="1920"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<!-- PINTEREST PIN (1000 × 1500, 2:3) -->
+<section class="slide pin" id="p1" style="width:1000px;height:1500px;background:var(--oat)">
+  <div class="in" style="padding:110px 90px 0">
+    <div class="eyebrow" style="margin-bottom:22px">reading ritual · #20for20</div>
+    <h1 style="font-size:124px">the 20-minute <i>reading ritual</i></h1>
+    <p class="note" style="font-size:50px;margin-top:16px">20 min a day ≈ 20 books a year</p>
+  </div>
+  <svg style="position:absolute;z-index:4;left:0;top:560px;width:1000px;height:520px" viewBox="0 0 1000 520">
+    <rect width="1000" height="520" fill="#eadfcd"/><rect width="1000" height="520" fill="url(#knit)" opacity=".7"/>
+    <g stroke="#8d9a78" stroke-width="4" fill="#a3b18a">
+      <path d="M60 470 C120 380 180 320 260 280" fill="none"/>
+      <ellipse cx="105" cy="410" rx="24" ry="16" transform="rotate(-40 105 410)"/>
+      <ellipse cx="150" cy="355" rx="24" ry="16" transform="rotate(-45 150 355)"/>
+      <ellipse cx="205" cy="310" rx="22" ry="15" transform="rotate(-25 205 310)"/>
+    </g>
+    <g filter="url(#soft)" transform="translate(335 66) scale(.80) rotate(-6)"><use href="#kindle"/></g>
+    <g filter="url(#soft)" transform="translate(780 300)">
+      <rect x="80" y="-20" width="62" height="40" rx="20" fill="#f4efe6"/>
+      <circle r="104" fill="#f4efe6"/><circle r="83" fill="#a9b98a"/>
+      <path d="M0 36 C-54 -5 -34 -52 0 -25 C34 -52 54 -5 0 36Z" fill="#e7ecd7" opacity=".9"/>
+    </g>
+  </svg>
+  <div style="position:absolute;z-index:5;left:90px;right:90px;top:1120px;display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;font:400 30px/1.35 Inter,sans-serif;color:#4a4038">
+    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">01 </span>same time, every day</div>
+    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">02 </span>phone in another room</div>
+    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">03 </span>lamp, blanket, warm drink</div>
+    <div><span class="serif" style="font-style:italic;color:var(--latte);font-size:40px">04 </span>read on something that can’t ping you</div>
+  </div>
+  <div style="position:absolute;z-index:5;left:90px;right:90px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font:500 27px Inter,sans-serif;color:var(--muted)">
+    <span><b style="color:var(--ink)">reklama</b> · paid partnership with kindle</span><span style="background:var(--ink);color:var(--cream);padding:14px 26px;border-radius:40px">free kit ↗</span>
+  </div>
+  <svg class="grain" width="1000" height="1500"><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</section>
+
+<script>
+  const t = document.getElementById('tally');
+  for (let i = 0; i < 20; i++) { const s = document.createElement('span'); s.style.height = (55 + ((i * 41) % 45)) + '%'; t.appendChild(s); }
+  const d = document.getElementById('dots');
+  for (let i = 1; i <= 31; i++) { const s = document.createElement('span'); s.textContent = i; if (i <= 3) s.className = 'f'; d.appendChild(s); }
+</script>
+</body>
+</html>
