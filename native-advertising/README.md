@@ -14,6 +14,6 @@ Student concept, not affiliated with Amazon. The creator @ola.reads.slow is fict
 | `printable-tracker.pdf` | The free A4 printable the creator DMs to everyone who comments "BOOK": blank bookshelf tracker + a sheet of Kindle-case stickers |
 | `pinterest-pin.png` | The Pinterest pin (1000 × 1500) |
 | `speaker-notes.md` | 8-minute script split across 4 team members |
-| `source/` | Editable HTML sources with bundled fonts (Instrument Serif, Caveat; SIL Open Font License) and photos in `source/img/` |
+| `source/` | Editable HTML sources with bundled fonts (Instrument Serif, Caveat: SIL Open Font License; the sticker video is set in Helvetica, falling back to the bundled TeX Gyre Heros clone: GUST Font License) and photos in `source/img/` |
 
 The **#20for20** idea (20 minutes a day ≈ 20 books a year) is reused in Project 2, the social media campaign, where Kindle's own posts amplify this one.
