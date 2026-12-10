@@ -7,15 +7,15 @@
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #777; }
-  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9e2d6 url(img/linen-tracker.jpg) center/cover; font-family: 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #2b2520; }
-  .tag { position: absolute; z-index: 60; top: 215px; left: 110px; font: 400 29px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #2b2520; background: rgba(255,255,255,.82);
+  #v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #e9e2d6 url(img/linen-tracker.jpg) center/cover; font-family: Inter, Arial, sans-serif; color: #2b2520; }
+  .tag { position: absolute; z-index: 60; top: 215px; left: 110px; font: 500 29px/1 Inter, sans-serif; color: #2b2520; background: rgba(255,255,255,.82);
          border: 1.5px solid rgba(43,37,32,.18); padding: 13px 20px; border-radius: 40px; }
   .tag b { font-weight: 700; }
   .head { position: absolute; z-index: 10; left: 110px; right: 110px; top: 312px; }
-  .head .k { font: 400 46px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.5px; color: #5e4a3c; }
-  .head h2 { margin: 14px 0 0; font: 700 88px/0.95 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -4.5px; }
+  .head .k { font: 66px/1 'Caveat', cursive; color: #5e4a3c; }
+  .head h2 { margin: 4px 0 0; font: 400 100px/0.95 'Instrument Serif', serif; letter-spacing: -2px; }
   .head h2 i { color: #5f6e48; }
-  .gold { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 26px; border-radius: 40px; font: 700 30px 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.3px; color: #3a2e12;
+  .gold { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 26px; border-radius: 40px; font: 600 27px Inter, sans-serif; white-space: nowrap; color: #3a2e12;
           background: linear-gradient(110deg, #f7e7a1, #e2b85a 45%, #fff2c2 70%, #d9ab4a); box-shadow: 0 10px 26px -12px rgba(120,90,20,.55); }
 
   /* a kindle paperwhite in a clear case over a printed polka-dot insert, top-down */
@@ -32,7 +32,7 @@
   .o-cut * { fill: #000 !important; stroke: #000 !important; stroke-linejoin: round !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
   .o-fill * { fill: #fffdf6 !important; stroke: #fffdf6 !important; stroke-linejoin: round !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
   .stk { position: absolute; }
-  .ready { position: absolute; z-index: 20; right: 130px; top: 616px; text-align: right; font: 700 46px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -1.5px; color: #2f3e66; }
+  .ready { position: absolute; z-index: 20; right: 130px; top: 616px; text-align: right; font: 64px/1 'Caveat', cursive; color: #2f3e66; }
 </style>
 </head>
 <body>
@@ -156,7 +156,7 @@
 </div>
 
 <script>
-const HV = "'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const HV = "Inter, Arial, sans-serif";
 const SERIF = "'Instrument Serif', Georgia, serif";
 // chrome star: 10 facets, each shaded by its angle to the light (top-left)
 function chromeStar(cx, cy, R, r) {
@@ -248,9 +248,9 @@ const S = {
 };
 const GOLD = `<circle cx="100" cy="100" r="80" fill="url(#goldR)"/><circle cx="100" cy="100" r="80" fill="url(#holo)"/>` +
   `<circle cx="100" cy="100" r="80" fill="none" stroke="#8a6214" stroke-width="2"/><circle cx="100" cy="100" r="66" fill="none" stroke="#fff3c6" stroke-width="2" opacity=".8"/><circle cx="100" cy="100" r="62" fill="none" stroke="#9a6d18" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>` +
-  `<text x="101" y="103.5" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="50" letter-spacing="-3" fill="#fff6d0" opacity=".7">−20%</text>` +
-  `<text x="100" y="102" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="50" letter-spacing="-3" fill="#4a3308">−20%</text>` +
-  `<text x="100" y="134" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="22" letter-spacing="3" fill="#4a3308">OLA20</text>` +
+  `<text x="101" y="105.5" text-anchor="middle" font-family="${SERIF}" font-size="58" fill="#fff6d0" opacity=".7">−20%</text>` +
+  `<text x="100" y="104" text-anchor="middle" font-family="${SERIF}" font-size="58" fill="#4a3308">−20%</text>` +
+  `<text x="100" y="136" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="22" letter-spacing="4" fill="#4a3308">OLA20</text>` +
   `<path d="M150 28 L156 46 L174 50 L156 54 L150 72 L144 54 L126 50 L144 46Z" fill="#fffdf2"/>`;
 
 const NAMES = Object.keys(S);
