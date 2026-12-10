@@ -18,31 +18,39 @@
   .gold { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 14px 26px; border-radius: 40px; font: 700 30px 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.3px; color: #3a2e12;
           background: linear-gradient(110deg, #f7e7a1, #e2b85a 45%, #fff2c2 70%, #d9ab4a); box-shadow: 0 10px 26px -12px rgba(120,90,20,.55); }
 
-  /* the back of a kindle paperwhite (jade), top-down */
-  .case { position: absolute; z-index: 5; left: 222px; top: 690px; width: 636px; height: 860px; transform: rotate(-3deg); border-radius: 46px;
+  /* a kindle paperwhite in a clear case over a printed polka-dot insert, top-down */
+  .case { position: absolute; z-index: 5; left: 222px; top: 690px; width: 636px; height: 860px; transform: rotate(-3deg); border-radius: 54px;
           box-shadow: 0 1px 1px rgba(30,24,18,.35), 0 4px 6px rgba(30,24,18,.18), 0 18px 26px -4px rgba(30,24,18,.2), 0 50px 80px -20px rgba(30,24,18,.45); }
-  .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 46px; }
+  .case svg.fab { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 54px; }
   .slot { position: absolute; }
   .slot svg, .stk svg { position: absolute; inset: -14%; width: 128%; height: 128%; overflow: visible; }
   #lanes { position: absolute; inset: 0; z-index: 3; }
   .slot { z-index: 2; }
   /* the outline is the sticker's own shapes, re-styled: a wide dashed stroke whose inner half is masked
      away by the die-cut area (shapes + 9 px), leaving a dashed line that follows the sticker's contour */
-  .o-dash * { fill: none !important; stroke: #fffdf6 !important; stroke-width: 26px !important; stroke-dasharray: 11 9 !important; stroke-linecap: butt !important; }
-  .o-cut * { fill: #000 !important; stroke: #000 !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
-  .o-fill * { fill: #fffdf6 !important; stroke: #fffdf6 !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
+  .o-dash * { fill: none !important; stroke: #fffdf6 !important; stroke-width: 26px !important; stroke-dasharray: 11 9 !important; stroke-linecap: butt !important; stroke-linejoin: round !important; }
+  .o-cut * { fill: #000 !important; stroke: #000 !important; stroke-linejoin: round !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
+  .o-fill * { fill: #fffdf6 !important; stroke: #fffdf6 !important; stroke-linejoin: round !important; stroke-width: 18px !important; stroke-dasharray: none !important; }
   .stk { position: absolute; }
   .ready { position: absolute; z-index: 20; right: 130px; top: 616px; text-align: right; font: 700 46px/1 'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -1.5px; color: #2f3e66; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
+  <!-- hand-cut paper border (slightly wobbly), drop shadow and a laminated gloss -->
   <filter id="die" x="-25%" y="-25%" width="150%" height="150%">
-    <feMorphology in="SourceAlpha" operator="dilate" radius="7" result="w"/>
-    <feFlood flood-color="#fffdf8" result="wh"/><feComposite in="wh" in2="w" operator="in" result="white"/>
-    <feGaussianBlur in="w" stdDeviation="5" result="b"/><feOffset in="b" dx="2" dy="6" result="bo"/>
-    <feFlood flood-color="#2b1f14" flood-opacity=".32"/><feComposite in2="bo" operator="in" result="shadow"/>
-    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="6" result="w0"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3" result="tn"/>
+    <feDisplacementMap in="w0" in2="tn" scale="9" xChannelSelector="R" yChannelSelector="G" result="w1"/>
+    <feMorphology in="w1" operator="dilate" radius="1" result="w"/>
+    <feFlood flood-color="#fbf8f1" result="wh"/><feComposite in="wh" in2="w" operator="in" result="white"/>
+    <feGaussianBlur in="w" stdDeviation="4.5" result="b"/><feOffset in="b" dx="3" dy="7" result="bo"/>
+    <feFlood flood-color="#12080a" flood-opacity=".5"/><feComposite in2="bo" operator="in" result="shadow"/>
+    <feGaussianBlur in="w" stdDeviation="5" result="hb"/>
+    <feSpecularLighting in="hb" surfaceScale="5" specularConstant=".85" specularExponent="26" lighting-color="#fff" result="spec"><fePointLight x="30" y="-40" z="230"/></feSpecularLighting>
+    <feComposite in="spec" in2="w" operator="in" result="s1"/>
+    <feComponentTransfer in="s1" result="gloss"><feFuncA type="linear" slope=".55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="white"/><feMergeNode in="SourceGraphic"/><feMergeNode in="gloss"/></feMerge>
   </filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
     <feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -55,16 +63,43 @@
     <feFlood flood-color="#fff1b8"/><feComposite in2="soft" operator="in" result="glow"/>
     <feMerge><feMergeNode in="glow"/><feMergeNode in="glow"/></feMerge>
   </filter>
-  <filter id="weave" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".9 .55" numOctaves="3" seed="4" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 .2  0 0 0 0 .24  0 0 0 0 .16  0 0 0 1.1 -.2"/>
+  <!-- photographic grain for printed-paper stickers -->
+  <filter id="tex" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="3" seed="2" result="n"/>
+    <feColorMatrix in="n" type="matrix" values=".55 0 0 0 .62  .55 0 0 0 .62  .55 0 0 0 .62  0 0 0 0 1" result="g"/>
+    <feBlend in="SourceGraphic" in2="g" mode="multiply" result="m"/><feComposite in="m" in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="torn" x="-5%" y="-20%" width="110%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
   <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stop-color="#fff4c4"/><stop offset=".35" stop-color="#e9c262"/><stop offset=".55" stop-color="#fff0b8"/><stop offset=".8" stop-color="#cf9f3e"/><stop offset="1" stop-color="#f3d98a"/>
+    <stop offset="0" stop-color="#fff4c4"/><stop offset=".3" stop-color="#e5bb55"/><stop offset=".5" stop-color="#fff0b8"/><stop offset=".75" stop-color="#b98522"/><stop offset="1" stop-color="#f0d07a"/>
   </linearGradient>
+  <radialGradient id="goldR" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff6cf"/><stop offset=".35" stop-color="#ecc865"/><stop offset=".75" stop-color="#b88626"/><stop offset="1" stop-color="#7d5711"/></radialGradient>
   <linearGradient id="holo" x1="0" y1="1" x2="1" y2="0">
-    <stop offset="0" stop-color="#ffd6e8" stop-opacity=".0"/><stop offset=".45" stop-color="#d7f0ff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff6c8" stop-opacity=".6"/><stop offset="1" stop-color="#e6d6ff" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffd6e8" stop-opacity="0"/><stop offset=".45" stop-color="#d7f0ff" stop-opacity=".55"/><stop offset=".6" stop-color="#fff6c8" stop-opacity=".6"/><stop offset="1" stop-color="#e6d6ff" stop-opacity="0"/>
   </linearGradient>
+  <radialGradient id="cherry" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ff9a9a"/><stop offset=".16" stop-color="#e3263f"/><stop offset=".58" stop-color="#980a20"/><stop offset="1" stop-color="#3a020a"/></radialGradient>
+  <linearGradient id="stem" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5b4a1f"/><stop offset=".5" stop-color="#8a9a43"/><stop offset="1" stop-color="#4f6524"/></linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6d27a"/><stop offset=".5" stop-color="#6f9a3a"/><stop offset="1" stop-color="#3d6422"/></linearGradient>
+  <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e45870"/><stop offset=".45" stop-color="#bd1f42"/><stop offset="1" stop-color="#6f0a22"/></linearGradient>
+  <radialGradient id="moon" cx=".38" cy=".34" r=".72"><stop offset="0" stop-color="#fbf1d6"/><stop offset=".55" stop-color="#d6c294"/><stop offset="1" stop-color="#8d7647"/></radialGradient>
+  <radialGradient id="crater" cx=".6" cy=".62" r=".6"><stop offset="0" stop-color="#7d6a45" stop-opacity=".55"/><stop offset=".8" stop-color="#7d6a45" stop-opacity=".25"/><stop offset="1" stop-color="#fff6dc" stop-opacity=".5"/></radialGradient>
+  <radialGradient id="ruby" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ff8a96"/><stop offset=".35" stop-color="#d4122e"/><stop offset=".8" stop-color="#7a0016"/><stop offset="1" stop-color="#46000b"/></radialGradient>
+  <linearGradient id="satin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe3e8"/><stop offset=".35" stop-color="#f6a9bb"/><stop offset=".6" stop-color="#ffd2dc"/><stop offset="1" stop-color="#c55f7c"/></linearGradient>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14224f"/><stop offset=".7" stop-color="#2f4f97"/><stop offset="1" stop-color="#4b6bb0"/></linearGradient>
+  <linearGradient id="ticket" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e1525b"/><stop offset="1" stop-color="#a51d2b"/></linearGradient>
+  <linearGradient id="matcha" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa04a"/><stop offset=".45" stop-color="#a9c27a"/><stop offset=".62" stop-color="#e9ecd6"/><stop offset="1" stop-color="#f5f3e8"/></linearGradient>
+  <linearGradient id="glassHi" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".2" stop-color="#fff" stop-opacity=".75"/><stop offset=".32" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/><stop offset=".92" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="morpho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9ecff"/><stop offset=".45" stop-color="#3f8de0"/><stop offset="1" stop-color="#16367f"/></linearGradient>
+  <radialGradient id="daisyC" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffe27a"/><stop offset=".7" stop-color="#e9a521"/><stop offset="1" stop-color="#b8740e"/></radialGradient>
+  <linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd8cf"/></linearGradient>
+  <linearGradient id="insertShade2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
+  <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="#e4dac3"/></linearGradient>
+  <clipPath id="heartClip"><path d="M100 172 C44 132 22 100 30 70 C38 42 74 32 100 62 C126 32 162 42 170 70 C178 100 156 132 100 172Z"/></clipPath>
+  <clipPath id="paintClip"><rect x="44" y="30" width="112" height="108"/></clipPath>
+  <mask id="ticketMask" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="#fff"/><circle cx="14" cy="100" r="11" fill="#000"/><circle cx="186" cy="100" r="11" fill="#000"/></mask>
 </defs></svg>
 
 <div id="v">
@@ -78,29 +113,39 @@
   <div class="case" id="case">
     <svg class="fab" viewBox="0 0 636 860">
       <defs>
-        <linearGradient id="jade" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#a9bdb2"/><stop offset=".45" stop-color="#93a99d"/><stop offset="1" stop-color="#7d9488"/></linearGradient>
-        <radialGradient id="sheen" cx=".28" cy=".18" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
-        <filter id="soft" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="9" result="n"/>
-          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 -.22"/>
-        </filter>
-        <filter id="bevel" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
-        <clipPath id="cc"><rect width="636" height="860" rx="46"/></clipPath>
+        <pattern id="dots" width="64" height="64" patternUnits="userSpaceOnUse"><circle cx="16" cy="16" r="9.5" fill="#e8a3b6"/><circle cx="48" cy="48" r="9.5" fill="#e8a3b6"/></pattern>
+        <linearGradient id="insertShade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".08"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+        <linearGradient id="glare" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".36" stop-color="#fff" stop-opacity=".16"/><stop offset=".44" stop-color="#fff" stop-opacity=".05"/><stop offset=".47" stop-color="#fff" stop-opacity=".12"/><stop offset=".52" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="rimHi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient>
+        <filter id="blur6" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+        <filter id="blur2"><feGaussianBlur stdDeviation="1.6"/></filter>
+        <clipPath id="cc"><rect width="636" height="860" rx="54"/></clipPath>
+        <clipPath id="ins"><rect x="18" y="18" width="600" height="824" rx="38"/></clipPath>
       </defs>
+      <!-- clear TPU case: slightly grey, thick shock-absorbing corners -->
       <g clip-path="url(#cc)">
-        <rect width="636" height="860" fill="url(#jade)"/>
-        <rect width="636" height="860" filter="url(#soft)" opacity=".5"/>
-        <rect width="636" height="860" fill="url(#sheen)"/>
-        <!-- the back curves away at the edges: darker rounded band, light rim top-left -->
-        <rect x="0" y="0" width="636" height="860" rx="46" fill="none" stroke="url(#shade)" stroke-width="30" filter="url(#bevel)"/>
-        <rect x="2" y="2" width="632" height="856" rx="44" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
-        <rect x=".5" y=".5" width="635" height="859" rx="45.5" fill="none" stroke="#1e2a24" stroke-opacity=".45" stroke-width="1.5"/>
-        <!-- debossed wordmark -->
-        <text x="318" y="803" text-anchor="middle" font-family="'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5" fill="#fff" fill-opacity=".22">kindle</text>
-        <text x="318" y="801.5" text-anchor="middle" font-family="'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="700" font-size="30" letter-spacing="-.5" fill="#33453b" fill-opacity=".32">kindle</text>
+        <rect width="636" height="860" fill="#cfd6d8" fill-opacity=".55"/>
+        <g fill="#eef3f5" fill-opacity=".55">
+          <path d="M0 0 H120 C70 6 26 30 8 90 L0 120Z"/><path d="M636 0 H516 C566 6 610 30 628 90 L636 120Z"/>
+          <path d="M0 860 H120 C70 854 26 830 8 770 L0 740Z"/><path d="M636 860 H516 C566 854 610 830 628 770 L636 740Z"/>
+        </g>
       </g>
+      <!-- printed insert behind the clear back: dark chocolate with pink polka dots -->
+      <g clip-path="url(#ins)">
+        <rect x="18" y="18" width="600" height="824" fill="#2c1917"/>
+        <rect x="18" y="18" width="600" height="824" fill="url(#dots)"/>
+        <rect x="18" y="18" width="600" height="824" fill="url(#insertShade)"/>
+        <rect x="18" y="18" width="600" height="824" rx="38" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="16" filter="url(#blur6)"/>
+      </g>
+      <rect x="18" y="18" width="600" height="824" rx="38" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>
+      <!-- plastic edges + glare -->
+      <rect x="2" y="2" width="632" height="856" rx="52" fill="none" stroke="url(#rimHi)" stroke-width="3"/>
+      <rect x="9" y="9" width="618" height="842" rx="46" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" filter="url(#blur2)"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" stroke-linecap="round">
+        <path d="M14 96 C20 52 48 22 96 14"/><path d="M540 14 C588 22 616 52 622 96"/><path d="M14 764 C20 808 48 838 96 846"/><path d="M540 846 C588 838 616 808 622 764"/>
+      </g>
+      <rect width="636" height="860" rx="54" fill="url(#glare)" clip-path="url(#cc)"/>
+      <rect x=".5" y=".5" width="635" height="859" rx="53.5" fill="none" stroke="#5c6669" stroke-opacity=".5" stroke-width="1.2"/>
     </svg>
     <div class="slot" id="s0" style="left:330px;top:96px;width:240px;height:240px"></div>
     <div class="slot" id="s1" style="left:120px;top:360px;width:210px;height:210px"></div>
@@ -112,29 +157,101 @@
 
 <script>
 const HV = "'Helvetica Kit', 'Helvetica Neue', Helvetica, Arial, sans-serif";
-const INK = '#3a322c', SW = 'stroke="' + INK + '" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
-// 200 × 200 sticker drawings, centred on 100,100
+const SERIF = "'Instrument Serif', Georgia, serif";
+// chrome star: 10 facets, each shaded by its angle to the light (top-left)
+function chromeStar(cx, cy, R, r) {
+  const pts = [];
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r : R; pts.push([cx + rr * Math.cos(a), cy + rr * Math.sin(a)]); }
+  let out = '';
+  for (let i = 0; i < 10; i++) {
+    const p = pts[i], q = pts[(i + 1) % 10], mx = (p[0] + q[0]) / 2 - cx, my = (p[1] + q[1]) / 2 - cy;
+    const ang = Math.atan2(my, mx), light = Math.cos(ang - (-2.3));
+    const k = Math.max(0, Math.min(1, .5 + .5 * light + (i % 2 ? -.12 : .1)));
+    const c = Math.round(70 + k * 180);
+    out += `<path d="M${cx} ${cy} L${p[0].toFixed(1)} ${p[1].toFixed(1)} L${q[0].toFixed(1)} ${q[1].toFixed(1)}Z" fill="rgb(${c},${c + 4},${c + 10})" stroke="rgb(${c - 30},${c - 26},${c - 20})" stroke-width=".8"/>`;
+  }
+  return out;
+}
+function barcode(x, y, h) {
+  let s = '', xx = x, seed = 5;
+  const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  while (xx < x + 92) { const w = 1 + Math.floor(r() * 4); s += `<rect x="${xx}" y="${y}" width="${w}" height="${h}" fill="#111"/>`; xx += w + 1 + Math.floor(r() * 3); }
+  return s;
+}
 const S = {
-  cherry: `<path d="M86 118 C90 80 104 52 132 34 M112 124 C114 92 122 62 132 34" fill="none" ${SW}/><path d="M132 34 C150 22 172 30 176 44 C158 50 142 46 132 34Z" fill="#a3b18a" ${SW}/><circle cx="80" cy="134" r="32" fill="#d8695f" ${SW}/><circle cx="124" cy="140" r="30" fill="#e07a6f" ${SW}/><path d="M68 122 C72 116 78 114 84 116" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>`,
-  bow: `<path d="M100 96 C54 50 22 102 66 116 C22 132 54 182 100 136 C146 182 178 132 134 116 C178 102 146 50 100 96Z" fill="#e8b0a3" ${SW}/><circle cx="100" cy="116" r="17" fill="#d6958a" ${SW}/>`,
-  daisy: `<g fill="#fffdf8" ${SW}>${[0,60,120,180,240,300].map(r => `<ellipse cx="100" cy="56" rx="22" ry="44" transform="rotate(${r} 100 100)"/>`).join('')}</g><circle cx="100" cy="100" r="25" fill="#ebcf86" ${SW}/>`,
-  star: `<path d="M100 26 L118 76 L172 76 L128 108 L144 162 L100 130 L56 162 L72 108 L28 76 L82 76Z" fill="#f2d98f" ${SW}/>`,
-  matcha: `<path d="M58 46 L142 46 L132 170 C131 180 69 180 68 170Z" fill="#cfdcb7" ${SW}/><path d="M62 92 L138 92 L132 170 C131 180 69 180 68 170Z" fill="#9fb27e"/><rect x="72" y="60" width="24" height="22" rx="5" fill="#fff" opacity=".85" ${SW}/><rect x="102" y="70" width="24" height="22" rx="5" fill="#fff" opacity=".85" ${SW}/><path d="M58 46 L142 46 L132 170 C131 180 69 180 68 170Z" fill="none" ${SW}/><path d="M112 20 L100 100" ${SW}/>`,
-  moon: `<path d="M118 30 A72 72 0 1 0 160 140 A56 56 0 1 1 118 30Z" fill="#ebcf86" ${SW}/><path d="M60 52 L66 68 L82 72 L66 76 L60 92 L54 76 L38 72 L54 68Z" fill="#fffdf8" ${SW}/>`,
-  badge: `<circle cx="100" cy="100" r="74" fill="#ebcf86" ${SW}/><text x="100" y="108" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="70" letter-spacing="-4" fill="${INK}">20</text><text x="100" y="140" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="15" letter-spacing="1.5" fill="${INK}">MIN A DAY</text>`,
-  books: `<rect x="40" y="52" width="32" height="112" rx="4" fill="#a3b18a" ${SW}/><rect x="74" y="68" width="30" height="96" rx="4" fill="#e6b4a6" ${SW}/><rect x="106" y="58" width="30" height="106" rx="4" fill="#ebcf86" ${SW}/><path d="M140 164 L140 64 L166 70 L166 164Z" fill="#c9ae8f" ${SW}/><path d="M30 166 L176 166" ${SW}/>`,
-  plant: `<path d="M64 112 L136 112 L128 176 L72 176Z" fill="#e6b4a6" ${SW}/><path d="M100 112 C96 82 86 62 62 42 M100 112 C106 78 120 60 144 50" fill="none" ${SW}/><g fill="#a3b18a" ${SW}><ellipse cx="60" cy="40" rx="22" ry="12" transform="rotate(-40 60 40)"/><ellipse cx="80" cy="76" rx="20" ry="11" transform="rotate(-60 80 76)"/><ellipse cx="146" cy="48" rx="22" ry="12" transform="rotate(30 146 48)"/><ellipse cx="124" cy="82" rx="20" ry="11" transform="rotate(55 124 82)"/></g>`,
-  butterfly: `<path d="M100 100 C70 40 22 46 34 92 C40 112 66 112 100 104 C66 116 44 142 62 164 C80 180 98 146 100 112 C102 146 120 180 138 164 C156 142 134 116 100 104 C134 112 160 112 166 92 C178 46 130 40 100 100Z" fill="#c9bde2" ${SW}/><path d="M100 70 L100 150 M100 70 C94 54 86 46 76 42 M100 70 C106 54 114 46 124 42" fill="none" ${SW}/>`,
-  heart: `<path d="M100 166 C40 124 26 92 38 66 C50 40 86 38 100 66 C114 38 150 40 162 66 C174 92 160 124 100 166Z" fill="#e9a99c" ${SW}/><text x="100" y="112" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="30" letter-spacing="-1" fill="#fffdf8">read</text>`,
-  mushroom: `<path d="M34 104 C34 54 166 54 166 104 C166 116 34 116 34 104Z" fill="#d8695f" ${SW}/><path d="M76 114 L70 166 C70 172 130 172 130 166 L124 114" fill="#f6ecd9" ${SW}/><g fill="#fffdf8"><circle cx="70" cy="82" r="9"/><circle cx="112" cy="70" r="11"/><circle cx="142" cy="94" r="7"/><circle cx="94" cy="98" r="6"/></g>`,
-  shh: `<path d="M30 60 C30 40 44 32 64 32 L140 32 C160 32 172 42 172 62 L172 112 C172 132 160 140 140 140 L80 140 L54 168 L58 140 C40 138 30 130 30 112Z" fill="#fffdf8" ${SW}/><text x="101" y="80" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="34" letter-spacing="-1.5" fill="${INK}">shh…</text><text x="101" y="118" text-anchor="middle" font-family="${HV}" font-style="italic" font-size="26" letter-spacing="-.5" fill="#7f8f68">reading</text>`,
-  coffee: `<path d="M52 72 L140 72 L132 164 C131 174 61 174 60 164Z" fill="#c9ae8f" ${SW}/><path d="M138 92 C170 92 170 136 134 138" fill="none" ${SW}/><path d="M80 58 C74 44 90 40 84 24 M112 58 C106 44 122 40 116 24" fill="none" ${SW}/><path d="M72 112 C90 100 104 124 122 112" fill="none" stroke="#fffdf8" stroke-width="5" stroke-linecap="round"/>`,
-  sparkle: `<path d="M100 20 C108 76 124 92 180 100 C124 108 108 124 100 180 C92 124 76 108 20 100 C76 92 92 76 100 20Z" fill="#fff2c2" ${SW}/>`,
-  strawberry: `<path d="M100 172 C48 140 36 88 60 64 C78 48 122 48 140 64 C164 88 152 140 100 172Z" fill="#e07a6f" ${SW}/><path d="M72 58 L86 40 L100 56 L114 40 L128 58 C116 70 84 70 72 58Z" fill="#a3b18a" ${SW}/><g fill="#fff3c4">${[[78,92],[104,86],[126,98],[90,118],[116,124],[100,148],[72,124]].map(([x,y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="6"/>`).join('')}</g>`,
+  cherries: `<path d="M80 108 C84 74 102 48 136 32" stroke="url(#stem)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M124 116 C124 86 128 58 136 32" stroke="url(#stem)" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+    `<path d="M136 32 C150 14 178 16 188 30 C170 44 150 44 136 32Z" fill="url(#leaf)"/><path d="M138 32 C154 28 170 28 186 30" stroke="#3f6324" stroke-width="1.5" fill="none"/>` +
+    `<circle cx="76" cy="132" r="36" fill="url(#cherry)"/><circle cx="128" cy="140" r="32" fill="url(#cherry)"/>` +
+    `<path d="M70 100 C76 98 84 99 88 102" stroke="#3a020a" stroke-width="3" fill="none" opacity=".6"/><path d="M122 110 C127 108 133 109 136 112" stroke="#3a020a" stroke-width="3" fill="none" opacity=".6"/>` +
+    `<ellipse cx="62" cy="116" rx="9" ry="5.5" transform="rotate(-35 62 116)" fill="#fff" opacity=".85"/><ellipse cx="116" cy="126" rx="8" ry="5" transform="rotate(-35 116 126)" fill="#fff" opacity=".8"/>` +
+    `<path d="M52 150 C60 162 76 168 92 164" stroke="#ff8fa0" stroke-width="3" fill="none" opacity=".4"/><path d="M110 160 C118 170 132 172 146 166" stroke="#ff8fa0" stroke-width="3" fill="none" opacity=".4"/>`,
+  star: chromeStar(100, 104, 86, 36) + `<path d="M64 60 L67 68 L75 71 L67 74 L64 82 L61 74 L53 71 L61 68Z" fill="#fff"/>`,
+  lips: `<path d="M24 100 C46 76 70 62 86 70 C92 73 96 78 100 80 C104 78 108 73 114 70 C130 62 154 76 176 100 C146 97 122 101 100 104 C78 101 54 97 24 100Z" fill="url(#lip)"/>` +
+    `<path d="M24 100 C56 104 78 110 100 110 C122 110 144 104 176 100 C156 136 128 152 100 152 C72 152 44 136 24 100Z" fill="url(#lip)"/>` +
+    `<path d="M26 100 C56 101 80 106 100 106 C120 106 144 101 174 100" stroke="#4d0614" stroke-width="3.5" fill="none" stroke-linecap="round"/>` +
+    `<g fill="none" stroke="#7a0b23" stroke-width="1.2" opacity=".5">${[60, 76, 92, 108, 124, 140].map(x => `<path d="M${x} 114 C${x + 2} 126 ${x + 1} 136 ${x - 2} 146"/>`).join('')}</g>` +
+    `<ellipse cx="84" cy="128" rx="20" ry="6" fill="#fff" opacity=".55"/><ellipse cx="122" cy="124" rx="9" ry="4" fill="#fff" opacity=".45"/><ellipse cx="70" cy="84" rx="12" ry="4" transform="rotate(-25 70 84)" fill="#fff" opacity=".35"/>`,
+  moon: `<g filter="url(#tex)"><circle cx="100" cy="100" r="78" fill="url(#moon)"/>` +
+    [[70, 76, 18], [120, 62, 10], [128, 112, 22], [82, 134, 12], [58, 112, 8], [104, 150, 8], [146, 84, 7]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#crater)"/>`).join('') +
+    `<circle cx="100" cy="100" r="78" fill="none" stroke="#6d5a35" stroke-opacity=".35" stroke-width="3"/></g>`,
+  gem: `<path d="M100 172 C44 132 22 100 30 70 C38 42 74 32 100 62 C126 32 162 42 170 70 C178 100 156 132 100 172Z" fill="url(#ruby)"/>` +
+    `<g clip-path="url(#heartClip)" stroke="#ffd0d6" stroke-opacity=".45" stroke-width="1">` +
+    `<path d="M100 62 L64 44 L34 72Z" fill="#fff" fill-opacity=".28"/><path d="M100 62 L136 44 L166 72Z" fill="#000" fill-opacity=".18"/>` +
+    `<path d="M100 62 L34 72 L60 122Z" fill="#fff" fill-opacity=".1"/><path d="M100 62 L166 72 L140 122Z" fill="#000" fill-opacity=".3"/>` +
+    `<path d="M100 62 L60 122 L100 172Z" fill="#000" fill-opacity=".12"/><path d="M100 62 L140 122 L100 172Z" fill="#000" fill-opacity=".38"/>` +
+    `<path d="M100 62 L80 96 L120 96Z" fill="#fff" fill-opacity=".2"/></g>` +
+    `<path d="M56 58 L60 66 L68 68 L60 70 L56 78 L52 70 L44 68 L52 66Z" fill="#fff"/>`,
+  bow: `<path d="M100 98 C70 56 26 52 24 86 C22 118 62 120 100 106Z" fill="url(#satin)"/><path d="M100 98 C130 56 174 52 176 86 C178 118 138 120 100 106Z" fill="url(#satin)"/>` +
+    `<path d="M96 106 C84 132 70 156 58 178 L80 172 L86 190 C96 160 102 134 104 108Z" fill="url(#satin)"/><path d="M104 106 C116 132 130 156 142 178 L120 172 L114 190 C104 160 98 134 96 108Z" fill="url(#satin)"/>` +
+    `<g fill="none" stroke="#b7546f" stroke-width="1.6" opacity=".55"><path d="M96 100 C76 80 52 72 36 80"/><path d="M104 100 C124 80 148 72 164 80"/><path d="M94 104 C72 104 52 104 38 98"/><path d="M106 104 C128 104 148 104 162 98"/></g>` +
+    `<rect x="88" y="90" width="24" height="24" rx="9" fill="#e98aa2"/><path d="M92 96 C98 92 104 92 108 96" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>`,
+  iloveread: `<g transform="rotate(-7 100 100)"><rect x="14" y="54" width="172" height="94" rx="4" fill="#fff"/>` +
+    `<text x="30" y="96" font-family="${HV}" font-weight="700" font-size="44" letter-spacing="-2" fill="#111">I</text>` +
+    `<path d="M70 94 C50 80 50 62 62 60 C68 59 72 63 74 67 C76 63 80 59 86 60 C98 62 98 80 78 94Z" transform="translate(-6 -6)" fill="#d71f2f"/>` +
+    `<text x="96" y="96" font-family="${HV}" font-weight="700" font-size="40" letter-spacing="-2.5" fill="#111">THE</text>` +
+    `<text x="28" y="138" font-family="${HV}" font-weight="700" font-size="42" letter-spacing="-2.5" fill="#111">PLOT</text>` +
+    `<text x="140" y="138" font-family="${HV}" font-weight="700" font-size="42" letter-spacing="-2" fill="#d71f2f">!</text></g>`,
+  chapter: `<g transform="rotate(-4 100 100)"><rect x="8" y="76" width="184" height="50" fill="url(#paper)" filter="url(#torn)"/>` +
+    `<text x="100" y="110" text-anchor="middle" font-family="${SERIF}" font-style="italic" font-size="32" fill="#151515">one more chapter.</text></g>`,
+  property: `<g transform="rotate(5 100 100)"><rect x="26" y="28" width="148" height="144" fill="#fbfaf6" stroke="#cfcac0"/>` +
+    `<text x="100" y="58" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="21" letter-spacing="-.5" fill="#111">PROPERTY OF</text>` +
+    `<text x="100" y="78" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="12.5" letter-spacing=".5" fill="#111">THE 20-MINUTE CLUB</text>` +
+    barcode(54, 90, 46) + `<text x="100" y="152" text-anchor="middle" font-family="${HV}" font-size="9" letter-spacing="1.2" fill="#333">SEC. 20 · NO SCROLLING</text>` +
+    `<text x="100" y="164" text-anchor="middle" font-family="${HV}" font-size="7" letter-spacing="1" fill="#555">RETURN TO SHELF AFTER READING</text></g>`,
+  polaroid: `<g transform="rotate(-6 100 100)"><rect x="36" y="20" width="128" height="162" fill="#fbfaf6"/><rect x="36" y="20" width="128" height="162" fill="url(#insertShade2)"/>` +
+    `<g clip-path="url(#paintClip)" transform="translate(-2 0)"><rect x="44" y="30" width="112" height="108" fill="url(#sky)"/>` +
+    `<g fill="none" stroke-width="3.2" stroke-linecap="round" opacity=".85"><path d="M46 62 C66 50 80 70 98 58 C116 46 126 66 150 54" stroke="#9cc0ee"/><path d="M50 78 C72 68 86 86 104 76 C122 66 132 84 156 72" stroke="#6f97d6"/><path d="M84 52 C92 44 104 48 100 58 C96 66 86 62 90 56" stroke="#f2e2a0"/></g>` +
+    `<circle cx="136" cy="44" r="10" fill="#f6d55c"/><circle cx="136" cy="44" r="16" fill="#f6d55c" opacity=".25"/>` +
+    [[60, 44], [112, 40], [72, 90], [148, 92], [124, 78]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.4" fill="#ffe680"/><circle cx="${x}" cy="${y}" r="7" fill="#ffe680" opacity=".25"/>`).join('') +
+    `<path d="M44 120 C70 108 96 114 120 106 C134 102 146 106 156 104 V138 H44Z" fill="#1a2a3c"/>` +
+    `<path d="M62 138 C58 116 62 96 70 74 C78 96 80 116 76 138Z" fill="#20361f"/>` +
+    `<g fill="#f3c454">${[[96, 124], [104, 122], [118, 120], [132, 122], [126, 128]].map(([x, y]) => `<rect x="${x}" y="${y}" width="3" height="3"/>`).join('')}</g></g>` +
+    `<text x="100" y="166" text-anchor="middle" font-family="Caveat" font-size="22" fill="#2f3e66">night shift reading ✦</text></g>`,
+  ticket: `<g transform="rotate(8 100 100)"><g mask="url(#ticketMask)"><rect x="6" y="60" width="188" height="80" rx="4" fill="url(#ticket)"/></g>` +
+    `<path d="M140 64 V136" stroke="#f6dcc0" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>` +
+    `<text x="76" y="96" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="24" letter-spacing="-.5" fill="#fbe9cf">ADMIT ONE</text>` +
+    `<text x="76" y="118" text-anchor="middle" font-family="${HV}" font-size="12" letter-spacing="2.5" fill="#fbe9cf">CHAPTER 12</text>` +
+    `<text x="166" y="104" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="13" fill="#fbe9cf" transform="rotate(-90 166 100)">Nº 0020</text>` +
+    `<rect x="16" y="68" width="116" height="64" rx="2" fill="none" stroke="#fbe9cf" stroke-opacity=".6"/></g>`,
+  matcha: `<path d="M126 18 L108 120" stroke="#2f4f2a" stroke-width="9" stroke-linecap="round"/>` +
+    `<path d="M56 44 L144 44 L134 176 C133 184 67 184 66 176Z" fill="url(#matcha)"/>` +
+    `<g fill="#fff" fill-opacity=".45" stroke="#fff" stroke-opacity=".8" stroke-width="1.5"><rect x="66" y="52" width="30" height="28" rx="6" transform="rotate(-10 81 66)"/><rect x="100" y="58" width="28" height="26" rx="6" transform="rotate(12 114 71)"/><rect x="80" y="82" width="26" height="24" rx="6" transform="rotate(4 93 94)"/></g>` +
+    `<path d="M56 44 L144 44 L134 176 C133 184 67 184 66 176Z" fill="url(#glassHi)"/>` +
+    `<path d="M56 44 L144 44 L134 176 C133 184 67 184 66 176Z" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="2.5"/><ellipse cx="100" cy="44" rx="44" ry="6" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>`,
+  butterfly: `<path d="M100 100 C80 44 30 32 28 70 C26 98 58 106 100 104Z" fill="url(#morpho)"/><path d="M100 100 C120 44 170 32 172 70 C174 98 142 106 100 104Z" fill="url(#morpho)"/>` +
+    `<path d="M100 106 C70 110 48 130 56 154 C64 172 90 152 100 116Z" fill="url(#morpho)"/><path d="M100 106 C130 110 152 130 144 154 C136 172 110 152 100 116Z" fill="url(#morpho)"/>` +
+    `<g fill="none" stroke="#0d1d3f" stroke-width="5" stroke-linejoin="round" opacity=".9"><path d="M100 100 C80 44 30 32 28 70 C26 98 58 106 100 104Z"/><path d="M100 100 C120 44 170 32 172 70 C174 98 142 106 100 104Z"/><path d="M100 106 C70 110 48 130 56 154 C64 172 90 152 100 116Z"/><path d="M100 106 C130 110 152 130 144 154 C136 172 110 152 100 116Z"/></g>` +
+    `<g fill="#fff">${[[34, 66], [38, 80], [166, 66], [162, 80], [60, 150], [140, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')}</g>` +
+    `<ellipse cx="100" cy="112" rx="5" ry="34" fill="#1b1410"/><path d="M98 80 C92 64 84 56 76 52 M102 80 C108 64 116 56 124 52" stroke="#1b1410" stroke-width="2" fill="none"/>`,
+  daisy: `<g>${Array.from({ length: 14 }, (_, i) => `<ellipse cx="100" cy="52" rx="12" ry="40" fill="url(#petal)" stroke="#c9c3b6" stroke-width="1" transform="rotate(${i * 360 / 14} 100 100)"/>`).join('')}</g>` +
+    `<circle cx="100" cy="100" r="24" fill="url(#daisyC)"/><g fill="#9b5f0a" opacity=".5">${Array.from({ length: 18 }, (_, i) => { const a = i * 2.4, r = 4 + i * 1; return `<circle cx="${(100 + r * Math.cos(a)).toFixed(1)}" cy="${(100 + r * Math.sin(a)).toFixed(1)}" r="1.6"/>`; }).join('')}</g>`,
 };
-const GOLD = `<circle cx="100" cy="100" r="80" fill="url(#gold)" ${SW}/><circle cx="100" cy="100" r="80" fill="url(#holo)"/><circle cx="100" cy="100" r="64" fill="none" stroke="#a5781f" stroke-width="2.5" stroke-dasharray="3 6" opacity=".7"/>` +
-  `<text x="100" y="102" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="50" letter-spacing="-3" fill="#3a2e12">−20%</text><text x="100" y="136" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="22" letter-spacing="3" fill="#3a2e12">OLA20</text>` +
-  `<path d="M150 30 L156 46 L172 50 L156 54 L150 70 L144 54 L128 50 L144 46Z" fill="#fffdf8" ${SW}/>`;
+const GOLD = `<circle cx="100" cy="100" r="80" fill="url(#goldR)"/><circle cx="100" cy="100" r="80" fill="url(#holo)"/>` +
+  `<circle cx="100" cy="100" r="80" fill="none" stroke="#8a6214" stroke-width="2"/><circle cx="100" cy="100" r="66" fill="none" stroke="#fff3c6" stroke-width="2" opacity=".8"/><circle cx="100" cy="100" r="62" fill="none" stroke="#9a6d18" stroke-width="2" stroke-dasharray="2 5" opacity=".7"/>` +
+  `<text x="101" y="103.5" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="50" letter-spacing="-3" fill="#fff6d0" opacity=".7">−20%</text>` +
+  `<text x="100" y="102" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="50" letter-spacing="-3" fill="#4a3308">−20%</text>` +
+  `<text x="100" y="134" text-anchor="middle" font-family="${HV}" font-weight="700" font-size="22" letter-spacing="3" fill="#4a3308">OLA20</text>` +
+  `<path d="M150 28 L156 46 L174 50 L156 54 L150 72 L144 54 L126 50 L144 46Z" fill="#fffdf2"/>`;
 
 const NAMES = Object.keys(S);
 let seed = 17; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
@@ -143,17 +260,17 @@ const tilt = {}; NAMES.forEach(n => tilt[n] = Math.round(rnd() * 24 - 12)); tilt
 
 // Three sticker lanes slide across the back of the kindle, alternating direction. Sticker j of lane k
 // sits exactly on its slot at frame A + j*T (T = gap / speed: 21, 16, 18 frames). Each slot is the
-// outline of one sticker (golden OLA20, heart, star). Matching stickers land in their outlines at:
-//   golden: 87, 150, 234 · heart: 86, 150, 198, 230 · star: 96, 150, 186, 222
+// outline of one sticker (golden OLA20, cherries, chrome star). Matching stickers land in their outlines at:
+//   golden: 87, 150, 234 · cherries: 86, 150, 198, 230 · star: 96, 150, 186, 222
 // so all three fit at once only at frame 150 (5.0 s); frames 86-87 are a near miss.
 const FPS = 30, TOTAL = 300, A = 150;
 // each slot is the outline of one sticker; only that sticker "fits" (and glows) when it lands there
 const LANES = [
   { slot: 0, cx: 450, cy: 216, size: 240, dir:  1, gap: 420, v: 20, target: 'GOLD',  at: [-3, 0, 4] },
-  { slot: 1, cx: 225, cy: 465, size: 210, dir: -1, gap: 384, v: 24, target: 'heart', at: [-4, 0, 3, 5] },
+  { slot: 1, cx: 225, cy: 465, size: 210, dir: -1, gap: 384, v: 24, target: 'cherries', at: [-4, 0, 3, 5] },
   { slot: 2, cx: 458, cy: 640, size: 180, dir:  1, gap: 360, v: 20, target: 'star',  at: [-3, 0, 2, 4] },
 ];
-const FILL = order.map(o => o.filter(n => n !== 'heart' && n !== 'star'));
+const FILL = order.map(o => o.filter(n => n !== 'cherries' && n !== 'star'));
 const XMIN = -430, XMAX = 1070;            // case coords that are on screen
 const SPAWN = [6, 200];                    // stickers enter the screen between these frames
 const READY_END = 40, AGAIN = 278;
