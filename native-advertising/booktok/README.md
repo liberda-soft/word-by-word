@@ -25,7 +25,7 @@ butter `#f3efb9` (headlines) · vanilla `#fbf8d8` (small text, labels) · lamp a
 
 ## The carousel
 
-1. **Cover:** "5 ways to read more / instead of scrolling at 1 am", "simple ones, i promise (+ one ad at the end) ♡"
+1. **Cover:** "5 ways to read more / instead of scrolling at 1 am", "simple ones, i promise ♡"
 2. **Tip 1, read before you scroll:** the first 10 minutes in bed are for pages, not the feed. the feed can wait. the plot can't.
 3. **Tip 2, your phone sleeps in another room:** charge it in the kitchen. no phone in bed = no "just one more video".
 4. **Tip 3, read on something that can't ping you:** a paper book, a library book, an e-reader with no apps. no notifications = no rabbit hole.
