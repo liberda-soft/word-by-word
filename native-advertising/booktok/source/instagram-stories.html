@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>@ola.reads.slow × Kindle – Instagram stories + lock-screen freebie ("5 ways to read more instead of scrolling")</title>
+<link rel="stylesheet" href="../../source/fonts.css">
+<style>
+  /* Same look as the carousel: warm night photo, butter-yellow bold grotesk, light italic notes.
+     Stories are 1080 × 1920; the top ~250 px and bottom ~340 px stay free for Instagram's own interface. */
+  :root { --cream: #f3efb9; --cream2: #fbf8d8; --cocoa: #3a2414; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #222; }
+  .st { position: relative; width: 1080px; height: 1920px; overflow: hidden; margin: 0 0 40px; color: var(--cream);
+        font-family: 'Inter Display', Inter, Arial, sans-serif; background: #3a2414 center/cover no-repeat; }
+  .st.shade::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,16,6,.2), rgba(30,16,6,.42)); }
+  .h { position: absolute; font-weight: 700; letter-spacing: -.045em; line-height: .88; margin: 0; text-shadow: 0 2px 18px rgba(60,30,5,.25); }
+  .it { position: absolute; font-family: Inter, Arial, sans-serif; font-style: italic; font-weight: 300; font-size: 34px; line-height: 1.25; letter-spacing: -.01em; color: var(--cream2); }
+  .ad { position: absolute; top: 270px; right: 84px; text-align: right; padding-right: 30px; color: var(--cream2); font-family: Inter, Arial, sans-serif; letter-spacing: -.01em; }
+  .ad b { display: block; font-weight: 700; font-size: 29px; line-height: 1.05; }
+  .ad span { font-size: 22px; font-weight: 400; }
+  .ad::after { content: ""; position: absolute; right: 0; top: 4px; width: 9px; height: 52px; background: var(--cream2); border-radius: 2px; }
+
+  /* Instagram-style stickers (drawn, not the real assets) */
+  .stk { position: absolute; background: #fff; color: #111; border-radius: 30px; box-shadow: 0 18px 40px -12px rgba(0,0,0,.45); font-family: Inter, Arial, sans-serif; }
+  .poll { padding: 34px 34px 30px; }
+  .poll .q { font-weight: 700; font-size: 38px; letter-spacing: -.02em; text-align: center; margin-bottom: 24px; }
+  .poll .o { background: #efefef; border-radius: 18px; padding: 22px 28px; font-weight: 600; font-size: 34px; margin-top: 14px; }
+  .qst { overflow: hidden; }
+  .qst .top { background: linear-gradient(135deg, #d29a5c, #8a4a24); color: #fff; padding: 52px 36px 30px; text-align: center; font-weight: 700; font-size: 38px; letter-spacing: -.02em; position: relative; }
+  .qst .top i { position: absolute; left: 50%; top: -0px; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; border: 5px solid #fff; background: url(img/avatar.jpg) center/cover; }
+  .qst .f { margin: 24px 30px 30px; background: #efefef; border-radius: 16px; padding: 22px; text-align: center; color: #8e8e8e; font-size: 30px; }
+  .link { padding: 20px 34px; border-radius: 18px; font-weight: 700; font-size: 36px; letter-spacing: .02em; color: #2a6ef0; display: flex; align-items: center; gap: 14px; }
+  .cd { overflow: hidden; text-align: center; }
+  .cd .t { background: linear-gradient(135deg, #f3efb9, #e7cf8f); color: var(--cocoa); padding: 22px; font-weight: 700; font-size: 34px; letter-spacing: -.01em; }
+  .cd .d { display: flex; justify-content: center; gap: 18px; padding: 22px 30px 8px; font: 700 64px/1 'JetBrains Mono', monospace; color: var(--cocoa); }
+  .cd .d span { background: #f4efe4; border-radius: 12px; padding: 10px 14px; }
+  .cd .l { display: flex; justify-content: center; gap: 70px; padding: 6px 0 22px; font-size: 22px; color: #8e8e8e; }
+  .cd .rm { border-top: 1px solid #eee; padding: 18px; font-weight: 600; font-size: 28px; color: #2a6ef0; }
+
+  /* reshared post card */
+  .post { position: absolute; background: #fff; border-radius: 26px; padding: 0 0 0; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); }
+  .post .hd { display: flex; align-items: center; gap: 14px; padding: 18px 22px; font: 700 28px Inter, Arial, sans-serif; color: #111; }
+  .post .hd i { width: 50px; height: 50px; border-radius: 50%; background: url(img/avatar.jpg) center/cover; }
+  .post img { display: block; width: 100%; }
+
+  /* code ticket, as on slide 4 */
+  .ticket { position: absolute; left: 102px; right: 102px; height: 390px; border-radius: 30px; background: var(--cream); color: var(--cocoa); padding: 44px 52px; box-shadow: 0 30px 60px -24px rgba(0,0,0,.55); }
+  .ticket .pct { font-weight: 700; font-size: 150px; line-height: .8; letter-spacing: -.06em; }
+  .ticket .what { position: absolute; left: 488px; top: 52px; font-weight: 700; font-size: 46px; line-height: .95; letter-spacing: -.04em; }
+  .ticket .terms { position: absolute; left: 488px; top: 160px; font: 400 23px/1.3 Inter, Arial, sans-serif; color: #5a4530; }
+  .ticket .cut { position: absolute; left: 0; right: 0; top: 262px; border-top: 3px dashed rgba(58,36,20,.35); }
+  .ticket .code { position: absolute; left: 52px; bottom: 34px; font: 700 64px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; }
+  .ticket .bio { position: absolute; right: 52px; bottom: 44px; font: 500 26px Inter, Arial, sans-serif; }
+
+  /* lock screen freebie: 1080 × 2340 (19.5:9 phone) */
+  .lock { position: relative; width: 1080px; height: 2340px; overflow: hidden; margin: 0 0 40px; color: var(--cream); font-family: 'Inter Display', Inter, Arial, sans-serif; background: url(img/bg-blur.jpg) center/cover; }
+  .lock::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,4,.35), rgba(20,10,4,.55)); }
+  .lock ol { position: absolute; left: 120px; right: 120px; top: 1420px; margin: 0; padding: 0; list-style: none; font: 400 36px/1.55 Inter, Arial, sans-serif; color: var(--cream2); }
+  .lock ol b { font-family: 'Inter Display', Inter; font-weight: 700; display: inline-block; width: 56px; color: var(--cream); }
+</style>
+</head>
+<body>
+
+<!-- STORY 1 · the post, reshared + poll (posted the same evening as the carousel) -->
+<section class="st shade" id="st1" style="background-image:url(img/bg-blur.jpg)">
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <div class="it" style="left:110px; top:300px">new post ♡ tap to read</div>
+  <div class="post" style="left:230px; top:380px; width:610px; transform:rotate(-2.5deg)">
+    <div class="hd"><i></i>ola.reads.slow</div>
+    <img src="../carousel/slide-1.png" alt="">
+  </div>
+  <div class="stk poll" style="left:200px; top:1330px; width:680px; transform:rotate(1.5deg)">
+    <div class="q">be honest: last night you…</div>
+    <div class="o">📖&nbsp; read</div>
+    <div class="o">📱&nbsp; scrolled</div>
+  </div>
+</section>
+
+<!-- STORY 2 · tip 3 = the Kindle tip (labelled) + question sticker -->
+<section class="st" id="st2" style="background-image:url(img/cover-clean.jpg); background-position: 18% 50%">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,16,6,.45) 0%,rgba(30,16,6,0) 34%,rgba(30,16,6,0) 52%,rgba(30,16,6,.7) 78%)"></div>
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <h2 class="h" style="left:100px; top:290px; font-size:78px">tip 3.<br>read on<br>something that<br>can’t ping you</h2>
+  <div class="it" style="left:100px; top:1120px; width:860px">my Kindle: no apps, no notifications, warm light for 1 am. my screen time finally went down. <span style="opacity:.8">(yes, this is the ad part ♡)</span></div>
+  <div class="stk qst" style="left:190px; top:1340px; width:700px">
+    <div class="top"><i></i>what’s your 1 am book? 📚</div>
+    <div class="f">Type something…</div>
+  </div>
+</section>
+
+<!-- STORY 3 · code + link sticker + countdown -->
+<section class="st shade" id="st3" style="background-image:url(img/bg-blur.jpg)">
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <h2 class="h" style="left:102px; top:380px; font-size:96px">your turn ♡</h2>
+  <div class="it" style="left:102px; top:490px; width:860px">if tip 3 is the one you need:</div>
+  <div class="ticket" style="top:580px">
+    <div class="pct">−20%</div>
+    <div class="what">on Kindle<br>Paperwhite</div>
+    <div class="terms">with my code on amazon.pl<br>until 31.01.2027</div>
+    <div class="cut"></div>
+    <div class="code">OLA20</div>
+    <div class="bio">tap the link ↓</div>
+  </div>
+  <div class="stk link" style="left:50%; top:1030px; transform:translateX(-50%) rotate(-2deg)"><svg width="40" height="40" viewBox="0 0 24 24"><path fill="none" stroke="#2a6ef0" stroke-width="2.6" stroke-linecap="round" d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>AMAZON.PL</div>
+  <div class="stk cd" style="left:240px; top:1190px; width:600px; transform:rotate(1.5deg)">
+    <div class="t">code OLA20 ends</div>
+    <div class="d"><span>24</span><span>06</span><span>41</span></div>
+    <div class="l"><span>days</span><span>hours</span><span>mins</span></div>
+    <div class="rm">🔔 Remind me</div>
+  </div>
+  <div class="it" style="left:102px; top:1560px; font-size:27px; width:876px">Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too ♡</div>
+</section>
+
+<!-- FREEBIE · lock screen sent by DM to everyone who comments READ (no brand, no code) -->
+<section class="lock" id="lock">
+  <h2 class="h" style="left:120px; top:930px; font-size:170px; line-height:.84">read first ♡</h2>
+  <div class="it" style="left:126px; top:1250px; font-size:54px">scroll later.</div>
+  <ol>
+    <li><b>1.</b>read before you scroll</li>
+    <li><b>2.</b>your phone sleeps in another room</li>
+    <li><b>3.</b>read on something that can’t ping you</li>
+    <li><b>4.</b>5 minutes still counts</li>
+    <li><b>5.</b>make it social</li>
+  </ol>
+  <div class="it" style="left:126px; top:1830px; font-size:28px; opacity:.75">@ola.reads.slow</div>
+</section>
+</body>
+</html>

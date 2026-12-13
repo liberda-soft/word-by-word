@@ -5,10 +5,18 @@ The same pin, format, photo, colours and typography as the original "I bought a 
 | File | What it is |
 |---|---|
 | `sample-material.pdf` | **2-page sample-material sheet** in the same layout as the main campaign: 3 phone mock-ups (TikTok feed, comments, Pinterest pin) with headline, caption, call to action and disclosure cards; then the 4 slides, the colour palette with hex codes, type, visual concept and insight |
+| `sample-material-instagram.pdf` | **Instagram version** (2 pages, same layout): feed carousel, story and comments mock-ups with hook, caption, call to action and disclosure; then the 3 story frames, the lock-screen freebie, metrics and palette |
+| `instagram/post-1…4.png` | The 4 slides at Instagram's 3:4 size (1080 × 1440) |
+| `instagram/story-1…3.png`, `instagram/lock-screen-freebie.png` | Stories (1080 × 1920): post + poll, Kindle tip + question sticker, code + link sticker + countdown; the lock screen (1080 × 2340) sent by DM to everyone who comments READ |
+| `mockups/instagram-*.png` | Instagram phone mock-ups (source: `source/instagram-mockups.html`, `source/instagram-stories.html`) |
 | `mockups/tiktok-feed.png`, `tiktok-comments.png`, `pinterest-pin-page.png` | The phone mock-ups used on the sheet (source: `source/app-mockups.html`) |
 | `carousel/slide-1…4.png` | The 4-slide carousel (1080 × 1452, the pin's original 3:4 format) |
 | `mockups/pinterest-pin.png` | The pin in the Pinterest app (dark mode), as in the reference screenshot |
 | `source/carousel.html`, `source/pin-mockup.html`, `source/sample-material.html` | Editable sources. `img/cover-clean.jpg` is the original photo with the old text and the Pinterest buttons removed |
+
+## Instagram version
+
+Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the Kindle tip + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 31.01.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
 
 ## Palette ("1 am lamp light", sampled from the creator's photo)
 

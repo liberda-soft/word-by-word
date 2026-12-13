@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram mock-ups – feed post, story, comments (BookTok “5 ways to read more”)</title>
+<link rel="stylesheet" href="../../source/fonts.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f7f1e8; font-family: Inter, -apple-system, "Helvetica Neue", Arial, sans-serif; padding: 30px; display: flex; gap: 40px; align-items: flex-start; }
+  .device { width: 414px; height: 868px; background: #0d0d0d; border-radius: 62px; padding: 12px; box-shadow: 0 30px 60px rgba(60,40,30,.28), inset 0 0 0 2px #2a2a2a; flex: none; }
+  .scr { position: relative; width: 390px; height: 844px; border-radius: 50px; overflow: hidden; background: #fff; color: #000; }
+  .island { position: absolute; z-index: 30; top: 11px; left: 50%; transform: translateX(-50%); width: 122px; height: 35px; background: #000; border-radius: 20px; }
+  .status { position: absolute; z-index: 25; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 36px; font-weight: 600; font-size: 16px; }
+  .status .r { display: flex; gap: 6px; align-items: center; }
+  .home-ind { position: absolute; z-index: 30; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: #000; }
+  .home-ind.w { background: #fff; }
+  .av { border-radius: 50%; background: url(img/avatar.jpg) center/cover, #d9c7ad; flex: none; }
+  .ring { padding: 2px; border-radius: 50%; background: conic-gradient(#f9ce34, #ee2a7b, #6228d7, #f9ce34); }
+  .ring .av { border: 2px solid #fff; }
+
+  /* feed */
+  .ph { position: absolute; top: 54px; left: 0; right: 0; height: 50px; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+  .ph .n { font-weight: 600; font-size: 13.5px; line-height: 1.2; }
+  .ph .n small { display: block; font-weight: 400; font-size: 11.5px; color: #262626; }
+  .ph .dots3 { margin-left: auto; font-weight: 800; letter-spacing: 1px; }
+  .media { position: absolute; top: 104px; left: 0; width: 390px; height: 520px; background: #000; }
+  .media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .media .cnt { position: absolute; right: 12px; top: 12px; background: rgba(18,18,18,.7); color: #fff; font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 12px; }
+  .acts { position: absolute; top: 624px; left: 0; right: 0; height: 44px; display: flex; align-items: center; padding: 0 12px; gap: 15px; }
+  .acts svg { width: 25px; height: 25px; }
+  .acts .pg { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 4px; }
+  .acts .pg i { width: 6px; height: 6px; border-radius: 50%; background: #c7c7c7; }
+  .acts .pg i.on { background: #0095f6; }
+  .acts .sv { margin-left: auto; }
+  .txt { position: absolute; top: 668px; left: 12px; right: 12px; font-size: 13.5px; line-height: 1.38; }
+  .txt .m { color: #737373; }
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: 80px; border-top: 1px solid #efefef; background: #fff; display: flex; justify-content: space-around; padding-top: 12px; }
+  .nav svg { width: 26px; height: 26px; }
+
+  /* story viewer */
+  .story { background: #000; color: #fff; }
+  .story .frame { position: absolute; top: 54px; left: 0; width: 390px; height: 693px; border-radius: 10px; overflow: hidden; }
+  .story .frame img { width: 100%; height: 100%; display: block; }
+  .story .bars { position: absolute; z-index: 3; top: 62px; left: 8px; right: 8px; display: flex; gap: 4px; }
+  .story .bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.4); }
+  .story .bars i.on { background: #fff; }
+  .story .sh { position: absolute; z-index: 3; top: 72px; left: 12px; right: 12px; display: flex; align-items: center; gap: 9px; font-size: 13.5px; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .story .sh small { display: block; font-size: 11.5px; opacity: .92; }
+  .story .sh .x { margin-left: auto; font-size: 22px; font-weight: 300; }
+  .story .reply { position: absolute; top: 760px; left: 12px; right: 12px; display: flex; align-items: center; gap: 16px; }
+  .story .reply .f { flex: 1; border: 1px solid rgba(255,255,255,.55); border-radius: 22px; padding: 11px 16px; font-size: 14px; }
+
+  /* comments */
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 2; }
+  .sheet { position: absolute; z-index: 5; left: 0; right: 0; bottom: 0; height: 640px; background: #fff; border-radius: 14px 14px 0 0; }
+  .sheet .grab { width: 38px; height: 4px; border-radius: 2px; background: #d9d9d9; margin: 8px auto 0; }
+  .sheet .hd { text-align: center; font-weight: 700; font-size: 15px; padding: 12px 0 10px; border-bottom: 1px solid #f0f0f0; }
+  .cm { display: grid; grid-template-columns: 34px 1fr 22px; gap: 11px; padding: 10px 14px; font-size: 13.5px; line-height: 1.38; }
+  .cm .u { font-weight: 600; font-size: 12.5px; }
+  .cm .u span { font-weight: 400; color: #737373; margin-left: 5px; }
+  .cm .pin { color: #737373; font-size: 11.5px; }
+  .cm .meta { color: #737373; font-size: 12px; margin-top: 3px; font-weight: 600; }
+  .cm .lk { color: #737373; font-size: 11px; text-align: center; padding-top: 6px; line-height: 1.2; }
+  .cm.reply { padding-left: 59px; grid-template-columns: 26px 1fr 22px; }
+  .code { font-weight: 700; background: #f2f2f2; padding: 0 4px; border-radius: 3px; }
+  .emo { position: absolute; left: 0; right: 0; bottom: 84px; display: flex; justify-content: space-around; padding: 8px 18px; border-top: 1px solid #f0f0f0; font-size: 22px; }
+  .inputbar { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; background: #fff; }
+  .inputbar .f { flex: 1; border: 1px solid #dbdbdb; color: #737373; border-radius: 22px; padding: 10px 14px; font-size: 13.5px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="sig" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></symbol>
+  <symbol id="wifi" viewBox="0 0 16 12"><path d="M8 12l2.4-2.9a3.6 3.6 0 0 0-4.8 0zM8 3.2c2.6 0 5 1 6.8 2.7l1.2-1.4A11.4 11.4 0 0 0 8 1.3 11.4 11.4 0 0 0 0 4.5l1.2 1.4A9.6 9.6 0 0 1 8 3.2zm0 3.5c1.6 0 3 .6 4.1 1.6l1.2-1.4A8 8 0 0 0 8 4.8a8 8 0 0 0-5.3 2.1l1.2 1.4A6.1 6.1 0 0 1 8 6.7z"/></symbol>
+  <symbol id="bat" viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="1.6"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".4"/></symbol>
+  <symbol id="hrt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M12 20s-7-4.3-8.9-8.6C1.9 8.5 3.8 5 7 5c2 0 3.4 1.1 5 2.8C13.6 6.1 15 5 17 5c3.2 0 5.1 3.5 3.9 6.4C19 15.7 12 20 12 20z"/></symbol>
+  <symbol id="bub" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M20.7 16.6A9 9 0 1 0 17 20.3L21.5 21.5z"/></symbol>
+  <symbol id="snd" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M22 3 9.2 10.1M22 3l-7 18-5.8-10.9L2 6.5z"/></symbol>
+  <symbol id="sav" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M19 21l-7-5-7 5V3h14z"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.8 2.5 10.3V21h7v-6.2h5V21h7V10.3z"/></symbol>
+  <symbol id="srch" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10.5 18a7.5 7.5 0 1 0 0-15 7.5 7.5 0 0 0 0 15zM16 16l5 5"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="reel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5"/><path fill="currentColor" d="M10 12v6l5-3z"/></symbol>
+</defs></svg>
+
+<!-- 1 · feed post (carousel, 3:4) -->
+<div class="device" id="i1"><div class="scr">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span class="r"><svg viewBox="0 0 18 12" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" width="27"><use href="#bat"/></svg></span></div>
+  <div class="ph"><div class="ring"><div class="av" style="width:32px;height:32px"></div></div><div class="n">ola.reads.slow<small>Paid partnership with <b>amazon</b></small></div><span class="dots3">···</span></div>
+  <div class="media"><img src="../instagram/post-1.png" alt=""><span class="cnt">1/4</span></div>
+  <div class="acts"><svg><use href="#hrt"/></svg><svg><use href="#bub"/></svg><svg><use href="#snd"/></svg><div class="pg"><i class="on"></i><i></i><i></i><i></i></div><svg class="sv"><use href="#sav"/></svg></div>
+  <div class="txt">
+    <b>8,941 likes</b><br>
+    <b>ola.reads.slow</b> reklama / #ad · 5 simple ways i read more and scroll less ♡ comment <b>READ</b> and i’ll DM you the lock screen <span class="m">… more</span><br>
+    <span class="m">View all 1,206 comments</span>
+  </div>
+  <div class="nav"><svg><use href="#home"/></svg><svg><use href="#srch"/></svg><svg><use href="#add"/></svg><svg><use href="#reel"/></svg><span class="av" style="width:27px;height:27px;display:block"></span></div>
+  <div class="home-ind"></div>
+</div></div>
+
+<!-- 2 · story (link sticker + countdown) -->
+<div class="device" id="i2"><div class="scr story">
+  <div class="island"></div>
+  <div class="status" style="color:#fff"><span>9:42</span><span class="r"><svg viewBox="0 0 18 12" fill="#fff" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" fill="#fff" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" fill="#fff" color="#fff" width="27"><use href="#bat"/></svg></span></div>
+  <div class="frame"><img src="../instagram/story-3.png" alt=""></div>
+  <div class="bars"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+  <div class="sh"><div class="av" style="width:32px;height:32px"></div><div><b>ola.reads.slow</b> <span style="opacity:.8">2h</span><small>Paid partnership with amazon</small></div><span class="x">✕</span></div>
+  <div class="reply"><div class="f">Send message</div><svg width="26" height="26" color="#fff"><use href="#hrt"/></svg><svg width="26" height="26" color="#fff"><use href="#snd"/></svg></div>
+  <div class="home-ind w"></div>
+</div></div>
+
+<!-- 3 · comments -->
+<div class="device" id="i3"><div class="scr">
+  <div class="island"></div>
+  <div class="status" style="color:#fff;z-index:26"><span>9:43</span><span class="r"><svg viewBox="0 0 18 12" fill="#fff" width="18"><use href="#sig"/></svg><svg viewBox="0 0 16 12" fill="#fff" width="16"><use href="#wifi"/></svg><svg viewBox="0 0 27 12" fill="#fff" color="#fff" width="27"><use href="#bat"/></svg></span></div>
+  <div class="media" style="top:0;height:520px"><img src="../instagram/post-4.png" alt=""></div>
+  <div class="dim"></div>
+  <div class="sheet">
+    <div class="grab"></div>
+    <div class="hd">Comments</div>
+    <div class="cm"><div class="av" style="width:34px;height:34px"></div><div>
+      <div class="pin">📌 Pinned</div>
+      <div class="u">ola.reads.slow <span>2d · Author</span></div>
+      code <span class="code">OLA20</span> = −20% on kindle paperwhite until 31.01.2027, link in bio + in my story 🤍 (reklama: paid partnership with amazon, i earn a small commission on the code)
+      <div class="meta">1,312 likes · Reply</div></div><div class="lk">♡</div></div>
+    <div class="cm"><div class="av" style="width:34px;height:34px;background:#c9b59c"></div><div>
+      <div class="u">maja.czyta <span>1d</span></div>READ 🙋‍♀️ my screen time is a crime
+      <div class="meta">402 likes · Reply</div></div><div class="lk">♡</div></div>
+    <div class="cm reply"><div class="av" style="width:26px;height:26px"></div><div>
+      <div class="u">ola.reads.slow <span>1d · Author</span></div>sent! it’s in your DMs ♡ tip 2 first
+      <div class="meta">58 likes · Reply</div></div><div class="lk">♡</div></div>
+    <div class="cm"><div class="av" style="width:34px;height:34px;background:#a3b18a"></div><div>
+      <div class="u">kuba.k <span>1d</span></div>is this an ad?
+      <div class="meta">17 likes · Reply</div></div><div class="lk">♡</div></div>
+    <div class="cm reply"><div class="av" style="width:26px;height:26px"></div><div>
+      <div class="u">ola.reads.slow <span>1d · Author</span></div>yes, paid partnership with amazon, labelled on the post 🤍
+      <div class="meta">91 likes · Reply</div></div><div class="lk">♡</div></div>
+    <div class="emo"><span>❤️</span><span>🙌</span><span>🔥</span><span>👏</span><span>😢</span><span>😍</span><span>😮</span><span>😂</span></div>
+    <div class="inputbar"><div class="av" style="width:32px;height:32px;background:#e6c6bb"></div><div class="f">Add a comment for ola.reads.slow…</div></div>
+  </div>
+  <div class="home-ind"></div>
+</div></div>
+
+</body>
+</html>

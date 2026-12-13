@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample material – Instagram version of “5 ways to read more instead of scrolling” (Kindle native ad)</title>
+<link rel="stylesheet" href="../../source/fonts.css">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  * { box-sizing: border-box; }
+  :root { --oat:#efe6d8; --cream:#f7f1e8; --latte:#c9ae8f; --mocha:#5e4a3c; --ink:#2b2520; --matcha:#a3b18a; --muted:#8a7a6b; }
+  body { margin: 0; font-family: Inter, Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 297mm; height: 210mm; padding: 11mm 13mm; position: relative; overflow: hidden; background: var(--cream); break-after: page; }
+  .page:last-child { break-after: auto; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 3mm; margin-bottom: 6mm; border-bottom: 1px solid rgba(43,37,32,.2); }
+  .top h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 27pt; line-height: 1; margin: 0; letter-spacing: -.5px; }
+  .top h1 i { color: var(--mocha); }
+  .top .r { font-size: 7.6pt; color: var(--muted); text-align: right; line-height: 1.45; }
+  .eyebrow { font-size: 7pt; font-weight: 600; letter-spacing: 2.2px; color: var(--muted); text-transform: lowercase; margin-bottom: 1.6mm; }
+
+  .layout { display: grid; grid-template-columns: 166mm 1fr; gap: 8mm; align-items: start; }
+  .phones { display: grid; grid-template-columns: repeat(3, 52mm); justify-content: space-between; }
+  .phones figure { margin: 0; }
+  .phones img { width: 52mm; display: block; filter: drop-shadow(0 4px 9px rgba(60,40,30,.22)); }
+  .phones figcaption { font-size: 7pt; line-height: 1.4; color: #4a4038; margin-top: 2.6mm; }
+  .phones figcaption b { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: 10pt; color: var(--mocha); display: block; }
+
+  /* right column */
+  .card { background: #fff; border-radius: 4mm; padding: 3.2mm 4.4mm; margin-bottom: 3mm; font-size: 7.7pt; line-height: 1.42; }
+  .hl { font-family: 'Instrument Serif', Georgia, serif; font-size: 17pt; line-height: 1.05; margin: 0; letter-spacing: -.3px; }
+  .hl i { color: var(--mocha); }
+  .cap { white-space: pre-line; font-size: 7.5pt; }
+  .row { display: grid; grid-template-columns: 5mm 1fr; gap: 1.5mm; margin-bottom: 1.2mm; }
+  .k { font-family: 'Instrument Serif', serif; font-style: italic; color: var(--latte); font-size: 11pt; line-height: 1; }
+
+  /* page 2 */
+  .p2 { display: grid; grid-template-columns: 166mm 1fr; gap: 10mm; }
+  .strip { display: grid; grid-template-columns: repeat(5, 30mm); justify-content: space-between; gap: 5mm 0; align-items: start; }
+  
+  .strip img { width: 100%; display: block; border-radius: 2mm; box-shadow: 0 3px 10px rgba(60,40,30,.16); }
+  .strip figure { margin: 0; }
+  .strip figcaption { font-size: 6.6pt; line-height: 1.38; margin-top: 2mm; color: #4a4038; }
+  .strip figcaption b { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: 10pt; color: var(--mocha); display: block; }
+  .moods { display: flex; flex-direction: column; gap: 6mm; font-size: 8.4pt; line-height: 1.5; background: #fff; border-radius: 4mm; padding: 6mm; }
+  .sw { display: flex; gap: 1.6mm; margin-top: 1.5mm; }
+  .sw i { width: 9mm; height: 9mm; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,.06); }
+
+  /* page 3 */
+  .tl { margin-top: 5mm; background:#fff; border-radius: 3mm; padding: 3.4mm 4.4mm 3mm; }
+  .tl .bar { position: relative; height: 5mm; border-radius: 2.5mm; background: repeating-linear-gradient(90deg, #e9dfcf 0 1.6mm, #f4ede2 1.6mm 3.2mm); margin: 1.6mm 0 1.4mm; }
+  .tl .g { position: absolute; top: -1mm; width: 2mm; height: 7mm; border-radius: 1mm; background: linear-gradient(#f3d98a,#c9a24a); box-shadow: 0 0 0 1.2px #fff, 0 1px 4px rgba(150,110,30,.5); }
+  .tl .lab { position: relative; height: 3mm; font-size: 6.6pt; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .tl p { margin: 1.6mm 0 0; font-size: 7.2pt; line-height: 1.4; color:#4a4038; }
+  .tl .lab span { position: absolute; top: 0; white-space: nowrap; }
+
+  /* booktok page 2 */
+  .strip4 { display: grid; grid-template-columns: repeat(4, 38mm); justify-content: space-between; align-items: start; }
+  .strip4 figure { margin: 0; }
+  .strip4 img { width: 100%; display: block; border-radius: 2mm; box-shadow: 0 3px 10px rgba(60,40,30,.18); }
+  .strip4 figcaption { font-size: 6.8pt; line-height: 1.4; margin-top: 2mm; color: #4a4038; }
+  .strip4 figcaption b { font-family: 'Instrument Serif', serif; font-weight: 400; font-style: italic; font-size: 10pt; color: var(--mocha); display: block; }
+  .pal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2.4mm; margin-top: 2mm; }
+  .pal div { font-size: 6.6pt; line-height: 1.3; color: #4a4038; }
+  .pal i { display: block; height: 13mm; border-radius: 2.4mm; margin-bottom: 1.4mm; border: 1px solid rgba(0,0,0,.07); }
+  .pal b { display: block; font-weight: 600; color: var(--ink); }
+  .pal code { font-family: 'JetBrains Mono', monospace; font-size: 6.4pt; color: var(--muted); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .pinbox { display: grid; grid-template-columns: 44mm 1fr; gap: 4mm; align-items: start; }
+  .pinbox img { width: 44mm; display: block; border-radius: 3mm; box-shadow: 0 3px 10px rgba(60,40,30,.2); }
+
+  .strip4 img.tall { border-radius: 3mm; }
+  .mini { display: flex; gap: 1.4mm; margin-top: 1.6mm; }
+  .mini i { width: 7mm; height: 7mm; border-radius: 50%; display: block; border: 1px solid rgba(0,0,0,.08); }
+  .met { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2mm 4mm; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <div class="top">
+    <h1 style="font-size:22pt">sample material · instagram: <i>5 ways to read more</i></h1>
+    <div class="r" style="max-width:96mm">Project 1 · native advertising · the same BookTok creator collab, adapted for Instagram: carousel post + 3 stories + DM freebie<br>Student concept, not affiliated with Amazon · creator @ola.reads.slow is fictional</div>
+  </div>
+  <div class="layout">
+    <div class="phones">
+      <figure><img src="../mockups/instagram-feed.png" alt=""><figcaption><b>1 · feed carousel</b>The same 4 slides at Instagram’s 3:4 portrait size (1080 × 1440). Branded content label “Paid partnership with amazon” under the handle, “reklama / #ad” first in the caption. Amazon boosts it as a partnership ad.</figcaption></figure>
+      <figure><img src="../mockups/instagram-story.png" alt=""><figcaption><b>2 · stories (3 frames)</b>Same evening: the reshared post + a poll, the Kindle tip + a question sticker, then the code with a link sticker and a countdown. The story label repeats “Paid partnership”.</figcaption></figure>
+      <figure><img src="../mockups/instagram-comments.png" alt=""><figcaption><b>3 · comments</b>Keyword CTA: comment “READ” and the creator DMs a free lock screen. The pinned comment repeats the code and the commission note; “is this an ad?” gets an honest answer.</figcaption></figure>
+    </div>
+
+    <div>
+      <div class="card">
+        <div class="eyebrow">hook · slide 1 (same as pinterest / tiktok)</div>
+        <p class="hl">5 ways to read more <i>instead of scrolling at&nbsp;1&nbsp;am</i></p>
+        <div style="margin-top:1.4mm;color:var(--muted)">stories hook: “be honest: last night you… 📖 read / 📱 scrolled”</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">instagram caption</div>
+        <div class="cap"><b>reklama / #ad · paid partnership with amazon</b>
+5 simple ways i read more and scroll less ♡ swipe →
+comment READ and i’ll DM you the 5 tips as a lock screen (free), so your phone reminds you to read first 📖
+🎟 −20% on kindle paperwhite with code <b>OLA20</b> (until 31.01) → link in bio + in my stories
+amazon paid for this post and i earn a small commission on the code.
+<span style="color:var(--muted)">#reklama #ad #bookstagram #bookstagrampolska #czytam #kindle #screentime</span></div>
+      </div>
+      <div class="card">
+        <div class="eyebrow">modern call to action</div>
+        <div class="row"><span class="k">a</span><span><b>Comment “READ” → DM:</b> an automated DM sends a free lock-screen wallpaper (“read first ♡ scroll later” + the 5 tips). No purchase needed; every DM is a tracked lead.</span></div>
+        <div class="row"><span class="k">b</span><span><b>Story link sticker + countdown:</b> one tap to amazon.pl with code OLA20; “Remind me” on the countdown brings people back before 31.01.2027.</span></div>
+        <div class="row" style="margin-bottom:0"><span class="k">c</span><span><b>Poll + question sticker:</b> “read or scrolled?” and “what’s your 1 am book?”. Answers are reshared as stories, so the audience makes the next content.</span></div>
+      </div>
+      <div class="card" style="margin-bottom:0">
+        <div class="eyebrow">disclosure</div>
+        Instagram’s branded content tool: <b>“Paid partnership with amazon”</b> on the post and every story · <b>“reklama / #ad”</b> as the first words of the caption · <b>“Reklama / #Ad”</b> on every slide and story frame · the pinned comment and the code story say who paid and that the creator earns a commission (UOKiK, 2022). The DM freebie has no brand and no code.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="top">
+    <h1 style="font-size:24pt">stories &amp; freebie: <i>3 frames + a lock screen</i></h1>
+    <div class="r" style="max-width:120mm">Stories 1080 × 1920 (9:16), text kept out of the top 250 px and bottom 340 px · lock screen 1080 × 2340<br>Posted the same evening as the carousel; story 3 (the code) is reposted on day 3 and saved to a “kindle ♡” highlight</div>
+  </div>
+  <div class="p2">
+    <div class="strip4">
+      <figure><img class="tall" src="../instagram/story-1.png"><figcaption><b>story 1 · the post + poll</b>The carousel reshared as a sticker, “new post ♡ tap to read”. Poll: “last night you… read / scrolled”.</figcaption></figure>
+      <figure><img class="tall" src="../instagram/story-2.png"><figcaption><b>story 2 · tip 3, the Kindle</b>The creator photo: “read on something that can’t ping you”, “(yes, this is the ad part ♡)”, question sticker.</figcaption></figure>
+      <figure><img class="tall" src="../instagram/story-3.png"><figcaption><b>story 3 · the code</b>The same −20% / OLA20 ticket, link sticker to amazon.pl, a countdown to 31.01.2027, the commission note.</figcaption></figure>
+      <figure><img class="tall" src="../instagram/lock-screen-freebie.png"><figcaption><b>freebie · lock screen</b>Sent by DM to everyone who comments READ. “read first ♡ scroll later” and the 5 tips, every time you pick up the phone.</figcaption></figure>
+    </div>
+    <div class="moods" style="gap:5mm">
+      <div><div class="eyebrow">why instagram too</div>TikTok and Pinterest find new readers; Instagram is where the creator’s community already talks to her. Carousels get saved and sent to friends, stories add the clickable link and the reminder, and DMs start a one-to-one conversation. Same photo, same headline, same code: one campaign, three platforms.</div>
+      <div><div class="eyebrow">what changes on instagram</div>3:4 slides (1080 × 1440, cropped 6 px) · #bookstagram instead of #booktok · the code goes in stories with a link sticker (captions can’t hold links) · “comment READ” replaces the comment question · the freebie is a lock screen, a reminder that lives on the phone itself.</div>
+      <div><div class="eyebrow">metrics</div><div class="met"><span>saves + shares per reach</span><span>“READ” comments → DMs sent</span><span>link-sticker taps</span><span>countdown reminders</span><span>OLA20 redemptions</span><span>poll votes (read vs scrolled)</span></div></div>
+      <div><div class="eyebrow">palette &amp; type (same as booktok)</div>butter · vanilla · lamp amber · toffee · cinnamon · cocoa · 1&nbsp;am&nbsp;black
+        <div class="mini"><i style="background:#f3efb9"></i><i style="background:#fbf8d8"></i><i style="background:#a9603a"></i><i style="background:#834820"></i><i style="background:#58290e"></i><i style="background:#3a2414"></i><i style="background:#120d08"></i></div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:6.6pt;color:var(--muted);margin-top:1.2mm">#f3efb9 · #fbf8d8 · #a9603a · #834820 · #58290e · #3a2414 · #120d08</div>
+        <div style="margin-top:1.6mm"><b style="font-family:'Inter Display',Inter;letter-spacing:-.03em">Inter Display Bold</b> · <i style="font-weight:300">Inter Light Italic</i> · <span style="font-family:'JetBrains Mono',monospace">JetBrains Mono</span>. Stickers drawn in Instagram’s style for the mock-up.</div></div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
