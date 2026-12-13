@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pinterest pin page mock-up (dark mode)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; }
+  #m { position: relative; width: 939px; height: 1674px; background: #000; color: #fff; font-family: -apple-system, Inter, Arial, sans-serif; overflow: hidden; }
+  .status { position: absolute; top: 22px; left: 76px; right: 70px; display: flex; justify-content: space-between; font: 600 34px Inter, sans-serif; }
+  .pin { position: absolute; left: 24px; top: 89px; width: 891px; height: 1198px; border-radius: 34px; overflow: hidden; background: url(../carousel/slide-1.png) center/cover; }
+  .btn { position: absolute; width: 78px; height: 76px; border-radius: 20px; background: rgba(20,20,20,.88); display: grid; place-items: center; }
+  .dots { position: absolute; left: 50%; transform: translateX(-50%); bottom: 26px; display: flex; gap: 10px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.45); }
+  .dots i:first-child { background: #fff; }
+  .row { position: absolute; top: 1310px; left: 44px; right: 28px; display: flex; align-items: center; gap: 34px; font: 500 30px Inter, sans-serif; }
+  .row span { display: flex; align-items: center; gap: 12px; }
+  .pill { height: 84px; border-radius: 42px; padding: 0 48px; display: grid; place-items: center; font: 600 30px Inter, sans-serif; }
+  .user { position: absolute; top: 1400px; left: 44px; display: flex; align-items: center; gap: 14px; font: 500 30px Inter, sans-serif; }
+  .user img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
+  .cap { position: absolute; top: 1466px; left: 46px; right: 40px; font: 400 30px/1.35 Inter, sans-serif; }
+  .com { position: absolute; top: 1522px; left: 46px; font: 400 29px Inter, sans-serif; color: #a8a8a8; }
+  .com b { color: #fff; font-weight: 600; }
+  .more { position: absolute; top: 1588px; left: 28px; right: 28px; display: flex; gap: 16px; }
+  .more div { flex: 1; height: 120px; border-radius: 34px 34px 0 0; background: url(../source/img/bg-blur.jpg) center/cover; }
+</style>
+</head>
+<body>
+<div id="m">
+  <div class="status"><span>16:04</span><span style="display:flex;gap:16px;align-items:center"><svg width="44" height="28" viewBox="0 0 44 28"><rect x="0" y="18" width="8" height="10" rx="2" fill="#fff"/><rect x="12" y="12" width="8" height="16" rx="2" fill="#fff"/><rect x="24" y="6" width="8" height="22" rx="2" fill="#fff"/><rect x="36" y="0" width="8" height="28" rx="2" fill="#fff" opacity=".35"/></svg><svg width="38" height="28" viewBox="0 0 38 28"><path d="M19 26 L25 19 C21.5 16 16.5 16 13 19Z M5 11 L9 15.5 C14.5 10.5 23.5 10.5 29 15.5 L33 11 C25 3.5 13 3.5 5 11Z" fill="#fff"/></svg><svg width="58" height="28" viewBox="0 0 58 28"><rect x="1.5" y="1.5" width="48" height="25" rx="7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5"/><rect x="5" y="5" width="41" height="18" rx="4" fill="#fff"/><rect x="52" y="9" width="4" height="10" rx="2" fill="#fff" opacity=".5"/></svg></span></div>
+  <div class="pin">
+    <div class="btn" style="left:18px;top:16px"><svg width="34" height="34" viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="btn" style="right:18px;top:16px"><svg width="40" height="12" viewBox="0 0 40 12"><circle cx="6" cy="6" r="4.4" fill="#fff"/><circle cx="20" cy="6" r="4.4" fill="#fff"/><circle cx="34" cy="6" r="4.4" fill="#fff"/></svg></div>
+    <div class="btn" style="right:18px;bottom:16px"><svg width="40" height="40" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M16 16 L21 21" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+    <div class="dots"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="row">
+    <span><svg width="44" height="40" viewBox="0 0 46 42"><path d="M23 39 C10 30 3 22 3 13.5 C3 7.5 7.6 3 13.4 3 C17.4 3 20.9 5.2 23 8.6 C25.1 5.2 28.6 3 32.6 3 C38.4 3 43 7.5 43 13.5 C43 22 36 30 23 39Z" fill="none" stroke="#fff" stroke-width="3.4"/></svg>1,284</span>
+    <span><svg width="42" height="42" viewBox="0 0 24 24"><path d="M12 3 C6.5 3 3 6.6 3 11.2 C3 15.8 6.5 19.4 12 19.4 C13 19.4 14 19.3 14.9 19 L19.5 21 L18.6 16.8 C20.1 15.3 21 13.4 21 11.2 C21 6.6 17.5 3 12 3Z" fill="none" stroke="#fff" stroke-width="2"/></svg>96</span>
+    <span><svg width="40" height="42" viewBox="0 0 24 24"><path d="M12 15 V3 M7 8 L12 3 L17 8 M4 13 V20 H20 V13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span style="margin-left:auto;gap:14px"><span class="pill" style="background:#3a3a3a">Visit</span><span class="pill" style="background:#e60023">Save</span></span>
+  </div>
+  <div class="user"><img src="../source/img/avatar.jpg">@ola.reads.slow</div>
+  <div class="cap">5 simple ways I read more and scroll less ♡</div>
+  <div class="com">“no. 2 fixed my sleep fr 😭” … <b>View all comments</b></div>
+  <div class="more"><div></div><div></div></div>
+</div>
+</body>
+</html>
