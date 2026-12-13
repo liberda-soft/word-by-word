@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>@ola.reads.slow × Kindle – "5 ways to read more instead of scrolling" (Pinterest / TikTok carousel)</title>
+<title>@ola.reads.slow × Kindle – "5 ways to read more instead of scrolling" (7-slide photo carousel)</title>
 <style>
   /* Same look as the original pin: warm night photo, cream-yellow bold grotesk, light italic notes.
      Inter Display / Inter are system fonts here; any bold neo-grotesk works the same. */
@@ -40,6 +40,21 @@
   .ticket .cut { position: absolute; left: 0; right: 0; top: 262px; border-top: 3px dashed rgba(58,36,20,.35); }
   .ticket .code { position: absolute; left: 52px; bottom: 34px; font: 700 64px/1 'JetBrains Mono', ui-monospace, monospace; letter-spacing: .08em; }
   .ticket .bio { position: absolute; right: 52px; bottom: 44px; font: 500 26px Inter, Arial, sans-serif; }
+
+  /* one tip per slide: each slide is a different crop of Ola's own photo, softened and darkened for the text */
+  .pbg { position: absolute; inset: -20px; background: url(img/cover-clean.jpg) no-repeat; filter: blur(3px) brightness(.68) saturate(1.08); }
+  .pgrad { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(25,13,5,.10) 0%, rgba(25,13,5,.30) 45%, rgba(25,13,5,.78) 100%); }
+  .one { position: absolute; left: 102px; right: 102px; bottom: 260px; }
+  .one .n { display: block; font-weight: 700; font-size: 300px; line-height: .78; letter-spacing: -.07em; }
+  .one h3 { margin: 34px 0 0; font-weight: 700; font-size: 104px; line-height: .88; letter-spacing: -.05em; }
+  .one p { margin: 30px 0 0; font: italic 300 38px/1.28 Inter, Arial, sans-serif; color: var(--cream2); max-width: 840px; }
+  .prog { position: absolute; left: 102px; top: 182px; display: flex; gap: 10px; }
+  .prog i { width: 46px; height: 6px; border-radius: 3px; background: var(--cream2); opacity: .3; }
+  .prog i.on { opacity: 1; }
+  .tipof { position: absolute; left: 102px; top: 206px; font: 500 22px Inter, Arial, sans-serif; color: var(--cream2); letter-spacing: .02em; }
+  .perks { position: absolute; left: 102px; top: 492px; width: 500px; margin: 0; padding: 0; list-style: none; font: 400 28px/1.25 Inter, Arial, sans-serif; color: var(--cream2); }
+  .perks li { margin: 0 0 16px; padding-left: 34px; position: relative; }
+  .perks li::before { content: "♡"; position: absolute; left: 0; color: var(--cream); }
 </style>
 </head>
 <body>
@@ -52,39 +67,74 @@
   <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
   <h1 class="h" style="left:100px; top:198px; font-size:112px">5 ways to<br>read more</h1>
   <h1 class="h" style="left:432px; top:872px; font-size:92px; line-height:.88">instead of<br><span style="margin-left:42px">scrolling</span><br><span style="margin-left:150px">at 1 am</span></h1>
-  <div class="it" style="left:560px; top:1150px">simple ones, i promise<br><span style="margin-left:14px">(no. 3 is my Kindle)</span></div>
+  <div class="it" style="left:560px; top:1150px">simple ones, i promise<br><span style="margin-left:14px">(+ one ad at the end)</span></div>
   <svg class="heart" style="left:930px; top:1180px"><use href="#heart"/></svg>
   <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
   <div class="handle">@ola.reads.slow</div>
 </section>
 
-<!-- 2 · tips 1–2 -->
-<section class="s shade" id="s2" style="background-image:url(img/bg-blur.jpg)">
+<!-- 2 · tip 1 -->
+<section class="s" id="s2">
+  <div class="pbg" style="background-size:190%; background-position:8% 12%"></div><div class="pgrad"></div>
   <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
-  <div class="tip" style="top:330px"><span class="n">1.</span><h3>read before<br>you scroll</h3><p>the first 10 minutes in bed are for pages, not the feed. the feed can wait. the plot can’t.</p></div>
-  <div class="rule" style="top:820px"></div>
-  <div class="tip" style="top:880px"><span class="n">2.</span><h3>your phone sleeps<br>in another room</h3><p>charge it in the kitchen. no phone in bed = no “just one more video”.</p></div>
+  <div class="prog"><i class="on"></i><i></i><i></i><i></i><i></i></div><div class="tipof">tip 1 of 5</div>
+  <div class="one"><span class="n">1.</span><h3>read before<br>you scroll</h3><p>the first 10 minutes in bed are for pages, not the feed. the feed can wait. the plot can’t.</p></div>
   <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
   <div class="handle">@ola.reads.slow</div>
 </section>
 
-<!-- 3 · tips 3–4: the Kindle tip, labelled as the ad part -->
-<section class="s shade" id="s3" style="background-image:url(img/bg-blur.jpg)">
+<!-- 3 · tip 2 -->
+<section class="s" id="s3">
+  <div class="pbg" style="background-size:175%; background-position:100% 92%"></div><div class="pgrad"></div>
   <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
-  <div class="photo" style="left:600px; top:300px; width:378px; height:428px; background-image:url(img/kindle-crop.jpg); transform:rotate(4deg)"></div>
-  <div class="tip" style="top:330px; right:520px"><span class="n">3.</span><h3>read on<br>something<br>that can’t<br>ping you</h3></div>
-  <div class="tip" style="top:770px"><p style="margin:0">my Kindle: no apps, no notifications, warm light for 1 am, and a battery that lasts weeks. my screen time finally went down. <span style="opacity:.75">(yes, this is the ad part ♡)</span></p></div>
-  <div class="rule" style="top:960px"></div>
-  <div class="tip" style="top:1010px"><span class="n" style="font-size:110px">4.</span><h3 style="font-size:62px">5 minutes still counts</h3><p style="font-size:29px">bus, queue, between lectures. it lives in my bag, so a queue = 5 pages, not 5 tiktoks.</p></div>
+  <div class="prog"><i></i><i class="on"></i><i></i><i></i><i></i></div><div class="tipof">tip 2 of 5</div>
+  <div class="one"><span class="n">2.</span><h3>your phone sleeps<br>in another room</h3><p>charge it in the kitchen. no phone in bed = no “just one more video”.</p></div>
   <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
   <div class="handle">@ola.reads.slow</div>
 </section>
 
-<!-- 4 · tip 5 + promo code -->
-<section class="s shade" id="s4" style="background-image:url(img/bg-blur.jpg)">
+<!-- 4 · tip 3 -->
+<section class="s" id="s4">
+  <div class="pbg" style="background-size:210%; background-position:100% 48%"></div><div class="pgrad"></div>
   <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
-  <div class="tip" style="top:300px"><span class="n">5.</span><h3>make it social</h3><p>one buddy read a month with friends, a booktok TBR, and talk about the plot twist offline.</p></div>
-  <h2 class="h" style="left:102px; top:640px; font-size:70px">your turn ♡</h2>
+  <div class="prog"><i></i><i></i><i class="on"></i><i></i><i></i></div><div class="tipof">tip 3 of 5</div>
+  <div class="one"><span class="n">3.</span><h3>read on something<br>that can’t ping you</h3><p>a paper book, a library book, an e-reader with no apps. no notifications = no rabbit hole.</p></div>
+  <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
+  <div class="handle">@ola.reads.slow</div>
+</section>
+
+<!-- 5 · tip 4 -->
+<section class="s" id="s5">
+  <div class="pbg" style="background-size:200%; background-position:0% 88%"></div><div class="pgrad"></div>
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <div class="prog"><i></i><i></i><i></i><i class="on"></i><i></i></div><div class="tipof">tip 4 of 5</div>
+  <div class="one"><span class="n">4.</span><h3>5 minutes<br>still counts</h3><p>bus, queue, between lectures. keep a book in your bag, so a queue = 5 pages, not 5 tiktoks.</p></div>
+  <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
+  <div class="handle">@ola.reads.slow</div>
+</section>
+
+<!-- 6 · tip 5 -->
+<section class="s" id="s6">
+  <div class="pbg" style="background-size:185%; background-position:78% 20%"></div><div class="pgrad"></div>
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <div class="prog"><i></i><i></i><i></i><i></i><i class="on"></i></div><div class="tipof">tip 5 of 5</div>
+  <div class="one"><span class="n">5.</span><h3>make it social</h3><p>one buddy read a month with friends, a booktok TBR, and talk about the plot twist offline.</p></div>
+  <div class="blog">A blog about conscious<br>lifestyle &amp; books</div>
+  <div class="handle">@ola.reads.slow</div>
+</section>
+
+<!-- 7 · the advertisement: the helper behind tip 3, the code -->
+<section class="s shade" id="s7" style="background-image:url(img/bg-blur.jpg)">
+  <div class="ad"><b>Reklama / #Ad</b><span>Paid partnership with Amazon</span></div>
+  <div class="tipof" style="top:182px; font-size:24px">the ad part ♡</div>
+  <h2 class="h" style="left:102px; top:300px; font-size:86px; line-height:.88">my 1 am<br>helper</h2>
+  <div class="photo" style="left:610px; top:290px; width:368px; height:420px; background-image:url(img/kindle-crop.jpg); transform:rotate(4deg)"></div>
+  <ul class="perks">
+    <li>no apps, no notifications (tip 3)</li>
+    <li>warm light for 1 am reading</li>
+    <li>lives in my bag (tip 4)</li>
+    <li>battery lasts weeks</li>
+  </ul>
   <div class="ticket">
     <div class="pct">−20%</div>
     <div class="what">on Kindle<br>Paperwhite</div>
@@ -93,7 +143,7 @@
     <div class="code">OLA20</div>
     <div class="bio">link in bio ↗</div>
   </div>
-  <div class="it" style="left:102px; top:1196px; font-size:25px; width:880px">Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too: the tips are free ♡</div>
+  <div class="it" style="left:102px; top:1196px; font-size:25px; width:880px">Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too: the 5 tips are free ♡</div>
   <div class="blog" style="bottom:70px">A blog about conscious<br>lifestyle &amp; books</div>
   <div class="handle" style="bottom:84px">@ola.reads.slow</div>
 </section>

@@ -1,23 +1,23 @@
 # "5 ways to read more instead of scrolling": BookTok native ad (Pinterest / TikTok carousel)
 
-The same pin, format, photo, colours and typography as the original "I bought a Kindle" pin, with a new headline. Kindle appears as a helper for one of the five habits (tip 3), not as the subject of the post. The promo code comes on the last slide.
+The same pin, format, photo, colours and typography as the original "I bought a Kindle" pin, with a new headline. Seven photo slides: a cover, one slide per tip (the five tips are ad-free and brand-free), and the advertisement as its own clearly labelled last slide (Kindle Paperwhite + code OLA20).
 
 | File | What it is |
 |---|---|
-| `sample-material.pdf` | **2-page sample-material sheet** in the same layout as the main campaign: 3 phone mock-ups (TikTok feed, comments, Pinterest pin) with headline, caption, call to action and disclosure cards; then the 4 slides, the colour palette with hex codes, type, visual concept and insight |
+| `sample-material.pdf` | **2-page sample-material sheet** in the same layout as the main campaign: 3 phone mock-ups (TikTok feed, comments, Pinterest pin) with headline, caption, call to action and disclosure cards; then the 7 slides, the colour palette with hex codes, type, visual concept and insight |
 | `sample-material-instagram.pdf` | **Instagram version** (2 pages, same layout): feed carousel, story and comments mock-ups with hook, caption, call to action and disclosure; then the 3 story frames, the lock-screen freebie, metrics and palette |
-| `instagram/post-1…4.png` | The 4 slides at Instagram's 3:4 size (1080 × 1440) |
-| `instagram/story-1…3.png`, `instagram/lock-screen-freebie.png` | Stories (1080 × 1920): post + poll, Kindle tip + question sticker, code + link sticker + countdown; the lock screen (1080 × 2340) sent by DM to everyone who comments READ |
+| `instagram/post-1…7.png` | The 7 slides at Instagram's 3:4 size (1080 × 1440) |
+| `instagram/story-1…3.png`, `instagram/lock-screen-freebie.png` | Stories (1080 × 1920): post + poll, the ad part (Kindle) + question sticker, code + link sticker + countdown; the lock screen (1080 × 2340) sent by DM to everyone who comments READ |
 | `mockups/instagram-*.png` | Instagram phone mock-ups (source: `source/instagram-mockups.html`, `source/instagram-stories.html`) |
 | `mockups/tiktok-feed.png`, `tiktok-comments.png`, `pinterest-pin-page.png` | The phone mock-ups used on the sheet (source: `source/app-mockups.html`) |
-| `carousel/slide-1…4.png` | The 4-slide carousel (1080 × 1452, the pin's original 3:4 format) |
+| `carousel/slide-1…7.png` | The 7-slide carousel (cover, 5 tips, the ad) (1080 × 1452, the pin's original 3:4 format) |
 | `mockups/pinterest-pin.png` | The pin in the Pinterest app (dark mode), as in the reference screenshot |
-| `canva/` | Images placed in the team's Canva deck (slides 5–8): one phone template per platform (`t-*.png`), the key photo band for the visual-identity slide, and the ready photos (slides, stories, raw shots). Built by `source/canva-images.py` |
+| `canva/` | Images placed in the team's Canva deck (slides 5–8): one phone template per platform (`t-*.png`), the key photo band for the visual-identity slide, and the ready photos (all 7 slides and the 3 stories). Built by `source/canva-images.py` |
 | `source/carousel.html`, `source/pin-mockup.html`, `source/sample-material.html` | Editable sources. `img/cover-clean.jpg` is the original photo with the old text and the Pinterest buttons removed |
 
 ## Instagram version
 
-Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the Kindle tip + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 15.02.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
+Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the labelled ad part ("my 1 am helper", Kindle) + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 15.02.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
 
 ## Palette ("1 am lamp light", sampled from the creator's photo)
 
@@ -25,10 +25,15 @@ butter `#f3efb9` (headlines) · vanilla `#fbf8d8` (small text, labels) · lamp a
 
 ## The carousel
 
-1. **Cover:** "5 ways to read more / instead of scrolling at 1 am", "simple ones, i promise (no. 3 is my Kindle) ♡"
-2. **1. read before you scroll:** the first 10 minutes in bed are for pages, not the feed. **2. your phone sleeps in another room:** no phone in bed = no "just one more video".
-3. **3. read on something that can't ping you:** "my Kindle: no apps, no notifications, warm light for 1 am, and a battery that lasts weeks" (labelled: "yes, this is the ad part ♡"). **4. 5 minutes still counts:** it lives in the bag, so a queue = 5 pages, not 5 TikToks.
-4. **5. make it social:** a monthly buddy read and a BookTok TBR. **Your turn ♡:** ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 15.02.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. Paper books and the library work too: the tips are free ♡"
+1. **Cover:** "5 ways to read more / instead of scrolling at 1 am", "simple ones, i promise (+ one ad at the end) ♡"
+2. **Tip 1, read before you scroll:** the first 10 minutes in bed are for pages, not the feed. the feed can wait. the plot can't.
+3. **Tip 2, your phone sleeps in another room:** charge it in the kitchen. no phone in bed = no "just one more video".
+4. **Tip 3, read on something that can't ping you:** a paper book, a library book, an e-reader with no apps. no notifications = no rabbit hole.
+5. **Tip 4, 5 minutes still counts:** bus, queue, between lectures. keep a book in your bag, so a queue = 5 pages, not 5 tiktoks.
+6. **Tip 5, make it social:** one buddy read a month with friends, a booktok TBR, and talk about the plot twist offline.
+7. **The ad ("the ad part ♡ / my 1 am helper"):** Kindle Paperwhite: no apps, no notifications (tip 3), warm light for 1 am reading, lives in my bag (tip 4), battery lasts weeks. Ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 15.02.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too: the 5 tips are free ♡"
+
+Each slide is a different crop of the same photo, so the carousel reads as one evening.
 
 **Caption:** 5 simple ways I read more and scroll less ♡ save this for your 2027 reading goal. which one are you trying first? 👇 code OLA20 = −20% on Kindle Paperwhite until 15.02 (link in bio) · #reklama #ad #booktok #booktokpolska #czytam #kindle #readingchallenge #screentime
 

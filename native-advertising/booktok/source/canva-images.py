@@ -28,17 +28,18 @@ for name,src in [('t-tiktok','mockups/tiktok-feed.png'),('t-instagram-feed','moc
 # slide 7 banner image 883x356 -> 1766x712, clean creator photo band
 im=Image.open(B+'source/img/cover-clean.jpg'); w=im.width; h=round(w*356/883); top=int(sys.argv[1]) if len(sys.argv)>1 else 300
 im.crop((0,top,w,top+h)).resize((1766,712),Image.LANCZOS).save(O+'identity-photo.png')
-# slide 8 top: slides 1-4, frame 450x405 -> 900x810
+# slide 8 top: carousel slides 1-4, frame 450x405 -> 900x810
+L=['cover · hook','tip 1 · read first','tip 2 · phone away','tip 3 · no pings','tip 4 · 5 minutes','tip 5 · make it social','the ad · Kindle + OLA20']
 for k in range(1,5):
     c=Image.new('RGBA',(900,810),BG+(255,)); s=fit_h(Image.open(B+f'carousel/slide-{k}.png').convert('RGBA'),690)
-    shadowed(c,s,(900-s.width)//2,30,r=14); label(c,['cover · hook','tips 1–2','tips 3–4 · Kindle','tip 5 · OLA20'][k-1],450,742); c.convert('RGB').save(O+f'photo-slide-{k}.png')
-# slide 8 bottom-left: stories + lock screen, frame 915x332 -> 1830x664
-c=Image.new('RGBA',(1830,664),BG+(255,)); items=[('instagram/story-1.png','story 1 · poll'),('instagram/story-2.png','story 2 · Kindle tip'),('instagram/story-3.png','story 3 · code'),('instagram/lock-screen-freebie.png','“READ” freebie')]
+    shadowed(c,s,(900-s.width)//2,30,r=14); label(c,L[k-1],450,742); c.convert('RGB').save(O+f'photo-slide-{k}.png')
+# slide 8 bottom-left: carousel slides 5-7 (tips 4-5 and the ad), frame 915x332 -> 1830x664
+c=Image.new('RGBA',(1830,664),BG+(255,)); ims=[fit_h(Image.open(B+f'carousel/slide-{k}.png').convert('RGBA'),540) for k in (5,6,7)]
+gap=(1830-sum(i.width for i in ims))//4; x=gap
+for i,l in zip(ims,L[4:]): shadowed(c,i,x,24,r=16,blur=18,off=10); label(c,l,x+i.width//2,586); x+=i.width+gap
+c.convert('RGB').save(O+'photo-slides-5-7.png')
+# slide 8 bottom-right: stories + lock screen, frame 915x332 -> 1830x664
+c=Image.new('RGBA',(1830,664),BG+(255,)); items=[('instagram/story-1.png','story 1 · poll'),('instagram/story-2.png','story 2 · the ad part'),('instagram/story-3.png','story 3 · code'),('instagram/lock-screen-freebie.png','“READ” freebie')]
 ims=[fit_h(Image.open(B+p).convert('RGBA'),540) for p,_ in items]; gap=(1830-sum(i.width for i in ims))//5; x=gap
 for i,(p,l) in zip(ims,items): shadowed(c,i,x,24,r=16,blur=18,off=10); label(c,l,x+i.width//2,586); x+=i.width+gap
 c.convert('RGB').save(O+'photo-stories.png')
-# slide 8 bottom-right: raw creator photos
-c=Image.new('RGBA',(1830,664),BG+(255,)); items=[('source/img/cover-clean.jpg','original photo'),('source/img/kindle-crop.jpg','Kindle detail'),('source/img/bg-blur.jpg','blurred background'),('mockups/pinterest-pin.png','pin in the app')]
-ims=[fit_h(Image.open(B+p).convert('RGBA'),540) for p,_ in items]; gap=(1830-sum(i.width for i in ims))//5; x=gap
-for i,(p,l) in zip(ims,items): shadowed(c,i,x,24,r=16,blur=18,off=10); label(c,l,x+i.width//2,586); x+=i.width+gap
-c.convert('RGB').save(O+'photo-raw.png')
