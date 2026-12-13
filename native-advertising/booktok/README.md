@@ -4,9 +4,15 @@ The same pin, format, photo, colours and typography as the original "I bought a 
 
 | File | What it is |
 |---|---|
+| `sample-material.pdf` | **2-page sample-material sheet** in the same layout as the main campaign: 3 phone mock-ups (TikTok feed, comments, Pinterest pin) with headline, caption, call to action and disclosure cards; then the 4 slides, the colour palette with hex codes, type, visual concept and insight |
+| `mockups/tiktok-feed.png`, `tiktok-comments.png`, `pinterest-pin-page.png` | The phone mock-ups used on the sheet (source: `source/app-mockups.html`) |
 | `carousel/slide-1…4.png` | The 4-slide carousel (1080 × 1452, the pin's original 3:4 format) |
 | `mockups/pinterest-pin.png` | The pin in the Pinterest app (dark mode), as in the reference screenshot |
-| `source/carousel.html`, `source/pin-mockup.html` | Editable sources. `img/cover-clean.jpg` is the original photo with the old text and the Pinterest buttons removed |
+| `source/carousel.html`, `source/pin-mockup.html`, `source/sample-material.html` | Editable sources. `img/cover-clean.jpg` is the original photo with the old text and the Pinterest buttons removed |
+
+## Palette ("1 am lamp light", sampled from the creator's photo)
+
+butter `#f3efb9` (headlines) · vanilla `#fbf8d8` (small text, labels) · lamp amber `#a9603a` · toffee `#834820` · cinnamon `#58290e` · cocoa `#3a2414` (ticket text) · 1 am black `#120d08`. Type: Inter Display Bold (headlines), Inter Light Italic (voice lines), JetBrains Mono (code).
 
 ## The carousel
 
