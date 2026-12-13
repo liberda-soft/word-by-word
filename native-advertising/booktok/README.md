@@ -12,11 +12,12 @@ The same pin, format, photo, colours and typography as the original "I bought a 
 | `mockups/tiktok-feed.png`, `tiktok-comments.png`, `pinterest-pin-page.png` | The phone mock-ups used on the sheet (source: `source/app-mockups.html`) |
 | `carousel/slide-1…4.png` | The 4-slide carousel (1080 × 1452, the pin's original 3:4 format) |
 | `mockups/pinterest-pin.png` | The pin in the Pinterest app (dark mode), as in the reference screenshot |
+| `canva/` | Images placed in the team's Canva deck (slides 5–8): one phone template per platform (`t-*.png`), the key photo band for the visual-identity slide, and the ready photos (slides, stories, raw shots). Built by `source/canva-images.py` |
 | `source/carousel.html`, `source/pin-mockup.html`, `source/sample-material.html` | Editable sources. `img/cover-clean.jpg` is the original photo with the old text and the Pinterest buttons removed |
 
 ## Instagram version
 
-Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the Kindle tip + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 31.01.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
+Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the Kindle tip + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 15.02.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
 
 ## Palette ("1 am lamp light", sampled from the creator's photo)
 
@@ -27,9 +28,9 @@ butter `#f3efb9` (headlines) · vanilla `#fbf8d8` (small text, labels) · lamp a
 1. **Cover:** "5 ways to read more / instead of scrolling at 1 am", "simple ones, i promise (no. 3 is my Kindle) ♡"
 2. **1. read before you scroll:** the first 10 minutes in bed are for pages, not the feed. **2. your phone sleeps in another room:** no phone in bed = no "just one more video".
 3. **3. read on something that can't ping you:** "my Kindle: no apps, no notifications, warm light for 1 am, and a battery that lasts weeks" (labelled: "yes, this is the ad part ♡"). **4. 5 minutes still counts:** it lives in the bag, so a queue = 5 pages, not 5 TikToks.
-4. **5. make it social:** a monthly buddy read and a BookTok TBR. **Your turn ♡:** ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 31.01.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. Paper books and the library work too: the tips are free ♡"
+4. **5. make it social:** a monthly buddy read and a BookTok TBR. **Your turn ♡:** ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 15.02.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. Paper books and the library work too: the tips are free ♡"
 
-**Caption:** 5 simple ways I read more and scroll less ♡ save this for your 2027 reading goal. which one are you trying first? 👇 code OLA20 = −20% on Kindle Paperwhite until 31.01 (link in bio) · #reklama #ad #booktok #booktokpolska #czytam #kindle #readingchallenge #screentime
+**Caption:** 5 simple ways I read more and scroll less ♡ save this for your 2027 reading goal. which one are you trying first? 👇 code OLA20 = −20% on Kindle Paperwhite until 15.02 (link in bio) · #reklama #ad #booktok #booktokpolska #czytam #kindle #readingchallenge #screentime
 
 **Disclosure:** "Reklama / #Ad · Paid partnership with Amazon" on every slide, plus the platform's paid-partnership label (Pinterest, and the TikTok content disclosure setting), following the UOKiK (2022) guidelines.
 
