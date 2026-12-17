@@ -17,7 +17,7 @@ The same pin, format, photo, colours and typography as the original "I bought a 
 
 ## Instagram version
 
-Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the labelled ad part ("my 1 am helper", Kindle) + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 15.02.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
+Same photo, headline, slides and code, adapted to how Instagram works: the carousel is posted at 3:4 with the "Paid partnership with amazon" label and boosted as a partnership ad; three stories the same evening (post + poll "last night you… read / scrolled", the labelled ad part ("my 1 am helper", Kindle) + question sticker "what's your 1 am book?", the OLA20 ticket + link sticker to amazon.pl + countdown to 20.12.2027); and a keyword CTA, "comment READ", which sends a free lock-screen wallpaper by DM ("read first ♡ scroll later" + the 5 tips, no brand, no code). Metrics: saves and shares per reach, READ comments → DMs, link-sticker taps, countdown reminders, OLA20 redemptions, poll votes.
 
 ## Palette ("1 am lamp light", sampled from the creator's photo)
 
@@ -31,11 +31,11 @@ butter `#f3efb9` (headlines) · vanilla `#fbf8d8` (small text, labels) · lamp a
 4. **Tip 3, read on something that can't ping you:** a paper book, a library book, an e-reader with no apps. no notifications = no rabbit hole.
 5. **Tip 4, 5 minutes still counts:** bus, queue, between lectures. keep a book in your bag, so a queue = 5 pages, not 5 tiktoks.
 6. **Tip 5, make it social:** one buddy read a month with friends, a booktok TBR, and talk about the plot twist offline.
-7. **The ad ("the ad part ♡ / my 1 am helper"):** Kindle Paperwhite: no apps, no notifications (tip 3), warm light for 1 am reading, lives in my bag (tip 4), battery lasts weeks. Ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 15.02.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too: the 5 tips are free ♡"
+7. **The ad ("the ad part ♡ / my 1 am helper"):** Kindle Paperwhite: no apps, no notifications (tip 3), warm light for 1 am reading, lives in my bag (tip 4), battery lasts weeks. Ticket "−20% on Kindle Paperwhite, code **OLA20**, amazon.pl, until 20.12.2027, link in bio", plus "Reklama: paid partnership with Amazon. I earn a commission on code OLA20. paper books and the library work too: the 5 tips are free ♡"
 
 Each slide is a different crop of the same photo, so the carousel reads as one evening.
 
-**Caption:** 5 simple ways I read more and scroll less ♡ save this for your 2027 reading goal. which one are you trying first? 👇 code OLA20 = −20% on Kindle Paperwhite until 15.02 (link in bio) · #reklama #ad #booktok #booktokpolska #czytam #kindle #readingchallenge #screentime
+**Caption:** 5 simple ways I read more and scroll less ♡ save this for your 2028 reading goal. which one are you trying first? 👇 code OLA20 = −20% on Kindle Paperwhite until 20.12 (link in bio) · #reklama #ad #booktok #booktokpolska #czytam #kindle #readingchallenge #screentime
 
 **Disclosure:** "Reklama / #Ad · Paid partnership with Amazon" on every slide, plus the platform's paid-partnership label (Pinterest, and the TikTok content disclosure setting), following the UOKiK (2022) guidelines.
 
